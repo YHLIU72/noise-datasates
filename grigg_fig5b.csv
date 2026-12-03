@@ -1,0 +1,8 @@
+﻿rpm,LpA_dB_digitized,readout_allowance_dB,pixel_x,pixel_y,figure,vent,recirculation,mic,source_doi,data_type
+1000,34.6,0.3,1877.0,1104.8,5b,foot,full,rear 1 m array,10.3390/app11219811,digitized_measurement
+1500,44.6,0.3,2052.3,805.9,5b,foot,full,rear 1 m array,10.3390/app11219811,digitized_measurement
+2000,47.5,0.3,2227.6,719.5,5b,foot,full,rear 1 m array,10.3390/app11219811,digitized_measurement
+2500,56.1,0.3,2403.0,464.8,5b,foot,full,rear 1 m array,10.3390/app11219811,digitized_measurement
+3000,60.9,0.3,2578.1,321.5,5b,foot,full,rear 1 m array,10.3390/app11219811,digitized_measurement
+3500,64.8,0.3,2753.6,202.5,5b,foot,full,rear 1 m array,10.3390/app11219811,digitized_measurement
+4000,67.4,0.3,2928.9,125.0,5b,foot,full,rear 1 m array,10.3390/app11219811,digitized_measurement

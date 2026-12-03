@@ -1,0 +1,126 @@
+{
+  "source_sha256": "784fad5f5ee7129acebd964b29e1cb221238107366a1470d9d1e70ef551ff813",
+  "markdown_lines": 1288,
+  "decoded_code_lines": 514,
+  "functions": [
+    "sample_plan_a_structures",
+    "build_acoustic_operators",
+    "compute_panel_vibroacoustics",
+    "precompute_unit_vibroacoustics",
+    "generate_frozen_plan_a_spectrum",
+    "build_frozen_plan_a_1m_db"
+  ],
+  "numpy": "1.26.4",
+  "operator": {
+    "nb": 2496,
+    "nominal_bands": 27,
+    "A1000_dB": 0.0001415276948792954,
+    "lowest_weight": 0.0,
+    "highest_weight": 2.0,
+    "bins_weight_below_0p999999": 50,
+    "bins_weight_above_1p000001": 47,
+    "top_band_width_covered_fraction": 0.47211610921372554,
+    "white_spectrum_band_sum_minus_nb_dB": 0.0026432126089701077
+  },
+  "probe_unit_0_mode_0_rpm_1000": [
+    {
+      "root": true,
+      "roots": 1,
+      "residual_Pa": 0.0013546367222261324,
+      "dp_floor": false,
+      "fan_slope_positive": false,
+      "shaft_Hz": 16.666666666666668,
+      "Q_m3h": 158.19762850456635,
+      "Pshaft_W": 2.5016216348444402,
+      "OASPL_A": 39.79124309528409,
+      "band_sum_minus_total_dB": 0.0021964546847286215,
+      "four_labels_minus_two_dB": 0.6122456788835438,
+      "tone_source_relative_error": -1.6861753548980118e-06,
+      "dP_fan_Pa": 34.10858919128413,
+      "P_in_Pa": 0.0,
+      "clean_A_minus_observed_A_dB": -0.005009861383904024
+    },
+    {
+      "root": false,
+      "roots": 0,
+      "residual_Pa": -1974.7773723364921,
+      "dp_floor": false,
+      "fan_slope_positive": true,
+      "shaft_Hz": 16.666666666666668,
+      "Q_m3h": 68.32072072072073,
+      "Pshaft_W": 1.0430150476204159,
+      "OASPL_A": 37.89285571458744,
+      "band_sum_minus_total_dB": -0.006977909478671052,
+      "four_labels_minus_two_dB": 1.7176088190041405,
+      "tone_source_relative_error": -3.2862601528904634e-14,
+      "dP_fan_Pa": 32.76027136720464,
+      "P_in_Pa": -2000.0,
+      "clean_A_minus_observed_A_dB": 0.001134963333392136
+    }
+  ],
+  "stock_output": {
+    "samples": 5040,
+    "units": 60,
+    "train": 4200,
+    "test": 840,
+    "train_test_units_in_common": 0,
+    "elapsed_s_with_probes_and_compression": 88.59,
+    "file_MiB": 191.47,
+    "all_numeric_arrays_finite": true,
+    "max_nb_to_Z_error_dB": 4.121719157978987e-06,
+    "max_nb_to_A_error_dB": 3.982234559885001e-06
+  },
+  "default_grid": {
+    "no_root": 0,
+    "multiple_downcrossings": 0,
+    "dp_floor": 3,
+    "positive_fan_slope": 1918,
+    "above_nominal_120Pa": 216,
+    "fundamental_below_20Hz": 720,
+    "residual_Pa_min_median_max": [
+      1.0608084153318487e-06,
+      0.0011261495407381972,
+      0.006670198585947418
+    ],
+    "Q_m3h_min_median_max": [
+      56.78004544838447,
+      308.3900147168536,
+      973.8547258205805
+    ],
+    "dP_fan_Pa_min_median_max": [
+      12.0,
+      199.5183539878775,
+      787.3797787858028
+    ],
+    "Pshaft_W_min_median_max": [
+      0.4964807310946577,
+      28.49038444181351,
+      295.42004807635055
+    ],
+    "OASPL_A_min_median_max": [
+      30.27559903416074,
+      61.539305334367484,
+      81.26813132635122
+    ],
+    "band_sum_minus_total_dB_min_median_max": [
+      -2.0959426418660954,
+      0.018414623751183967,
+      0.6227292437825724
+    ],
+    "four_labels_minus_two_dB_min_median_max": [
+      0.01695735923289774,
+      0.32303664069870525,
+      1.9293201849845736
+    ],
+    "clean_A_minus_observed_A_dB_min_median_max": [
+      -0.15971046839479186,
+      -5.220622276169706e-05,
+      0.1100150193244076
+    ],
+    "tone_source_relative_error_min_median_max": [
+      -6.877862156473569e-06,
+      -1.47414157575243e-06,
+      -6.551448272773541e-10
+    ]
+  }
+}

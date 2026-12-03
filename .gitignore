@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+v4_reference_full/
+v4_checks_local.json
+grigg_fig5b_repeat.csv
+v4_synthetic_5040.zip
