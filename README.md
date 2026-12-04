@@ -12,6 +12,12 @@
 
 v4.0 参考模型包含气动工作点求解、六个互斥声源分量、窄带与 1/3 倍频程能量计算，并按总成划分训练、选模和测试数据。完整假设、方程、字段、适用范围和诊断结果见[方案](02_v4完整方案.md)。文献和验证设计见[实测文献与验证报告](03_实测文献与验证.md)。
 
+## 84 工况与入口压力/流量表
+
+[下载 Excel 表](metadata/汽车HVAC_60台总成_84工况_入口压力和流量.xlsx)。工作簿包含 60 台参数化虚拟总成的结构参数、84 个工况定义，以及 5,040 条逐台逐工况的入口表压、绝对压力和气流量（m³/s、L/s）。
+
+压力与流量是 v4.0 未校准模型的计算结果，不是实测值；此表不包含噪声声级或频谱。汽车 HVAC 论文曲线的真实实测读数仍单独列于 grigg_fig5b.csv。
+
 ## 获取完整数据
 
 完整 ZIP 数据库约 271 MiB，作为本仓库 GitHub Releases 中 v4.0 版本的 v4_synthetic_5040.zip 附件发布。ZIP 内含 v4_reference_full/manifest.json、公共频轴及 60 个样机分片。可从[项目 Releases 页面](https://github.com/YHLIU72/noise-datasates/releases)下载。GitHub 单个 Release 附件上限为 2 GiB。[GitHub Releases 文档](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
