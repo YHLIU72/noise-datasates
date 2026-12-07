@@ -82,6 +82,22 @@ E629A2DCB1DC395C194CCD7262CE27C8B1C1983A7F482A81B6F465A18B432CFE
 Get-FileHash .\v4_synthetic_5040.zip -Algorithm SHA256
 ~~~
 
+### v4.3 麦克风链路数据库
+
+完整 v4.3 数据库作为[GitHub Release v4.3 附件](https://github.com/YHLIU72/noise-datasates/releases/download/v4.3/v4_3_microphone_chain_5040.zip)提供下载，压缩包约 659 MB，包含 60 台虚拟总成、5,040 个工况及采集链路曲线、清单和预览图。该库是**基于 B&K 4190/2669 典型规格的频域合成数据，不是实际麦克风录音或实测总成数据**；公开论文的真实实测曲线仍单独保存在 `grigg_fig5b.csv`。
+
+v4.3 ZIP 的 SHA-256：
+
+~~~text
+6bee5de065b05e64e44416ec1b984043b0e2c62b937a47bb004172d0ff28df90
+~~~
+
+下载后可核对：
+
+~~~powershell
+Get-FileHash .\v4_3_microphone_chain_5040.zip -Algorithm SHA256
+~~~
+
 README、报告、代码和 CSV 保存在本仓库 Git 历史中。完整数据库 ZIP 作为 Release 附件提供下载。
 
 ## 复现
