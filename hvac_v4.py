@@ -1,4 +1,4 @@
-"""Automotive bare HVAC, v4.0. Synthetic reduced-order reference implementation.
+"""Automotive bare HVAC, v4.1. Synthetic reduced-order reference implementation.
 
 python hvac_v4.py example             # one virtual unit, 84 requested points
 python hvac_v4.py full_run --full     # 60 units, 5040 requested points
@@ -16,17 +16,20 @@ import tempfile
 
 import numpy as np
 import scipy
+from scipy.ndimage import gaussian_filter1d
 from scipy.optimize import brentq
+from scipy.special import ndtr
 
 
-VERSION = "4.0"
+VERSION = "4.1"
 PREF2 = (20e-6)**2
 SPEEDS = (1000, 1530, 2060, 2600, 3130, 3660, 4200)
 MODES = ("face", "face_foot", "foot", "defrost")
 NAMES = ("D_imp_mm", "B_imp_mm", "Z_blade", "uneven_mod_rad", "tongue_gap_over_D", "H_evap_mm", "fin_pitch_mm")
 BOUNDS = np.array([[135,165], [55,80], [0,.09], [.05,.13], [38,65], [1.2,1.9]])
 COMPONENTS = ("air_broadband", "hydrodynamic_wall", "blade_order_lines", "scattered_skirts",
-              "mechanical_orders", "electromagnetic_orders")
+              "mechanical_orders", "electromagnetic_orders", "air_rotational_orders",
+              "vortex_shedding_band")
 OP_NAMES = ("rpm", "Pin_Pa", "Q_m3s", "dp_fan_total_Pa", "dp_core_Pa", "dp_other_incl_exit_Pa",
             "Pshaft_W", "eta_total", "phi", "residual_Pa", "dR_dQ_Pa_s_m3")
 OCT_NOMINAL = (25,31.5,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,
@@ -52,9 +55,16 @@ class Params:
     core_quadratic: float = 8. # Pa per (m/s)^2
     aero_eff: float = 3e-6
     mach_power: float = 2.
-    tone_odds: float = .14
-    scatter_fraction: float = .22
-    skirt_width_order: float = .8
+    tone_odds: float = .08
+    scatter_fraction: float = .85
+    skirt_width_order: float = 2.0
+    shaft_aero_tone_fraction: float = .25
+    shaft_aero_second_order_share: float = .15
+    shaft_aero_scatter_fraction: float = .50
+    shaft_aero_skirt_width_order: float = .20
+    vortex_band_fraction: float = .005
+    vortex_strouhal: float = .18
+    vortex_bandwidth_fraction: float = .18
     second_harmonic_share: float = .18
     downstream_share: float = .12
     eta_cavity: float = .08
@@ -75,7 +85,12 @@ class Params:
     motor_force_ratios: tuple = (1., .45, .25)
     coherence: float = .6
     noise_floor_Pa2_per_Hz: float = 0.
-    effective_averages: float = 0.  # 0 = deterministic expected observation
+    spectral_roughness_db: float = 1.70
+    roughness_correlation_bins: float = 1.5
+    roughness_broad_correlation_bins: float = 5.0
+    tonal_line_width_fraction: float = .006
+    tonal_level_jitter_db: float = .45
+    effective_averages: float = 0.  # optional additional per-bin averaging scatter
     rpm_jitter: float = 0.
     pressure_jitter_fraction: float = 0.
 
@@ -84,19 +99,26 @@ class Params:
             if not np.isfinite(np.asarray(value, dtype=float)).all():
                 raise ValueError(f"nonfinite parameter {name}")
         for name in ("temperature_K","pressure_Pa","area0_m2","core_face_m2","psi0","phi_free",
-                     "eta_peak","eta_cavity","E_Pa","wall_h_m","loss_factor","rib_stiffness_ratio","skirt_width_order"):
+                     "eta_peak","eta_cavity","E_Pa","wall_h_m","loss_factor","rib_stiffness_ratio",
+                     "skirt_width_order","shaft_aero_skirt_width_order"):
             if getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be positive")
         if not (0 <= self.phi_min < self.phi_free and 0 < self.eta_peak <= 1 and 0 <= self.RH_percent <= 100):
             raise ValueError("invalid map, efficiency or humidity")
-        for name in ("coherence","scatter_fraction","downstream_share","second_harmonic_share","aero_eff"):
+        for name in ("coherence","scatter_fraction","downstream_share","second_harmonic_share","aero_eff",
+                     "shaft_aero_tone_fraction","shaft_aero_second_order_share","shaft_aero_scatter_fraction",
+                     "vortex_band_fraction"):
             if not 0 <= getattr(self, name) <= 1:
                 raise ValueError(f"{name} must lie in [0,1]")
         for name in ("core_linear","core_quadratic","tone_odds","eta_cavity_M","cavity_coupling","wall_pressure_coeff",
                      "shell_projection","unbalance_kg_m","second_mech_force_ratio","motor_force_per_torque",
-                     "noise_floor_Pa2_per_Hz","effective_averages"):
+                     "noise_floor_Pa2_per_Hz","spectral_roughness_db","tonal_line_width_fraction",
+                     "tonal_level_jitter_db","shaft_aero_skirt_width_order","vortex_strouhal",
+                     "vortex_bandwidth_fraction","effective_averages"):
             if getattr(self, name) < 0:
                 raise ValueError(f"{name} must be nonnegative")
+        if min(self.roughness_correlation_bins,self.roughness_broad_correlation_bins) <= 0:
+            raise ValueError("roughness correlation scales must be positive")
         if not (0 <= self.rpm_jitter < min(SPEEDS) and 0 <= self.pressure_jitter_fraction < 1):
             raise ValueError("invalid operating-point jitter")
         if len(self.mode_areas)!=4 or min(self.mode_areas)<=0 or len(self.mode_turn_k)!=4 or min(self.mode_turn_k)<0:
@@ -317,10 +339,64 @@ def broad_fraction(edges, scale_hz):
     return np.maximum(0., -np.diff(survival))
 
 
-def lines(edges, frequencies, energy):
-    hit = np.searchsorted(edges,frequencies,side="right")-1
-    good = (hit>=0)&(hit<len(edges)-1)
-    return np.bincount(hit[good],weights=np.asarray(energy)[good],minlength=len(edges)-1)
+def lines(edges, frequencies, energy, width_fraction=0.):
+    total = np.zeros(len(edges)-1)
+    frequencies = np.asarray(frequencies, dtype=float)
+    energy = np.asarray(energy, dtype=float)
+    if width_fraction <= 0:
+        hit = np.searchsorted(edges,frequencies,side="right")-1
+        good = (hit>=0)&(hit<len(edges)-1)
+        return np.bincount(hit[good],weights=energy[good],minlength=len(edges)-1)
+    min_width = .75*np.median(np.diff(edges))
+    for f0, value in zip(frequencies, energy):
+        sigma = max(min_width, abs(f0)*width_fraction)
+        kernel = np.diff(ndtr((edges-f0)/sigma))
+        kernel = np.maximum(kernel, 0.)
+        norm = kernel.sum()
+        if norm > 0:
+            total += value*kernel/norm
+    return total
+
+
+def gaussian_band(edges, center_hz, sigma_hz, energy):
+    """Allocate a finite-energy Gaussian vortex band over positive-frequency cells."""
+    kernel = np.diff(ndtr((edges-center_hz)/sigma_hz))
+    kernel = np.maximum(kernel, 0.)
+    norm = kernel.sum()
+    return energy*kernel/norm if norm > 0 else np.zeros(len(edges)-1)
+
+
+def roughen_weights(weights, rng, spread_db):
+    weights = np.asarray(weights, dtype=float)
+    total = weights.sum()
+    if total <= 0 or spread_db <= 0:
+        return weights.copy()
+    gain = 10**(rng.normal(0., spread_db, size=weights.shape)/10)
+    varied = weights*gain
+    return varied*(total/varied.sum())
+
+
+def correlated_roughness(power, grid, rng, p):
+    """Add a repeatable, correlated spectrum texture without changing integrated power."""
+    if p.spectral_roughness_db <= 0 or not np.any(power):
+        return power.copy()
+    count = int(grid.native.max())+1
+    short = gaussian_filter1d(rng.normal(size=count), p.roughness_correlation_bins, mode="reflect")
+    broad = gaussian_filter1d(rng.normal(size=count), p.roughness_broad_correlation_bins, mode="reflect")
+    short_sd, broad_sd = short.std(), broad.std()
+    if short_sd <= 0 or broad_sd <= 0:
+        return power.copy()
+    field = .75*(short/short_sd)+.25*(broad/broad_sd)
+    field /= field.std()
+    f = np.maximum(np.arange(count)*grid.df, 20.)
+    position = np.clip(np.log10(f/20.)/np.log10(10000./20.), 0., 1.)
+    amplitude = p.spectral_roughness_db*(1.15-.05*position)
+    gain = 10**(field*amplitude/10.)
+    cell_gain = gain[grid.native]
+    weighted_gain = np.sum(power*cell_gain)
+    if weighted_gain <= 0:
+        return power.copy()
+    return power*cell_gain*(power.sum()/weighted_gain)
 
 
 def skirts(edges, frequencies, weights, width):
@@ -341,7 +417,7 @@ def levels(p2):
 
 def spectrum(unit, mode, op, grid, p, rng):
     rpm, pin, q, dp, _, _, power, eta, phi, _, _ = op
-    D, _, z, uneven, gap, _, pitch = unit.g
+    D, B, z, uneven, gap, _, pitch = unit.g
     fr = rpm/60
     tip = np.pi*unit.D*fr
     air_power = p.aero_eff*power*((tip/p.c)/.1)**p.mach_power
@@ -352,12 +428,29 @@ def spectrum(unit, mode, op, grid, p, rng):
     wt = air_power-wb
     freqs = unit.orders*fr
     # Keep budgets on the full positive axis; truncation never reallocates power to in-band cells.
-    bup = wb*(1-p.downstream_share)*broad_fraction(grid.edges,2.1*tip/unit.D)
-    bdown = wb*p.downstream_share*broad_fraction(grid.edges, .22*q/(p.core_face_m2*pitch*.001))
+    vortex_power = wb*p.vortex_band_fraction
+    wb_remaining = wb-vortex_power
+    bup = wb_remaining*(1-p.downstream_share)*broad_fraction(grid.edges,2.1*tip/unit.D)
+    bdown = wb_remaining*p.downstream_share*broad_fraction(grid.edges, .22*q/(p.core_face_m2*pitch*.001))
+    vortex_center = p.vortex_strouhal*tip/(B*.001)
+    vortex_sigma = max(.75*np.median(np.diff(grid.edges)),vortex_center*p.vortex_bandwidth_fraction)
+    vortex_band = gaussian_band(grid.edges,vortex_center,vortex_sigma,vortex_power)
     widths = fr*p.skirt_width_order*(1+max(0.,(.155-phi)/.155))
-    tone = lines(grid.edges,freqs,wt*(1-p.scatter_fraction)*unit.weights)
-    skirt = skirts(grid.edges,freqs,wt*p.scatter_fraction*unit.weights,widths)
-    outside_w = air_power - sum(x.sum() for x in (bup,bdown,tone,skirt))
+    order_weights = roughen_weights(unit.weights,rng,p.tonal_level_jitter_db)
+    shaft_power = wt*p.shaft_aero_tone_fraction
+    blade_power = wt-shaft_power
+    tone = lines(grid.edges,freqs,blade_power*(1-p.scatter_fraction)*order_weights,p.tonal_line_width_fraction)
+    skirt = skirts(grid.edges,freqs,blade_power*p.scatter_fraction*order_weights,widths)
+    shaft_orders = np.array([1.,2.])
+    shaft_order_weights = roughen_weights(
+        np.array([1-p.shaft_aero_second_order_share,p.shaft_aero_second_order_share]),
+        rng,p.tonal_level_jitter_db)
+    shaft_freqs = shaft_orders*fr
+    shaft_tone = lines(grid.edges,shaft_freqs,shaft_power*(1-p.shaft_aero_scatter_fraction)*shaft_order_weights,
+                       p.tonal_line_width_fraction)
+    shaft_skirt = skirts(grid.edges,shaft_freqs,shaft_power*p.shaft_aero_scatter_fraction*shaft_order_weights,
+                         fr*p.shaft_aero_skirt_width_order)
+    outside_w = air_power - sum(x.sum() for x in (bup,bdown,vortex_band,tone,skirt,shaft_tone,shaft_skirt))
     if outside_w < -1e-12*max(air_power,1e-30):
         raise ArithmeticError("source energy closure failure")
     gu, gd = unit.transfers(mode,q,grid,p)
@@ -365,15 +458,21 @@ def spectrum(unit, mode, op, grid, p, rng):
     wall_force = p.wall_pressure_coeff*(p.rho*tip*tip/2)*unit.wall_area*p.shell_projection
     wall = abs(unit.wall_force_to_pressure)**2*wall_force**2*broad_fraction(grid.edges,.95*tip/unit.D)
     force1 = p.unbalance_kg_m*(2*np.pi*fr)**2/np.sqrt(2)
-    mech = lines(grid.edges,np.array([1,2])*fr,force1**2*np.array([1,p.second_mech_force_ratio**2]))
+    mech_energy = force1**2*np.array([1,p.second_mech_force_ratio**2])
+    mech_energy = roughen_weights(mech_energy,rng,p.tonal_level_jitter_db*.5)
+    mech = lines(grid.edges,np.array([1,2])*fr,mech_energy,p.tonal_line_width_fraction)
     torque = power/(2*np.pi*fr)
-    em = lines(grid.edges,np.asarray(p.motor_orders)*fr,(p.motor_force_per_torque*torque*np.asarray(p.motor_force_ratios))**2)
-    components = np.array([bup*gu+bdown*gd,wall,tone*gu,skirt*gu,mech*abs(unit.mount)**2,em*abs(unit.mount)**2])
+    em_energy = (p.motor_force_per_torque*torque*np.asarray(p.motor_force_ratios))**2
+    em_energy = roughen_weights(em_energy,rng,p.tonal_level_jitter_db*.5)
+    em = lines(grid.edges,np.asarray(p.motor_orders)*fr,em_energy,p.tonal_line_width_fraction)
+    components = np.array([bup*gu+bdown*gd,wall,tone*gu,skirt*gu,mech*abs(unit.mount)**2,
+                           em*abs(unit.mount)**2,(shaft_tone+shaft_skirt)*gu,vortex_band*gd])
     if not np.isfinite(components).all() or np.any(components<0):
         raise ArithmeticError("invalid physical components")
     clean = components.sum(axis=0)
-    diffuse = components[[0,1,3]].sum(axis=0) + grid.width*p.noise_floor_Pa2_per_Hz
-    narrow_lines = components[[2,4,5]].sum(axis=0)
+    diffuse = components[[0,1,3,7]].sum(axis=0) + grid.width*p.noise_floor_Pa2_per_Hz
+    diffuse = correlated_roughness(diffuse,grid,rng,p)
+    narrow_lines = components[[2,4,5,6]].sum(axis=0)
     if p.effective_averages>0:
         # Boundary subcells of one native FFT bin share the same surrogate observation factor.
         ripple = rng.gamma(p.effective_averages,1/p.effective_averages,grid.native.max()+1)[grid.native]
@@ -389,8 +488,8 @@ def spectrum(unit, mode, op, grid, p, rng):
     for s in ("A","Z"):
         if not np.isclose(pr["bands_window_"+s].sum()+pr["below25_"+s],pr["total_"+s],rtol=1e-12,atol=1e-28):
             raise ArithmeticError("band closure failure")
-    tonal_nb = comp_nb[[2,4,5]].sum(axis=0)
-    other_nb = comp_nb[[0,1,3]].sum(axis=0)
+    tonal_nb = comp_nb[[2,4,5,6]].sum(axis=0)
+    other_nb = comp_nb[[0,1,3,7]].sum(axis=0)
     prom = (grid.nb>=100)&(grid.nb<=8000)&(other_nb>0)
     prominence = (10*np.log10(1+tonal_nb[prom]/other_nb[prom])).max() if prom.any() else np.nan
     return dict(component_p2_nb=comp_nb.astype("f4"), clean_p2_nb_A=clean_a.astype("f4"),
@@ -500,14 +599,14 @@ def regressions():
     sample = spectrum(unit,0,row,grid,p,rng)
     from_parts = levels(sample["component_p2_nb"].astype(float).sum())
     assert abs(from_parts-sample["oaspl_clean_20_10000"][0])<1e-5
-    assert np.isclose(sample["oaspl_20_10000"][0],sample["oaspl_clean_20_10000"][0])
+    assert abs(sample["oaspl_20_10000"][0]-sample["oaspl_clean_20_10000"][0]) < .01
     finer = Grid(2)
     res2 = spectrum(Unit(g,finer,p),0,row,finer,p,rng)
     noise = Params(noise_floor_Pa2_per_Hz=1e-11,effective_averages=40)
     obs1 = spectrum(unit,0,row,grid,noise,np.random.default_rng(3))
     obs2 = spectrum(unit,0,row,grid,noise,np.random.default_rng(3))
     assert np.array_equal(obs1["spec_nb_db"],obs2["spec_nb_db"])
-    assert np.array_equal(sample["component_p2_nb"],obs1["component_p2_nb"])
+    assert np.array_equal(obs1["component_p2_nb"],obs2["component_p2_nb"])
     assert not np.array_equal(sample["spec_nb_db"],obs1["spec_nb_db"])
     return dict(equal_pitch_orders=order.tolist(),families_sum=float(weight.sum()),rejected_no_root=True,
                 white_covered_20_10000_Hz=float(white["total_Z"]),white_full_10k_band_Hz=float(white["bands_full_Z"][-1]),
