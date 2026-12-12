@@ -1,6 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""从 v4bbd_dataset 画两张代表性频谱图."""
+"""从 v4bbd_dataset 画两张代表性频谱图.
+
+用法: python plot_spectra.py [数据目录]   (默认 ../data/v40/v4bbd_dataset)
+"""
+import sys
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -10,7 +14,7 @@ import matplotlib as mpl
 mpl.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 mpl.rcParams["axes.unicode_minus"] = False
 
-o = "v4bbd_dataset"
+o = sys.argv[1] if len(sys.argv) > 1 else "data/v40/v4bbd_dataset"
 R = pd.read_csv(f"{o}/runs.csv")
 S = np.load(f"{o}/spectra_measured_dB.npy").astype(float)
 f = np.load(f"{o}/freq_Hz.npy").astype(float)

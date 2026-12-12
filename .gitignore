@@ -1,26 +1,19 @@
+# ===== Python =====
 __pycache__/
 *.py[cod]
-v4_reference_full/
-v4_2_preview/
-v4_2_reference_full/
-v4_checks_local.json
-grigg_fig5b_repeat.csv
-v4_synthetic_5040.zip
 
-# ===== 大型数据产物：不入库，走 GitHub Release / 网盘 =====
+# ===== 大体积数据产物：不入库，走 GitHub Release / 网盘 =====
 *.npy
 *.npz
 *.zip
 *.7z
 *.tar.gz
-# 生成的数据集目录（含 spectra_*.npy 等大文件）
-*_dataset*/
-*_dataset_*/
-v4_3_narrowband/
-v4_3_reference_full/
-data1210/v41_extract/v41_nocouple/
-data1210/v41_extract/v41_couple/
-data1210/v41_extract/v41_couple_trim4/
-data1210/v41_extract/v41_couple_trim6/
+
+# 数据集目录（均可由 src/ 下生成器重建）
+data/v41/
+data/v40/
+data/legacy/
+data/archive/
+
 # 交付包中的大谱矩阵（小表仍入库）
-data1210/Dataset_Package/spectra_measured_dB.npy
+data/deliverable/Dataset_Package/spectra_measured_dB.npy

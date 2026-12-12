@@ -27,6 +27,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 import hvac_v4 as v41  # noqa: E402
 
@@ -382,14 +383,14 @@ def build_readme(dest: Path, m43: dict, units_df: pd.DataFrame,
 
 
 def main() -> None:
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "v4_3_reference_full"
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "v4_3_tables"
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "legacy" / "v4_3_reference_full"
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "legacy" / "v4_3_tables"
     if not (src / "manifest.json").is_file():
         raise SystemExit(f"未找到 v4.3 数据: {src}")
     out.mkdir(parents=True, exist_ok=True)
 
     m43 = json.loads((src / "manifest.json").read_text(encoding="utf-8"))
-    v42_dir = HERE / "v4_2_reference_full"
+    v42_dir = ROOT / "data" / "legacy" / "v4_2_reference_full"
     m42 = json.loads((v42_dir / "manifest.json").read_text(encoding="utf-8")) if (v42_dir / "manifest.json").is_file() else {}
 
     units_df = build_units_frame(m43["models"])

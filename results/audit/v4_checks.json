@@ -1,0 +1,217 @@
+{
+  "operators": {
+    "equal_pitch_orders": [
+      41,
+      82
+    ],
+    "families_sum": 1.0,
+    "rejected_no_root": true,
+    "white_covered_20_10000_Hz": 9980.0,
+    "white_full_10k_band_Hz": 2307.675161682182,
+    "uncovered_20_to_first_band_Hz": 2.3872113856834005,
+    "A_at_1k_dB": 0.00014152769487925384,
+    "check_unit": 0,
+    "check_mode": "face",
+    "check_rpm": 2600,
+    "check_Pin_Pa": -60,
+    "flow_residual_Pa": 1.6413537196058314e-11,
+    "stored_components_minus_total_Z_dB": 3.536172243912006e-09,
+    "df2_minus_df4_Z_A_dB": [
+      -5.411521438247746e-05,
+      -1.4480932776450572e-05
+    ],
+    "seeded_observation_reproduced": true,
+    "physical_labels_invariant_to_observation": true
+  },
+  "saved_full_database": {
+    "manifest": {
+      "requested": 5040,
+      "accepted": 5040,
+      "rejected": 0,
+      "by_split": {
+        "train": 3360,
+        "validation": 840,
+        "test": 840
+      },
+      "max_abs_flow_residual_Pa": 3.406057658139616e-10,
+      "max_rel_A_common_band_closure": 4.059628351827444e-15
+    },
+    "unique_keys": 5040,
+    "structure_counts": {
+      "train": 40,
+      "validation": 10,
+      "test": 10
+    },
+    "max_stored_errors_dB": {
+      "parts_vs_clean_Z_dB": 5.0218872615914734e-08,
+      "Z_stored_nb_dB": 4.053798576819645e-07,
+      "Z_stored_band_dB": 2.842170943040401e-14,
+      "A_stored_nb_dB": 6.941716748087856e-07,
+      "A_stored_band_dB": 2.842170943040401e-14
+    }
+  },
+  "sensitivity": {
+    "geometry": [
+      150.0,
+      67.5,
+      41.0,
+      0.045,
+      0.09,
+      51.5,
+      1.55
+    ],
+    "condition": "face, 2600 rpm, Pin=-60 Pa",
+    "nominal_Q_m3h_LpA": [
+      363.0521627149537,
+      66.75689148834059
+    ],
+    "finite_contrasts": {
+      "D_imp_mm": {
+        "low": 148.5,
+        "high": 151.5,
+        "high_minus_low_Q_m3h_and_LpA_dB": [
+          12.481152032394391,
+          0.52072516280613
+        ]
+      },
+      "B_imp_mm": {
+        "low": 66.25,
+        "high": 68.75,
+        "high_minus_low_Q_m3h_and_LpA_dB": [
+          4.403439325425893,
+          0.12238710319032009
+        ]
+      },
+      "Z_blade": {
+        "low": 39.0,
+        "high": 43.0,
+        "high_minus_low_Q_m3h_and_LpA_dB": [
+          0.10018689406689418,
+          -0.0001425659083622577
+        ]
+      },
+      "uneven_mod_rad": {
+        "low": 0.0405,
+        "high": 0.049499999999999995,
+        "high_minus_low_Q_m3h_and_LpA_dB": [
+          -0.28143872840894346,
+          -0.0071764753692775685
+        ]
+      },
+      "tongue_gap_over_D": {
+        "low": 0.086,
+        "high": 0.094,
+        "high_minus_low_Q_m3h_and_LpA_dB": [
+          -2.2319873516447615,
+          -0.11019391348328611
+        ]
+      },
+      "H_evap_mm": {
+        "low": 50.15,
+        "high": 52.85,
+        "high_minus_low_Q_m3h_and_LpA_dB": [
+          -3.91646162540286,
+          -0.018497136036287998
+        ]
+      },
+      "fin_pitch_mm": {
+        "low": 1.5150000000000001,
+        "high": 1.585,
+        "high_minus_low_Q_m3h_and_LpA_dB": [
+          5.399429232285911,
+          0.015123162045981076
+        ]
+      }
+    },
+    "illustrative_parameter_MC_n": 128,
+    "seed": 404,
+    "Q_m3h_LpA_percentiles_05_50_95": [
+      [
+        340.6522798233637,
+        64.87668095476971
+      ],
+      [
+        361.31980778423906,
+        66.56944418756945
+      ],
+      [
+        383.31937541364687,
+        68.38085664091136
+      ]
+    ]
+  },
+  "external_trend": {
+    "purpose": "provisional relative trend; geometry, inlet pressure, recirculation mapping, bandwidth and room unmatched",
+    "model": "60 default synthetic structures, foot, 0 Pa, virtual rear 1 m, 20-10000 Hz, no parameter fit",
+    "reference_doi": "10.3390/app11219811",
+    "n_physical_units": 1,
+    "anchor_rpm": 1000,
+    "rpm": [
+      1000.0,
+      1500.0,
+      2000.0,
+      2500.0,
+      3000.0,
+      3500.0,
+      4000.0
+    ],
+    "digitized_A_dB": [
+      34.6,
+      44.6,
+      47.5,
+      56.1,
+      60.9,
+      64.8,
+      67.4
+    ],
+    "observed_change_dB": [
+      0.0,
+      10.0,
+      12.899999999999999,
+      21.5,
+      26.299999999999997,
+      30.199999999999996,
+      32.800000000000004
+    ],
+    "predicted_change_dB_q05_q50_q95": [
+      [
+        0.0,
+        11.03163488757452,
+        18.5877737723126,
+        23.88830749914567,
+        28.333507499949107,
+        32.113733812557044,
+        35.418758864727444
+      ],
+      [
+        0.0,
+        11.249193687232125,
+        19.155064854246746,
+        24.635056967180578,
+        29.169210946535813,
+        33.02082001926934,
+        36.35249636646397
+      ],
+      [
+        0.0,
+        11.414200062132073,
+        19.43296094231588,
+        25.141994656211775,
+        29.738064609227717,
+        33.55814108391425,
+        36.89569308226683
+      ]
+    ],
+    "median_error_by_speed_dB": [
+      0.0,
+      1.2491936872321254,
+      6.255064854246747,
+      3.135056967180578,
+      2.8692109465358158,
+      2.820820019269341,
+      3.552496366463963
+    ],
+    "mean_abs_change_error_excluding_anchor_dB": 3.313640473488095,
+    "max_abs_change_error_excluding_anchor_dB": 6.255064854246747
+  }
+}

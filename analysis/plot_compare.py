@@ -1,13 +1,17 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""v4bbd 数据集对比图: 工作模式 / 叶轮 / 基座. Z 计权窄带谱."""
+"""v4bbd 数据集对比图: 工作模式 / 叶轮 / 基座. Z 计权窄带谱.
+
+用法: python plot_compare.py [数据目录]   (默认 data/v40/v4bbd_dataset)
+"""
+import sys
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib as mpl
 mpl.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 mpl.rcParams["axes.unicode_minus"] = False
 
-o = "v4bbd_dataset"
+o = sys.argv[1] if len(sys.argv) > 1 else "data/v40/v4bbd_dataset"
 R = pd.read_csv(f"{o}/runs.csv")
 S = np.load(f"{o}/spectra_measured_dB.npy").astype(float)
 f = np.load(f"{o}/freq_Hz.npy").astype(float)
