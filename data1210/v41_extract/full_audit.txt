@@ -1,0 +1,25 @@
+rows: 3510 designs: 117 target complete: True
+OASPL reconstruction max abs error dB: 4.1118382654303787e-07
+max acoustic/shaft ratio: 2.2386957523003334e-06
+detected fraction: 0.9868945868945869
+reference condition statistics:
+        rpm_meas  Q_meas_m3h  dP_fan_total_meas_Pa  OASPL_dBA  BPF_prominence_dB  BPF_source_Lw_dB  wake_correction_dB
+min       3483.0  519.814672            388.566664  68.503596           8.046787         60.889746           -1.528246
+median    3658.0  570.726527            446.327513  71.349155          12.508410         68.408410            0.000000
+max       3832.0  615.424934            502.474008  76.835750          18.328432         76.071540            2.034555
+reference tone estimation error (detected only):
+count    117.000000
+mean       0.169807
+std        0.284589
+min       -0.378965
+25%       -0.031114
+50%        0.106635
+75%        0.353677
+max        1.197467
+reference Pearson (descriptive only):
+                  OASPL_dBA  BPF_prominence_dB  BPF_source_Lw_dB
+b2_mm             -0.006232           0.185613          0.020658
+D1_D2             -0.092654           0.102607         -0.039851
+beta2_deg          0.382786           0.240150          0.244278
+tongue_gap_ratio  -0.385428          -0.471205         -0.811601
+evap_thk_mm       -0.374822          -0.132411         -0.019261

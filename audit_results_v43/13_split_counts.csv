@@ -1,0 +1,4 @@
+﻿split,records,units
+test,840,10
+train,3360,40
+validation,840,10

@@ -1,0 +1,13 @@
+{
+  "input": "v4_3_reference_full",
+  "output": "audit_results_v43",
+  "expected_units": 60,
+  "seed": 42,
+  "rho": 1.2,
+  "closure_tol": 0.1,
+  "oct_tol": 0.5,
+  "peak_prominence": 6.0,
+  "rpm_uncertainty": 2.0,
+  "max_pca": 128,
+  "quality_only": false
+}

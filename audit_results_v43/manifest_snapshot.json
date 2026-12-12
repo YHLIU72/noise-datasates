@@ -1,0 +1,1315 @@
+{
+  "version": "4.3",
+  "provenance": "frequency_domain_synthetic_microphone_chain_from_v4.2",
+  "data_kind": "frequency_domain_synthetic_microphone_chain",
+  "experimental_data": false,
+  "measurement_data": false,
+  "calibration_status": "typical manufacturer specifications and chart readings; not calibrated to a serial-numbered microphone, ADC, test room or target HVAC assembly",
+  "output_scope": "simulated rear 1 m measurement point; not a real microphone recording",
+  "source_database_version": "4.2",
+  "source_database_provenance": "synthetic_frequency_domain_with_background",
+  "seed": 20261207,
+  "random_seed_streams": {
+    "record_observation": 530
+  },
+  "grid": {
+    "df_Hz": 4,
+    "points": 2496,
+    "range_Hz": [
+      20,
+      10000
+    ],
+    "frequency_cell_widths_Hz": "4 Hz interior; 2 Hz at 20 Hz and 10 kHz integration boundaries",
+    "spectrum_units": {
+      "mic_voltage_v2_nb": "V^2 per frequency cell",
+      "mic_equiv_p2_nb": "Pa^2 per frequency cell before free-field correction",
+      "report_p2_nb": "Pa^2 per frequency cell after free-field correction"
+    },
+    "level_reference_Pa": 2e-05
+  },
+  "instrument_chain": {
+    "microphone": "Br\u00fcel & Kj\u00e6r Type 4190, typical response",
+    "preamplifier": "Br\u00fcel & Kj\u00e6r Type 2669, typical loaded attenuation -0.2 dB",
+    "effective_sensitivity_V_per_Pa": 0.048861861047790535,
+    "nominal_microphone_sensitivity_mV_per_Pa": 50.0,
+    "loaded_sensitivity_attenuation_dB": -0.2,
+    "measurement_point_m": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "microphone_orientation": "0 degree free-field response facing the HVAC assembly",
+    "device_response": "typical 0 degree free-field curve, approximate chart digitization",
+    "background_response": "typical random-incidence curve, approximate chart digitization",
+    "free_field_low_frequency_cutoff_Hz": 1.5,
+    "self_noise": {
+      "chart_reading_status": "approximate visual digitization of handbook Figure 4.16",
+      "reference_integral_range_Hz": [
+        20,
+        20000
+      ],
+      "reference_Lin_dB_SPL": 17.0,
+      "reference_A_dB_SPL": 15.0,
+      "achieved_Lin_dB_SPL": 17.0,
+      "achieved_A_dB_SPL": 15.0,
+      "chart_shape_power_tilt_dB_per_decade": -0.8006991114152887,
+      "chart_shape_global_power_scale": 0.9117112122409466,
+      "frequency_cell_width_Hz": "4 Hz interior; 2 Hz at 20 Hz and 20 kHz boundaries",
+      "band_levels_dB_SPL": [
+        6.0,
+        4.5,
+        3.2,
+        1.5,
+        0.0,
+        -1.2,
+        -2.0,
+        -2.5,
+        -2.8,
+        -3.0,
+        -3.2,
+        -3.2,
+        -3.0,
+        -2.5,
+        -1.5,
+        -0.5,
+        0.5,
+        1.3,
+        2.2,
+        3.1,
+        3.8,
+        4.5,
+        5.0,
+        5.4,
+        5.7,
+        5.8,
+        5.8,
+        5.5,
+        4.9,
+        3.8,
+        2.5
+      ],
+      "band_centers_Hz": [
+        19.952623149688797,
+        25.118864315095795,
+        31.622776601683793,
+        39.810717055349734,
+        50.11872336272722,
+        63.09573444801933,
+        79.43282347242814,
+        100.0,
+        125.89254117941672,
+        158.48931924611134,
+        199.526231496888,
+        251.188643150958,
+        316.22776601683796,
+        398.1071705534972,
+        501.18723362727224,
+        630.9573444801932,
+        794.3282347242815,
+        1000.0,
+        1258.9254117941673,
+        1584.8931924611136,
+        1995.2623149688795,
+        2511.8864315095802,
+        3162.2776601683795,
+        3981.0717055349724,
+        5011.872336272722,
+        6309.573444801933,
+        7943.282347242815,
+        10000.0,
+        12589.254117941675,
+        15848.931924611134,
+        19952.623149688796
+      ]
+    },
+    "adc": {
+      "sample_rate_Hz": 48000.0,
+      "input_peak_range_V": [
+        -5.0,
+        5.0
+      ],
+      "resolution_bits": 24,
+      "model": "ideal uniform quantizer; no analog noise, distortion, clipping or dither",
+      "quantization_noise_variance_V2": 2.960594732333751e-14
+    },
+    "welch_approximation": {
+      "record_duration_s": 3.0,
+      "segment_samples": 12000,
+      "segment_duration_s": 0.25,
+      "overlap_fraction": 0.5,
+      "frequency_resolution_Hz": 4.0,
+      "effective_averages": 22.0,
+      "power_spreading_kernel": [
+        0.16666666666666666,
+        0.6666666666666666,
+        0.16666666666666666
+      ],
+      "broadband_gain_correlation_kernel": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "limitation": "frequency-domain approximation; no time waveform, leakage phase or clipping model"
+    },
+    "references": {
+      "4190_product": "https://www.hbkworld.com/en/products/transducers/acoustic/microphone-cartridges/free-field/4190",
+      "4190_handbook_chapter_4": "https://www.bksv.com/media/doc/be1373.pdf",
+      "2669_product_data": "https://www.bksv.com/media/doc/bp1422.pdf",
+      "automotive_HVAC_measurement_paper": "https://www.fan2025.org/archives/fan2015/papers/fp-pdf-92-MINARD.pdf",
+      "welch_method": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html"
+    },
+    "code_sha256": "f08a4b1ae9eed81be65079f295912a81abe6a089cdbcfd044d83cd3f55fba2ac"
+  },
+  "source_components": [
+    "air_broadband",
+    "hydrodynamic_wall",
+    "blade_order_lines",
+    "scattered_skirts",
+    "mechanical_orders",
+    "electromagnetic_orders",
+    "air_rotational_orders",
+    "vortex_shedding_band"
+  ],
+  "mode_names": [
+    "face",
+    "face_foot",
+    "foot",
+    "defrost"
+  ],
+  "operating_fields": [
+    "rpm",
+    "Pin_Pa",
+    "Q_m3s",
+    "dp_fan_total_Pa",
+    "dp_core_Pa",
+    "dp_other_incl_exit_Pa",
+    "Pshaft_W",
+    "eta_total",
+    "phi",
+    "residual_Pa",
+    "dR_dQ_Pa_s_m3"
+  ],
+  "geometry_fields": [
+    "D_imp_mm",
+    "B_imp_mm",
+    "Z_blade",
+    "uneven_mod_rad",
+    "tongue_gap_over_D",
+    "H_evap_mm",
+    "fin_pitch_mm"
+  ],
+  "models": [
+    {
+      "unit": 0,
+      "split": "train",
+      "geometry": [
+        151.63196200671283,
+        55.40707833306574,
+        37.0,
+        0.011198327422386606,
+        0.09728963955663078,
+        57.096566898663156,
+        1.6901652860725584
+      ],
+      "file": "unit_000.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 1,
+      "split": "train",
+      "geometry": [
+        138.24575691838893,
+        70.8226372312626,
+        37.0,
+        0.06435021339765418,
+        0.06936469381702236,
+        60.70899923470425,
+        1.2446854532521998
+      ],
+      "file": "unit_001.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 2,
+      "split": "train",
+      "geometry": [
+        159.91740550040598,
+        74.65690240823051,
+        37.0,
+        0.023916797735658437,
+        0.12993157445056336,
+        51.528930247426096,
+        1.4956166710361982
+      ],
+      "file": "unit_002.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 3,
+      "split": "train",
+      "geometry": [
+        157.2996254013432,
+        78.54164896613572,
+        37.0,
+        0.08048430493768834,
+        0.08372490145010389,
+        41.60971043024068,
+        1.4687308388936617
+      ],
+      "file": "unit_003.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 4,
+      "split": "train",
+      "geometry": [
+        164.08967701036164,
+        65.85295025257545,
+        37.0,
+        0.034113622984684726,
+        0.10572154145727589,
+        54.855837497767084,
+        1.4249962569158876
+      ],
+      "file": "unit_004.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 5,
+      "split": "train",
+      "geometry": [
+        136.8818302426977,
+        63.07213345248371,
+        37.0,
+        0.04966127444719453,
+        0.12153376385212723,
+        48.3531097730159,
+        1.644986958637847
+      ],
+      "file": "unit_005.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 6,
+      "split": "train",
+      "geometry": [
+        141.28788424080588,
+        64.99471315733632,
+        37.0,
+        0.08529108237597621,
+        0.058761587541452553,
+        43.76905369369745,
+        1.335411365568122
+      ],
+      "file": "unit_006.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 7,
+      "split": "train",
+      "geometry": [
+        144.56473814593892,
+        60.430645159760374,
+        37.0,
+        0.018151449449404753,
+        0.09378033172242967,
+        60.253532993674284,
+        1.7632547699287768
+      ],
+      "file": "unit_007.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 8,
+      "split": "validation",
+      "geometry": [
+        148.62095136350027,
+        72.38562620555686,
+        37.0,
+        0.04121122258437792,
+        0.05277713974876687,
+        40.06639293020884,
+        1.8613922491596004
+      ],
+      "file": "unit_008.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 9,
+      "split": "validation",
+      "geometry": [
+        153.34703113328442,
+        69.4725412312076,
+        37.0,
+        0.056024781843046274,
+        0.11516141438420582,
+        45.17357861248032,
+        1.297334579323922
+      ],
+      "file": "unit_009.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 10,
+      "split": "test",
+      "geometry": [
+        145.6947480387504,
+        58.2570361968803,
+        37.0,
+        0.0050672941713721725,
+        0.07638976267309357,
+        64.8697719563087,
+        1.7908200900841198
+      ],
+      "file": "unit_010.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 11,
+      "split": "test",
+      "geometry": [
+        160.56583264210852,
+        76.73492237420824,
+        37.0,
+        0.07182883128372149,
+        0.08258930284211119,
+        51.02238490922626,
+        1.5663328517447603
+      ],
+      "file": "unit_011.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 12,
+      "split": "train",
+      "geometry": [
+        150.7841668539095,
+        78.12851199392118,
+        39.0,
+        0.016804695313603298,
+        0.08900367506504236,
+        59.9249942538363,
+        1.2893927912411542
+      ],
+      "file": "unit_012.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 13,
+      "split": "train",
+      "geometry": [
+        135.29462411131098,
+        61.985517570381546,
+        39.0,
+        0.08836024419896038,
+        0.10319750565900995,
+        48.73595833529017,
+        1.5162245745950866
+      ],
+      "file": "unit_013.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 14,
+      "split": "train",
+      "geometry": [
+        146.65795841164316,
+        57.00725989191766,
+        39.0,
+        0.025239637925275952,
+        0.07183653901908668,
+        62.23304329753802,
+        1.6847962590202261
+      ],
+      "file": "unit_014.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 15,
+      "split": "train",
+      "geometry": [
+        162.04913645359304,
+        70.03442396169334,
+        39.0,
+        0.06032318017975947,
+        0.08085538972449595,
+        62.92633903607492,
+        1.4668749713467768
+      ],
+      "file": "unit_015.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 16,
+      "split": "train",
+      "geometry": [
+        156.18251215215747,
+        71.90341248664203,
+        39.0,
+        0.0597402695238351,
+        0.0549284053042469,
+        51.97731308485799,
+        1.6069235341307924
+      ],
+      "file": "unit_016.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 17,
+      "split": "train",
+      "geometry": [
+        148.89574349237137,
+        64.09933213486877,
+        39.0,
+        0.00022848606093671286,
+        0.06386419558383738,
+        55.7646163110484,
+        1.3489242395891958
+      ],
+      "file": "unit_017.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 18,
+      "split": "train",
+      "geometry": [
+        142.39620028423906,
+        67.7103766502208,
+        39.0,
+        0.030903518082179057,
+        0.061086408918459,
+        51.22872213471135,
+        1.8934090418919092
+      ],
+      "file": "unit_018.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 19,
+      "split": "train",
+      "geometry": [
+        144.24728792913123,
+        65.97333110799224,
+        39.0,
+        0.010993593982465346,
+        0.125476770102055,
+        56.46253847959251,
+        1.2008908920523795
+      ],
+      "file": "unit_019.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 20,
+      "split": "validation",
+      "geometry": [
+        154.36258721661912,
+        75.65511692104776,
+        39.0,
+        0.0465589120617895,
+        0.10440979361773967,
+        43.74059523120811,
+        1.736847348498008
+      ],
+      "file": "unit_020.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 21,
+      "split": "validation",
+      "geometry": [
+        164.7237458932613,
+        59.83079600301163,
+        39.0,
+        0.04001351278189571,
+        0.12032981038556506,
+        45.34103733150728,
+        1.6587781321271777
+      ],
+      "file": "unit_021.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 22,
+      "split": "test",
+      "geometry": [
+        138.0394764402103,
+        58.30393648863922,
+        39.0,
+        0.07175673931450005,
+        0.09307922398051713,
+        38.9366407360238,
+        1.4082192523246948
+      ],
+      "file": "unit_022.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 23,
+      "split": "test",
+      "geometry": [
+        159.12541514580172,
+        76.33071829073948,
+        39.0,
+        0.08218381464194215,
+        0.11384719888639938,
+        40.29712589936541,
+        1.811774221253827
+      ],
+      "file": "unit_023.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 24,
+      "split": "train",
+      "geometry": [
+        138.71228809251784,
+        58.42551597777154,
+        41.0,
+        0.05023097949981479,
+        0.07672807105331048,
+        51.14334475640828,
+        1.6629741045269688
+      ],
+      "file": "unit_024.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 25,
+      "split": "train",
+      "geometry": [
+        135.34542263750126,
+        70.00110490975675,
+        41.0,
+        0.07416024089990222,
+        0.11355570950814077,
+        39.860105645357336,
+        1.7775154826672503
+      ],
+      "file": "unit_025.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 26,
+      "split": "train",
+      "geometry": [
+        157.56230900608776,
+        74.82279017915766,
+        41.0,
+        0.021597504392231803,
+        0.06459711327914804,
+        43.36240106691133,
+        1.2529872852281687
+      ],
+      "file": "unit_026.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 27,
+      "split": "train",
+      "geometry": [
+        153.73664176389522,
+        65.45095720726351,
+        41.0,
+        0.028064371507735563,
+        0.09213413311678359,
+        59.83981553497897,
+        1.558577715179935
+      ],
+      "file": "unit_027.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 28,
+      "split": "train",
+      "geometry": [
+        160.1908874787133,
+        63.07429135742329,
+        41.0,
+        0.007376754750635032,
+        0.060442994247875775,
+        45.915349497355244,
+        1.2961528225644627
+      ],
+      "file": "unit_028.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 29,
+      "split": "train",
+      "geometry": [
+        147.79428269995586,
+        72.79676226290911,
+        41.0,
+        0.07891569079943082,
+        0.07261221981540532,
+        62.182220419458744,
+        1.884898348171492
+      ],
+      "file": "unit_029.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 30,
+      "split": "train",
+      "geometry": [
+        140.58709769872462,
+        63.42955630946548,
+        41.0,
+        0.035808515797316094,
+        0.08639334424228277,
+        47.7091664826921,
+        1.4641776180893378
+      ],
+      "file": "unit_030.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 31,
+      "split": "train",
+      "geometry": [
+        144.97998274485374,
+        56.95366442933919,
+        41.0,
+        0.055628830757910676,
+        0.10366972632406973,
+        52.566581500083856,
+        1.522537890830328
+      ],
+      "file": "unit_031.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 32,
+      "split": "validation",
+      "geometry": [
+        162.9055713938014,
+        79.9988259745233,
+        41.0,
+        0.01014941745462441,
+        0.12455343609888064,
+        58.00915174410453,
+        1.3284168029979888
+      ],
+      "file": "unit_032.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 33,
+      "split": "validation",
+      "geometry": [
+        145.27533029749355,
+        77.36938630268179,
+        41.0,
+        0.08933116569124476,
+        0.055612637225012834,
+        55.58744915869042,
+        1.6760458794308066
+      ],
+      "file": "unit_033.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 34,
+      "split": "test",
+      "geometry": [
+        157.28980943619237,
+        68.39859052876844,
+        41.0,
+        0.06323030252808602,
+        0.10007920951576864,
+        40.947418449135206,
+        1.8290161692078337
+      ],
+      "file": "unit_034.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 35,
+      "split": "test",
+      "geometry": [
+        151.5551743523821,
+        60.39879017090583,
+        41.0,
+        0.04309853277719052,
+        0.122567451373501,
+        64.73398493190871,
+        1.383726991967942
+      ],
+      "file": "unit_035.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 36,
+      "split": "train",
+      "geometry": [
+        138.21612179997618,
+        55.74905441444238,
+        43.0,
+        0.024626506997400797,
+        0.08174075448561222,
+        60.82775466917323,
+        1.6158340008589192
+      ],
+      "file": "unit_036.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 37,
+      "split": "train",
+      "geometry": [
+        141.28943608160662,
+        70.07560559102596,
+        43.0,
+        0.021232932657099423,
+        0.05375211713978901,
+        42.01730795362608,
+        1.5438965018388418
+      ],
+      "file": "unit_037.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 38,
+      "split": "train",
+      "geometry": [
+        156.64411690001995,
+        79.28567323991165,
+        43.0,
+        0.07963598062263944,
+        0.06388194166273019,
+        63.42844565486685,
+        1.4176694563162218
+      ],
+      "file": "unit_038.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 39,
+      "split": "train",
+      "geometry": [
+        145.41728339696368,
+        65.47955931095727,
+        43.0,
+        0.08703951445880591,
+        0.11380491457935113,
+        54.67599691129921,
+        1.854648875548265
+      ],
+      "file": "unit_039.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 40,
+      "split": "train",
+      "geometry": [
+        154.44262255176062,
+        64.42806192672386,
+        43.0,
+        0.061635044475347005,
+        0.10337437112890194,
+        47.92255271948013,
+        1.4388872677462416
+      ],
+      "file": "unit_040.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 41,
+      "split": "train",
+      "geometry": [
+        159.45628841572687,
+        60.15334414180445,
+        43.0,
+        0.03190471909353135,
+        0.09967584405265467,
+        39.57514862593007,
+        1.8324740500518677
+      ],
+      "file": "unit_041.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 42,
+      "split": "train",
+      "geometry": [
+        144.85541407914837,
+        61.35105235954608,
+        43.0,
+        0.05546532789284329,
+        0.09408837787780128,
+        45.81274758186118,
+        1.758247780447225
+      ],
+      "file": "unit_042.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 43,
+      "split": "train",
+      "geometry": [
+        150.95173810001646,
+        57.98787965254331,
+        43.0,
+        0.0002540452363628401,
+        0.062017724168310605,
+        60.07746128403406,
+        1.6042254197967698
+      ],
+      "file": "unit_043.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 44,
+      "split": "validation",
+      "geometry": [
+        164.68282815510398,
+        76.4685816305388,
+        43.0,
+        0.03791048357475542,
+        0.0852707060517883,
+        52.61586307442227,
+        1.2885022563321018
+      ],
+      "file": "unit_044.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 45,
+      "split": "validation",
+      "geometry": [
+        160.2342137324358,
+        68.01801708159303,
+        43.0,
+        0.01247011551464298,
+        0.12488030344079991,
+        49.90353413664322,
+        1.2134679044536103
+      ],
+      "file": "unit_045.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 46,
+      "split": "test",
+      "geometry": [
+        137.48476577358474,
+        73.60477864356892,
+        43.0,
+        0.04737358920201402,
+        0.0722072912047564,
+        56.43779799713553,
+        1.3244577895249494
+      ],
+      "file": "unit_046.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 47,
+      "split": "test",
+      "geometry": [
+        148.03051868713493,
+        74.99645176039688,
+        43.0,
+        0.07290183357022874,
+        0.11706129764473597,
+        44.19877981681562,
+        1.6910449201073345
+      ],
+      "file": "unit_047.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 48,
+      "split": "train",
+      "geometry": [
+        150.8127203070847,
+        75.20540571195005,
+        45.0,
+        0.08249079712631409,
+        0.1091455807838185,
+        64.68240300448205,
+        1.7211434858320773
+      ],
+      "file": "unit_048.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 49,
+      "split": "train",
+      "geometry": [
+        164.56701995209372,
+        69.21877805792829,
+        45.0,
+        0.009114896453614211,
+        0.07778320672111526,
+        57.98428145390576,
+        1.416783864172615
+      ],
+      "file": "unit_049.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 50,
+      "split": "train",
+      "geometry": [
+        159.56905655804601,
+        77.48600763612386,
+        45.0,
+        0.004079359932859583,
+        0.12984164468427362,
+        49.47972986732669,
+        1.3140283885775483
+      ],
+      "file": "unit_050.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 51,
+      "split": "train",
+      "geometry": [
+        149.71220024275055,
+        79.13095821957218,
+        45.0,
+        0.06740817214317743,
+        0.1216901180460868,
+        54.74484752585972,
+        1.7619426752896183
+      ],
+      "file": "unit_051.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 52,
+      "split": "train",
+      "geometry": [
+        138.14707269418952,
+        64.06242539116677,
+        45.0,
+        0.02621793325122597,
+        0.09111011585392806,
+        39.89794068572879,
+        1.8759325361163426
+      ],
+      "file": "unit_052.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 53,
+      "split": "train",
+      "geometry": [
+        137.09966443566276,
+        57.30714240235408,
+        45.0,
+        0.04193564479994094,
+        0.07360080541462376,
+        52.85531839219869,
+        1.6249132082143432
+      ],
+      "file": "unit_053.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 54,
+      "split": "train",
+      "geometry": [
+        153.0762684194421,
+        55.34128706869947,
+        45.0,
+        0.04910029811943729,
+        0.06407688945032727,
+        62.42411422505043,
+        1.4467964382158205
+      ],
+      "file": "unit_054.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 55,
+      "split": "train",
+      "geometry": [
+        145.99860750500088,
+        63.06501578018419,
+        45.0,
+        0.01586451900928367,
+        0.10149725198907081,
+        59.593835261448675,
+        1.3476709712760928
+      ],
+      "file": "unit_055.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 56,
+      "split": "validation",
+      "geometry": [
+        160.44420780271454,
+        59.7218763040258,
+        45.0,
+        0.05787101643236683,
+        0.08730120426249319,
+        43.001830742529734,
+        1.4951116186070668
+      ],
+      "file": "unit_056.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 57,
+      "split": "validation",
+      "geometry": [
+        156.21032727648588,
+        73.52923056216622,
+        45.0,
+        0.036840552262416816,
+        0.05385524757737958,
+        41.381418284083544,
+        1.559816799710337
+      ],
+      "file": "unit_057.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 58,
+      "split": "test",
+      "geometry": [
+        142.68798606575902,
+        70.22101321458928,
+        45.0,
+        0.08944932287148488,
+        0.06231486156013274,
+        45.909098391728286,
+        1.2413215379713096
+      ],
+      "file": "unit_058.npz",
+      "accepted": 84,
+      "rejected": []
+    },
+    {
+      "unit": 59,
+      "split": "test",
+      "geometry": [
+        142.39210541537625,
+        65.53595220646221,
+        45.0,
+        0.07190001562888933,
+        0.11513152795551305,
+        49.01167531147963,
+        1.8229423226301336
+      ],
+      "file": "unit_059.npz",
+      "accepted": 84,
+      "rejected": []
+    }
+  ],
+  "summary": {
+    "requested": 5040,
+    "accepted": 5040,
+    "units": 60,
+    "conditions_per_unit": 84
+  },
+  "diagnostics": {
+    "grid_points": 2496,
+    "frequency_spacing_Hz": 4,
+    "tone_1kHz_kernel_relative_energy_error": 1.1102230246251565e-16,
+    "isolated_input_integrated_report_pressure_squared_Pa2": {
+      "device_only": 2.1785729512193183e-05,
+      "background_only": 8.255804071251164e-07,
+      "microphone_self_noise_only": 1.6706218377644565e-08,
+      "adc_only": 4.9878271046657814e-12
+    },
+    "BPF_tracking_unit000_face_mid_pressure": [
+      {
+        "rpm": 998.6031792163145,
+        "expected_BPF_Hz": 615.8052938500606,
+        "source_peak_Hz": 616.0,
+        "absolute_error_Hz": 0.19470614993940671
+      },
+      {
+        "rpm": 1528.8974606286943,
+        "expected_BPF_Hz": 942.8201007210281,
+        "source_peak_Hz": 944.0,
+        "absolute_error_Hz": 1.1798992789719023
+      },
+      {
+        "rpm": 2059.271318812749,
+        "expected_BPF_Hz": 1269.8839799345287,
+        "source_peak_Hz": 1272.0,
+        "absolute_error_Hz": 2.1160200654712753
+      },
+      {
+        "rpm": 2600.5536687390227,
+        "expected_BPF_Hz": 1603.674762389064,
+        "source_peak_Hz": 1604.0,
+        "absolute_error_Hz": 0.32523761093602843
+      },
+      {
+        "rpm": 3129.3896771980744,
+        "expected_BPF_Hz": 1929.7903009388126,
+        "source_peak_Hz": 1928.0,
+        "absolute_error_Hz": 1.7903009388126065
+      },
+      {
+        "rpm": 3660.381656904439,
+        "expected_BPF_Hz": 2257.2353550910707,
+        "source_peak_Hz": 2256.0,
+        "absolute_error_Hz": 1.2353550910706872
+      },
+      {
+        "rpm": 4199.553399107689,
+        "expected_BPF_Hz": 2589.724596116408,
+        "source_peak_Hz": 2588.0,
+        "absolute_error_Hz": 1.7245961164080654
+      }
+    ],
+    "self_noise_reference_integrals": {
+      "Lin_dB_SPL": 17.0,
+      "A_dB_SPL": 15.0,
+      "maximum_error_from_reference_dB": 0.0
+    },
+    "data_checks": "full run additionally checks every sample key and level closure",
+    "source_key_count": 5040,
+    "output_key_count": 5040,
+    "keys_preserved_unit_by_unit": true,
+    "max_relative_ZA_and_octave_closure": 6.547496461704642e-16,
+    "preview": {
+      "preview_cases": [
+        {
+          "sample_key": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "condition": "face_1000",
+          "rpm": 998.6031792163145,
+          "Pin_Pa_gauge": -4.919796753944044,
+          "Q_m3s": 0.036425923829824895,
+          "v42_source_kind": "observed_p2_nb with v4.2 background and record scatter",
+          "v43_replicates": 1,
+          "v43_total_level_dB_ZA": [
+            47.5258674621582,
+            39.370094299316406
+          ],
+          "figure": "figures/v43_face_1000.png"
+        },
+        {
+          "sample_key": [
+            0,
+            0,
+            3,
+            1
+          ],
+          "condition": "face_2600",
+          "rpm": 2600.5536687390227,
+          "Pin_Pa_gauge": -33.36513717579811,
+          "Q_m3s": 0.10183102701775888,
+          "v42_source_kind": "observed_p2_nb with v4.2 background and record scatter",
+          "v43_replicates": 3,
+          "v43_total_level_dB_ZA": [
+            68.39122772216797,
+            65.84606170654297
+          ],
+          "figure": "figures/v43_face_2600.png"
+        },
+        {
+          "sample_key": [
+            0,
+            0,
+            6,
+            1
+          ],
+          "condition": "face_4200",
+          "rpm": 4199.553399107689,
+          "Pin_Pa_gauge": -60.0,
+          "Q_m3s": 0.1713967473453496,
+          "v42_source_kind": "observed_p2_nb with v4.2 background and record scatter",
+          "v43_replicates": 1,
+          "v43_total_level_dB_ZA": [
+            78.84416961669922,
+            77.66777801513672
+          ],
+          "figure": "figures/v43_face_4200.png"
+        },
+        {
+          "sample_key": [
+            0,
+            3,
+            3,
+            1
+          ],
+          "condition": "defrost_2600",
+          "rpm": 2600.7542805796547,
+          "Pin_Pa_gauge": -33.37028507936564,
+          "Q_m3s": 0.06739246379677101,
+          "v42_source_kind": "observed_p2_nb with v4.2 background and record scatter",
+          "v43_replicates": 1,
+          "v43_total_level_dB_ZA": [
+            67.63725280761719,
+            65.20569610595703
+          ],
+          "figure": "figures/v43_defrost_2600.png"
+        }
+      ],
+      "figure_count": 4
+    }
+  }
+}

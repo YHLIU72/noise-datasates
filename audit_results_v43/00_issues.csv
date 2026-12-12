@@ -1,0 +1,5 @@
+﻿level,check,detail
+WARN,provenance_marker,Manifest contains a synthetic/simulation marker; verify source records and do not report as measured without evidence
+WARN,orphan_npz,"['axes.npz', 'background_input_v42.npz'] (total 2)"
+WARN,label_mismatch,"spec_nb_A_db: max abs difference 1.254 dB, screening tolerance 0.1; verify bin/window/weighting/floor conventions before training"
+WARN,label_mismatch,"spec_oct_window_A_db: max abs difference 0.537 dB, screening tolerance 0.5; verify bin/window/weighting/floor conventions before training"
