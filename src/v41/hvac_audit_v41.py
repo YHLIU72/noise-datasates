@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from hvac_noise_generator_v41 import a_weight_db
+from hvac_generator_v41 import a_weight_db
 
 def audit(folder):
     p=Path(folder)

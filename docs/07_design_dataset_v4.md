@@ -177,11 +177,11 @@
 
 ---
 
-## 11. 已生成文件（`data1210/`）
+## 11. 已生成文件（代码见 `src/`，数据见 `data/`）
 
-- `printed_variants_boxbehnken.csv`：3D 打印变体（13 + 2 重复）
+- `doe_impeller_bbd.csv`：3D 打印变体（13 + 2 重复）
 - `accumulated_models_example.csv`：10 台积累真机（示例值）
-- `sample_doe_25.csv`：早前 4 因子 CCD 方案（备用）
-- `完整数据方案.md`：本文档
+- `doe_sample_25.csv`：早前 4 因子 CCD 方案（备用）
+- `07_design_dataset_v4.md`：本文档
 
 > 下一步：用真实型号清单替换 A 部分示例值；确定 3D 打印能力（叶轮 + 蜗舌）；随后生成每台工况表与分析/优化脚本。

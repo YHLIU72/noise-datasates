@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-hvac_study_v4bbd.py —— 用 V4.0 物理引擎(hvac_noise_generator_v4) + 受控实验设计生成数据
+hvac_study_v41_bbd.py —— 用 V4.0 物理引擎(hvac_generator_v40) + 受控实验设计生成数据
 =====================================================================
-引擎: hvac_noise_generator_v4.py (物理链路不改, 仅作为引擎导入)
+引擎: hvac_generator_v41.py；V4.1 BBD 专用改进版
 设计(来自 完整方案说明 v3/v4):
   * 叶轮 3 因子 Box-Behnken 13 点: b2(60/65/70), D1_D2(0.76/0.79/0.82), beta2(150/157/164)
   * 基座 3x3: δt/D2(0.04/0.06/0.08) x 换热器厚度(35/47.5/60) -> B1..B9
@@ -11,13 +11,14 @@ hvac_study_v4bbd.py —— 用 V4.0 物理引擎(hvac_noise_generator_v4) + 受�
   * 划分: train B1,B2,B5,B6,B7,B9 / val B4 / test B3,B8
   * 每配置单样件单次(不设第二样件/第二实验室/复测/异常)
 
-用法: python hvac_study_v4bbd.py --out v4bbd_dataset
+用法: python hvac_study_v41_bbd.py --out v40_bbd
 """
 import os, json, time, argparse
 import numpy as np
 import pandas as pd
 
-import hvac_noise_generator_v4 as G4
+import hvac_generator_v41 as G4
+import copy
 
 # ---------------- 叶轮 BBD ----------------
 IMP_LEVELS = {"b2_mm": (60.0, 65.0, 70.0), "D1_D2": (0.76, 0.79, 0.82), "beta2_deg": (150.0, 157.0, 164.0)}
@@ -97,6 +98,7 @@ class V4BBDStudy(G4.HVACNoiseGenerator):
 
     def __init__(self, cfg, tone_trim=0.0):
         super().__init__(cfg)
+        self.platform_motor = None
         self.tone_trim = float(tone_trim)   # dB, 整体压低 BPF 纯音(不动宽带总级)
 
     def _make_hidden(self, d, rng):
@@ -117,7 +119,7 @@ class V4BBDStudy(G4.HVACNoiseGenerator):
         h["blade_angle"] += (1.25 * d["blade_spacing_irreg"] / d["blade_count"]) * np.sin(h["blade_angle"] + h["blade_mod_phase"])
         h["K_bb_lat"] = rng.normal(0, 1.5)
         h["T_lat"] = rng.normal(-self.tone_trim, 2.0)   # 整体压低 BPF 纯音偏置
-        h["harm_dec"] = np.array([0, 7, 12, 16, 19, 22]) + rng.normal(0, 2, 6)
+        h["harm_dec"] = np.r_[0., np.maximum(0., np.array([7, 12, 16, 19, 22]) + rng.normal(0, 2, 5))]
         h["fp_ratio"] = rng.uniform(0.15, 0.35) * (0.065 / (d["b2_mm"] / 1000)) ** 0.3
         h["n_slope"] = rng.uniform(2.4, 2.9)
         h["src_ext"] = rng.uniform(0.04, 0.10)
@@ -178,13 +180,68 @@ class V4BBDStudy(G4.HVACNoiseGenerator):
                 d["whistle_suscept"] = float(rng.uniform(0, 1))
                 designs.append(d)
                 hidden.append(self._make_hidden(d, rng))
+        by_imp, by_base = {}, {}
+        global_h = copy.deepcopy(hidden[0])
+        imp_keys = ("eta_lat", "bep", "curve_a", "stall_x", "stall_depth",
+                    "K_bb_lat", "T_lat", "harm_dec", "fp_ratio", "n_slope",
+                    "blade_angle", "blade_mod_phase", "rs_cells", "rs_ratio")
+        base_keys = ("case_share", "gap_mm", "flow_noise_gain", "src_ext",
+                     "casing_kappa", "inlet_split", "panel_modes", "panel_lat",
+                     "whistle", "disc_d", "disc_dm", "disc_x", "disc_N")
+        susceptibility = {}
+        for d, candidate in zip(designs, hidden):
+            by_imp.setdefault(d["impeller_id"], candidate)
+            by_base.setdefault(d["base_id"], candidate)
+            susceptibility.setdefault(d["base_id"], d["whistle_suscept"])
+        for i, d in enumerate(designs):
+            h = copy.deepcopy(global_h)
+            for key in imp_keys:
+                h[key] = copy.deepcopy(by_imp[d["impeller_id"]][key])
+            for key in base_keys:
+                h[key] = copy.deepcopy(by_base[d["base_id"]][key])
+            h["design_id"] = d["design_id"]
+            d["whistle_suscept"] = susceptibility[d["base_id"]]
+            hidden[i] = h
+        self.platform_motor = None
+        i0 = next(i for i,d in enumerate(designs) if d["design_id"] == "I13_B5")
+        d0, h0 = designs[i0], hidden[i0]
+        u0 = self.make_unit(d0, h0, "motor_reference")
+        if super().calibrate_motor(d0, h0, u0) is None:
+            raise RuntimeError("Center motor matching failed; inspect reference priors")
+        keys = ("rpm_top", "motor_Ke_nom", "motor_R20_nom", "motor_I_limit_A",
+                "motor_P_limit_W", "motor_Vloss_V")
+        self.platform_motor = {k:d0[k] for k in keys}
         self.cfg.n_designs = len(designs)
         return designs, hidden
 
     def make_unit(self, d, h, uid):
         u = super().make_unit(d, h, uid)
-        u["filter_load"] = self.rng.uniform(1.0, 1.05)
+        # Stable component tolerances from component-specific RNG streams.
+        ri = np.random.default_rng(np.random.SeedSequence([self.cfg.seed, 101, int(d["impeller_id"][1:])]))
+        rb = np.random.default_rng(np.random.SeedSequence([self.cfg.seed, 102, int(d["base_id"][1:])]))
+        rg = np.random.default_rng(np.random.SeedSequence([self.cfg.seed, 103]))
+        u["imbalance_gmm"] = float(ri.lognormal(np.log(0.4), 0.5))
+        u["eta_lat"] = h["eta_lat"] + ri.normal(0, 0.008)
+        u["tongue_gap_ratio_act"] = d["tongue_gap_ratio"] + rb.normal(0, 0.15)/d["D2_mm"]
+        u["filter_load"] = rg.uniform(1.0, 1.05)
+        u["core_factor"] = rb.normal(1.0, 0.04)
+        u["door_leak_factor"] = rb.normal(1.0, 0.03)
+        u["T_fric"] = h["T_fric"] * rg.lognormal(0, 0.2)
+        u["leak_whistle"] = rb.random() < 0.05
+        u["leak_f"] = rb.uniform(2500, 9000)
+        u["brush_q"] = rg.normal(0, 1.5)
+        u["order_haze"] = ri.normal(0, 3, 8)
+        # bb_off, tone_off, disc_u remain independent assembly residuals.
         return u
+
+    def calibrate_motor(self, d, h, unit, rho=1.19):
+        if self.platform_motor is None:
+            raise RuntimeError("platform motor not initialized")
+        d.update(self.platform_motor)
+        unit.update(Ke=d["motor_Ke_nom"], R=d["motor_R20_nom"],
+                    V_brush=d["motor_Vloss_V"], I_limit=d["motor_I_limit_A"],
+                    P_limit=d["motor_P_limit_W"], rpm_limit=5500.)
+        return unit
 
     def conditions_for_unit(self, d):
         return [dict(c) for c in CONDITIONS]
@@ -213,7 +270,7 @@ class V4BBDStudy(G4.HVACNoiseGenerator):
                     accepted.append(d["design_id"])
                 units.append(dict(design_id=d["design_id"], **{k: v for k, v in unit.items() if np.isscalar(v)}))
                 conds = self.conditions_for_unit(d)
-                lab1 = str(rng.choice(self.lab_names, p=self.lab_p))
+                lab1 = "LabA"
                 plan = [(lab1, conds)]
                 if rng.random() < cfg.p_second_lab:
                     other = [l for l in self.lab_names if l != lab1]
@@ -299,7 +356,7 @@ class V4BBDStudy(G4.HVACNoiseGenerator):
                                           W_source_screen_W=res["W_source_screen_W"], current_limited=op["current_limited"],
                                           power_limited=op["power_limited"], tongue_gap_act=unit["tongue_gap_ratio_act"],
                                           imbalance_gmm=unit["imbalance_gmm"], whistle_on=res["whistle_on"], U_mic_jet=res["U_mic"],
-                                          **res["comp_dBA"])
+                                          **res["comp_dBA"], **res["tone_truth"])
                                 if res["clean"] is not None:
                                     oc, ocA, _ = self.metrics(res["clean"])
                                     tr["OASPL_clean_dB"], tr["OASPL_clean_dBA"] = oc, ocA
@@ -334,7 +391,9 @@ class V4BBDStudy(G4.HVACNoiseGenerator):
         np.save(f"{out}/spectra_measured_dB.npy", np.stack(spec_meas))
         if spec_clean:
             np.save(f"{out}/spectra_clean_freefield_dB.npy", np.stack(spec_clean))
-        meta = dict(data_origin="physics_synthetic", model_version="v4.0-reduced-order+bbd",
+        meta = dict(data_origin="physics_synthetic", model_version="v4.1-reduced-order+bbd",
+                    tone_trim_dB=self.tone_trim, platform_motor=self.platform_motor,
+                    lab_policy="fixed LabA", latent_policy="shared platform/impeller/base + assembly residual",
                     design="13 BBD impellers x 9 base configs x 30 conditions",
                     n_designs_len=len(designs), n_accepted=len(D), n_runs=len(R), n_rejections=len(rejected),
                     config=G4.asdict(cfg), rejections_reasons=pd.Series([r["reason"] for r in rejected]).value_counts().to_dict() if rejected else {},
@@ -355,13 +414,36 @@ def postprocess(out):
     f = np.load(f"{out}/freq_Hz.npy")
     keep = [c for c in ["design_id", "impeller_id", "base_id", "split"] if c in D.columns]
     R = R.merge(D[keep], on="design_id", how="left")
-    prom = []
+    prom, extra = [], []
     for rid, fb in zip(R.run_id.values, R.BPF_Hz_from_rpm.values):
         s = S[rid].astype(float)
         pk = (f > fb * 0.985) & (f < fb * 1.015)
         bg = ((f > fb * 0.85) & (f < fb * 0.95)) | ((f > fb * 1.05) & (f < fb * 1.15))
         prom.append(float(s[pk].max() - np.median(s[bg])) if pk.any() and bg.any() else np.nan)
+        left = (f > fb*0.85) & (f < fb*0.95)
+        right = (f > fb*1.05) & (f < fb*1.15)
+        half = max(0.015*fb, 2*float(f[1]-f[0]))
+        band = np.abs(f-fb) <= half
+        result = dict(BPF_peak_dB=np.nan, BPF_background_dB=np.nan,
+                      BPF_tone_SPL_dB=np.nan, BPF_tone_detected=False)
+        if pk.any():
+            result["BPF_peak_dB"] = float(s[pk].max())
+        if left.sum() >= 3 and right.sum() >= 3 and band.any():
+            p = G4.lin(s)*G4.P_REF**2
+            anchors = np.array([np.median(p[left]), np.median(p[right])])
+            centers = [np.median(f[left]), np.median(f[right])]
+            bg_fit = np.exp(np.interp(f[band], centers, np.log(anchors)))
+            pbg = float(bg_fit.sum())
+            pt = float(p[band].sum()-pbg)
+            result["BPF_background_dB"] = float(G4.db10(pbg/band.sum()/G4.P_REF**2))
+            # Heuristic detection gate, not a psychoacoustic criterion.
+            if pt >= pbg and pt > 0:
+                result["BPF_tone_SPL_dB"] = float(G4.db10(pt/G4.P_REF**2))
+                result["BPF_tone_detected"] = True
+        extra.append(result)
     R["BPF_prominence_dB"] = prom
+    for col, vals in pd.DataFrame(extra).items():
+        R[col] = vals.to_numpy()
     first = [c for c in ["run_id", "design_id", "impeller_id", "base_id", "split", "cond_id", "cond_group"] if c in R.columns]
     R = R[first + [c for c in R.columns if c not in first]]
     R.to_csv(f"{out}/runs.csv", index=False)
@@ -381,8 +463,8 @@ def postprocess(out):
     return D, R
 
 
-def run(out="v4bbd_dataset", seed=2026, df=4.0, save_clean=True, tone_trim=0.0):
-    cfg = G4.GenConfig(n_designs=117, seed=seed, df=df, out_dir=out, save_clean=save_clean,
+def run(out="v41_dataset", seed=2026, df=4.0, save_clean=True, tone_trim=0.0, kv=0.50, kl=0.35):
+    cfg = G4.GenConfig(wake_k_velocity=kv, wake_k_loading=kl, n_designs=117, seed=seed, df=df, out_dir=out, save_clean=save_clean,
                        p_second_unit=0.0, p_second_lab=0.0, p_replicate=0.0, p_anomaly=0.0, p_label_error=0.0)
     gen = V4BBDStudy(cfg, tone_trim=tone_trim)
     gen.generate()
@@ -392,10 +474,12 @@ def run(out="v4bbd_dataset", seed=2026, df=4.0, save_clean=True, tone_trim=0.0):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="v4bbd_dataset")
+    ap.add_argument("--out", default="v41_dataset")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--df", type=float, default=4.0)
     ap.add_argument("--tone_trim", type=float, default=0.0, help="dB, 整体压低BPF纯音")
+    ap.add_argument("--kv", type=float, default=0.50)
+    ap.add_argument("--kl", type=float, default=0.35)
     ap.add_argument("--no_clean", action="store_true")
     a = ap.parse_args()
-    run(a.out, a.seed, a.df, not a.no_clean, a.tone_trim)
+    run(a.out, a.seed, a.df, not a.no_clean, a.tone_trim, a.kv, a.kl)

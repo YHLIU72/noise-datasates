@@ -4,7 +4,7 @@
 
 **v4.0 数据交付状态。** v4.0 默认参数下 60 台虚拟总成的 5,040 个工况已全部运行并从磁盘回读。已做的数值验证覆盖压力平衡、分量能量、窄带、1/3 倍频程和总声级。v4.1 当前修订了谱形与随机纹理，但尚未全量重算这 5,040 个工况。汽车 HVAC 公开实测曲线给出了第一次转速趋势对照；目标样机的声源效率、结构导纳、芯体声学传递和 1 m 绝对声级仍待标定及独立验证。现有 v4.0 数据库适合算法开发、消融和仿真域预训练。
 
-配套交付包括[可运行的 Python 参考实现](hvac_v4.py)、[原方案逐项审查](01_v3审查.md)、[实测证据和验证设计](03_实测文献与验证.md)以及[保存后的数值复核](v4_checks.json)。要求基于真实结构作设计决策时，以独立实测结构的误差为准。
+配套交付包括[可运行的 Python 参考实现](hvac_generator_v4.py)、[原方案逐项审查](01_review_v3.md)、[实测证据和验证设计](03_literature_and_validation.md)以及[保存后的数值复核](v4_checks.json)。要求基于真实结构作设计决策时，以独立实测结构的误差为准。
 
 ## 1　研究对象、输入及工况
 
@@ -108,10 +108,10 @@ with np.load(root / meta["models"][0]["file"], allow_pickle=False) as db:
 生成环境为 Python、NumPy 和 SciPy。解压方案代码包后，可以在该目录执行以下命令。每次生成指定一个新目录；复核 JSON 也使用新文件名。
 
 ~~~text
-python hvac_v4.py --check
-python hvac_v4.py new_reference --full
+python hvac_generator_v4.py --check
+python hvac_generator_v4.py new_reference --full
 python check_v4.py new_reference my_v4_checks.json
-python audit_v3.py v3_original.md --quick
+python audit_v3.py 06_manuscript_v3_original.md --quick
 ~~~
 
 运行单台试算可省略 --full。自定义先验可用 --config my_params.json；例如 JSON 对象 {"effective_averages":40,"noise_floor_Pa2_per_Hz":1e-11} 开启观测起伏和示例背景。各参数值、代码哈希、NumPy/SciPy 版本随清单保存。更改声学先验不会改变结构设计与工况随机序列。
@@ -137,7 +137,7 @@ python audit_v3.py v3_original.md --quick
 
 ### 6.2 v4.2 设备纹理、背景与观测起伏
 
-v4.2 由 `hvac_v42.py` 调用 v4.1 八源模型生成设备分量，再在窄带线性能量上叠加频域合成层。输出继续使用 4 Hz 格距、20–10,000 Hz 范围和 2,496 点频率轴。它不合成时域波形，也不模拟采集卡或真实 Welch 窗函数。
+v4.2 由 `hvac_generator_v42.py` 调用 v4.1 八源模型生成设备分量，再在窄带线性能量上叠加频域合成层。输出继续使用 4 Hz 格距、20–10,000 Hz 范围和 2,496 点频率轴。它不合成时域波形，也不模拟采集卡或真实 Welch 窗函数。
 
 设备宽带纹理仅作用于气动宽带、壁压驱壳、散射裙边和涡流带。20–100 Hz 的单层随机场标准差为 2 dB，并在 250 Hz 平滑降到 1 dB，相关尺度约 8 Hz 和 24 Hz。250 Hz 以上标准差为 1.2 dB，细尺度约 6 Hz，宽尺度约 24 Hz。每台总成额外有一份 0.35 dB 的弱结构纹理，跨其 84 个工况复用；各工况再生成独立记录纹理。每个声源在低频和高频区间内分别归一化，因此该步骤改变谱形，不改变声源区间能量。
 
@@ -154,19 +154,19 @@ v4.2 由 `hvac_v42.py` 调用 v4.1 八源模型生成设备分量，再在窄带
 生成预览及示例图：
 
 ~~~text
-python hvac_v42.py v4_2_preview --preview
+python hvac_generator_v42.py v4_2_preview --preview
 ~~~
 
 生成完整数据库：
 
 ~~~text
-python hvac_v42.py v4_2_reference_full --full
+python hvac_generator_v42.py v42_reference_full --full
 ~~~
 
 完整库生成后可将结构与工况信息导出为表格：
 
 ~~~text
-python export_v42_tables.py v4_2_reference_full
+python export_tables_v42.py v42_reference_full
 ~~~
 
 导出目录包含 `units_60.csv`（结构参数和数据集划分）、`conditions_84.csv`（84 个名义模式/转速/压力档组合）和 `records_5040.csv`（逐台逐工况的实际转速、入口表压、流量及其他工作点字段）。窄带设备谱、背景谱和含背景观测谱保存在对应 NPZ 文件中。

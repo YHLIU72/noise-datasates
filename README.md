@@ -1,9 +1,9 @@
 # 汽车 HVAC 鼓风机噪声：V4.1 物理降阶模型、BBD 数据集与实测曲线读数
 
-本仓库是鼓风机气动噪声研究的工作仓库，当前主线为 **V4.1 物理降阶模型 + `data1210` BBD 设计数据集**（117 个配置 × 30 个工况 = 3510 条窄带谱记录），并保留公开实测试验的曲线数字化读数、早期 v4.0–v4.3 版本与审计材料。
+本仓库是鼓风机气动噪声研究的工作仓库，当前主线为 **V4.1 物理降阶模型 + BBD 设计数据集（`src/v41` + `data/v41`）**（117 个配置 × 30 个工况 = 3510 条窄带谱记录），并保留公开实测试验的曲线数字化读数、早期 v4.0–v4.3 版本与审计材料。
 
 > **数据来源声明（请务必区分）**
-> - `data1210/` 下全部记录的数据来源标记为 `physics_synthetic`：由未标定的物理降阶模型生成，**不是实测、不是 CFD/FEA、也不是时域录音**。绝对声级尚未与具体样机标定。
+> - `data/v41/`、`data/v40/`、`data/legacy/` 下全部记录的数据来源标记为 `physics_synthetic`：由未标定的物理降阶模型生成，**不是实测、不是 CFD/FEA、也不是时域录音**。绝对声级尚未与具体样机标定。
 > - 本仓库唯一的实测量是 `grigg_fig5b.csv`，即 Grigg 等公开论文图 5(b) 曲线的数字化读数（真实台架试验，见第 5 节）。
 > - 任何对外使用都应保留上述区分，不可把生成数据表述为实测数据。
 
@@ -13,13 +13,13 @@
 
 | 路径 | 内容 |
 |---|---|
-| `src/v41/` | **V4.1 主线代码**：`hvac_noise_generator_v41.py`、`hvac_study_v41bbd.py`、`audit_v41.py`、审计结果 |
-| `data/v41/` | 四套主数据：`v41_nocouple`、`v41_couple`、`v41_couple_trim4`、`v41_couple_trim6`（各 3510 条） |
-| `data/deliverable/Dataset_Package/` | **对外交付包**：82 列 `runs.csv`、`designs.csv`、窄带谱矩阵、划分文件与《字段说明.md》 |
-| `src/v40/` | 上一代模型：`hvac_noise_generator_v4.py`、`hvac_study_v4bbd.py` |
+| `src/v41/` | **V4.1 主线代码**：`hvac_generator_v41.py`、`hvac_study_v41_bbd.py`、`hvac_audit_v41.py`、审计结果 |
+| `data/v41/` | 四套主数据：`v41_nocoupled`、`v41_coupled_trim0`、`v41_coupled_trim4`、`v41_coupled_trim6`（各 3510 条） |
+| `data/deliverable/dataset_v41_public/` | **对外交付包**：82 列 `runs.csv`、`designs.csv`、窄带谱矩阵、划分文件与《field_dictionary_zh.md》 |
+| `src/v40/` | 上一代模型：`hvac_generator_v40.py`、`hvac_study_v40_bbd.py` |
 | `src/legacy/` | 归档：v4.0/v4.2/v4.3 生成器、早期原型、LHS 实验、沙箱导出副本 |
 | `analysis/` | 作图与检查脚本：`audit_v3.py`、`check_v4.py`、`plot_spectra.py`、`plot_compare.py`、`digitize_grigg.py` |
-| `data/v40/`、`data/legacy/` | 归档数据：v4bbd 三套、v4.2/v4.3 全量、早期原型数据集 |
+| `data/v40/`、`data/legacy/` | 归档数据：v4.0 BBD 三套、v4.2/v4.3 全量、早期原型数据集 |
 | `data/designs/` | DOE 设计表（Box-Behnken、LHS） |
 | `results/` | 审计输出（`audit_v43/`、`audit/`）与图表（`figures/`、`figures/v41/`） |
 | `docs/` | 审查与方案文档（`01–04`、3D 打印叶轮方案、v4.1 审查 docx） |
@@ -41,9 +41,9 @@ $$r_v = \frac{65 \sin 157^\circ}{b_2 \sin \beta_2},\qquad r_l = \frac{(1-0.79)/(
 
 **纯音突出度（tonal prominence）控制**：资料中量产 HVAC 的 BPF 突出度总体落在 3–8 dB，DIN 类判据以约 9 dB 为「明显可听」线。主数据集取 `tone_trim = 6 dB`，实测统计中位数 6.5 dB、p90 为 9.8 dB、>9 dB 占 17%、>15 dB 为 0%。
 
-**内部审计结果**（`v41_extract/full_audit.txt`）：OASPL 由窄带谱重构残差 4.1e-7 dB；声学量与轴功闭合残差 2.2e-6；BPF 纯音检出率 98.7%。
+**内部审计结果**（`v41_extract/hvac_audit_v41_full.txt`）：OASPL 由窄带谱重构残差 4.1e-7 dB；声学量与轴功闭合残差 2.2e-6；BPF 纯音检出率 98.7%。
 
-## 3. `data1210` 数据集设计
+## 3. 数据集设计（V4.1 BBD）
 
 - **叶轮（13 个）**：Box-Behnken 设计，`b2_mm` = 60/65/70、`D1_D2` = 0.76/0.79/0.82、`beta2_deg` = 150/157/164；`blade_chord_ratio` 固定 1.15 以通过稠度筛选（13/13 全部接受）
 - **基座（9 个）**：`tongue_gap_ratio` = 0.04/0.06/0.08 × `evap_thk_mm` = 35/47.5/60
@@ -54,13 +54,13 @@ $$r_v = \frac{65 \sin 157^\circ}{b_2 \sin \beta_2},\qquad r_l = \frac{(1-0.79)/(
 - **频谱**：20–20000 Hz、df = 4 Hz、4996 点、float32，单位为 **dB re 20 µPa/bin**（非 PSD；PSD = 该值 − 10·lg(df)）
 - **一致性**：`OASPL_dB` = `10·lg(Σ 10^(L_k/10))`；`OASPL_dBA` 为加 A 计权后的同式结果
 
-四个版本用于消融对照：`v41_nocouple`（kv = kl = 0）、`v41_couple`（tone_trim = 0）、`v41_couple_trim4`、`v41_couple_trim6`（主数据）。固定随机种子 2026，可按 `design_id + cond_id` 配对比较。
+四个版本用于消融对照：`v41_nocoupled`（kv = kl = 0）、`v41_coupled_trim0`（tone_trim = 0）、`v41_coupled_trim4`、`v41_coupled_trim6`（主数据）。固定随机种子 2026，可按 `design_id + cond_id` 配对比较。
 
-## 4. 交付包 `data/deliverable/Dataset_Package/`
+## 4. 交付包 `data/deliverable/dataset_v41_public/`
 
 | 文件 | 内容 |
 |---|---|
-| `字段说明.md` | 字段字典（82 列）、单位、读取方式与使用建议 |
+| `field_dictionary_zh.md` | 字段字典（82 列）、单位、读取方式与使用建议 |
 | `runs.csv` | 3510 行 × 82 列：工况、可观测量（转速、电流、功率、风量、总压、温湿度）、声学指标、31 个倍频程声级 |
 | `designs.csv` | 117 行 × 50 列：结构参数与名义电机参数 |
 | `design_summary.csv` | 每配置主工况（吹面/内循环/全冷）6 挡汇总 |
@@ -71,9 +71,9 @@ $$r_v = \frac{65 \sin 157^\circ}{b_2 \sin \beta_2},\qquad r_l = \frac{(1-0.79)/(
 
 ~~~python
 import json, numpy as np, pandas as pd
-runs = pd.read_csv("Dataset_Package/runs.csv")
-f    = np.load("Dataset_Package/freq_Hz.npy")
-Lp   = np.load("Dataset_Package/spectra_measured_dB.npy")   # (3510, 4996)
+runs = pd.read_csv("dataset_v41_public/runs.csv")
+f    = np.load("dataset_v41_public/freq_Hz.npy")
+Lp   = np.load("dataset_v41_public/spectra_measured_dB.npy")   # (3510, 4996)
 i    = 0
 oaspl = 10*np.log10(np.sum(10**(Lp[i]/10)))                 # 应等于 runs.OASPL_dB[i]
 ~~~
@@ -84,17 +84,17 @@ oaspl = 10*np.log10(np.sum(10**(Lp[i]/10)))                 # 应等于 runs.OAS
 
 ## 6. 早期版本（v4.0 / v4.2 / v4.3，保留供追溯）
 
-**v4.0 参考库**：60 台参数化虚拟总成 × 84 工况 = 5,040 条`physics_synthetic`记录，用于算法开发与敏感性分析。方案与方程见[方案](02_v4完整方案.md)，文献与验证设计见[实测文献与验证报告](03_实测文献与验证.md)。`metadata/` 中的入口压力/流量工作簿即该版本的计算结果，不是实测值。
+**v4.0 参考库**：60 台参数化虚拟总成 × 84 工况 = 5,040 条`physics_synthetic`记录，用于算法开发与敏感性分析。方案与方程见[方案](02_plan_dataset_v4.md)，文献与验证设计见[实测文献与验证报告](03_literature_and_validation.md)。`metadata/` 中的入口压力/流量工作簿即该版本的计算结果，不是实测值。
 
-**v4.1/v4.2 频谱修订**：`hvac_v4.py` 增加八个声源分量与 Strouhal 涡流带；`hvac_v42.py` 再加结构纹理、共享背景与逐记录起伏。`v4_2_reference_full/` 为按固定种子生成的 5,040 条本地参考记录的分片（`unit_000.npz`…`unit_059.npz` 存清洁分量与观测谱，`background.npz` 存共享背景，`axes.npz` 存 4 Hz 频轴）。
+**v4.1/v4.2 频谱修订**：`hvac_generator_v4.py` 增加八个声源分量与 Strouhal 涡流带；`hvac_generator_v42.py` 再加结构纹理、共享背景与逐记录起伏。`v42_reference_full/` 为按固定种子生成的 5,040 条本地参考记录的分片（`unit_000.npz`…`unit_059.npz` 存清洁分量与观测谱，`background.npz` 存共享背景，`axes.npz` 存 4 Hz 频轴）。
 
-**v4.3 麦克风采集链路**：`hvac_v43.py` 把八个设备分量与共享背景接入 B&K 4190 + 2669 典型频响、组合自噪声与 24 位 ADC 量化底噪，模拟「用 4190 测量会读到什么」。它是**基于厂家典型规格的频域合成，不是真实录音**；响应与自噪声曲线为手册图读数近似，无具体序列号与实机标定。假设、字段与限制见[《v4.3 麦克风采集链路方案》](04_v43_麦克风采集链路.md)。
+**v4.3 麦克风采集链路**：`hvac_generator_v43.py` 把八个设备分量与共享背景接入 B&K 4190 + 2669 典型频响、组合自噪声与 24 位 ADC 量化底噪，模拟「用 4190 测量会读到什么」。它是**基于厂家典型规格的频域合成，不是真实录音**；响应与自噪声曲线为手册图读数近似，无具体序列号与实机标定。假设、字段与限制见[《v4.3 麦克风采集链路方案》](04_mic_chain_v43.md)。
 
 ~~~powershell
 # v4.3 预览（4 个工况）
-python -B hvac_v43.py "C:\path\to\v4_2_reference_full" "C:\path\to\v4_3_preview" --preview --seed 20261207
+python -B hvac_generator_v43.py "C:\path\to\v42_reference_full" "C:\path\to\v4_3_preview" --preview --seed 20261207
 # v4.3 全量（60 台 / 5,040 条，附带预览）
-python -B hvac_v43.py "C:\path\to\v4_2_reference_full" "C:\path\to\v4_3_full" --full --with-preview --seed 20261207
+python -B hvac_generator_v43.py "C:\path\to\v42_reference_full" "C:\path\to\v4_3_full" --full --with-preview --seed 20261207
 ~~~
 
 ## 7. 复现主数据（V4.1）
@@ -105,17 +105,17 @@ python -B hvac_v43.py "C:\path\to\v4_2_reference_full" "C:\path\to\v4_3_full" --
 # 在仓库根目录执行
 
 # 主数据：尾迹耦合开 + tone_trim = 6 dB
-python src\v41\hvac_study_v41bbd.py --out data\v41\v41_couple_trim6 --seed 2026 --kv 0.5 --kl 0.35 --tone_trim 6
+python src\v41\hvac_study_v41_bbd.py --out data\v41\v41_coupled_trim6 --seed 2026 --kv 0.5 --kl 0.35 --tone_trim 6
 
 # 消融对照（同一 seed，按 design_id + cond_id 配对）
-python src\v41\hvac_study_v41bbd.py --out data\v41\v41_nocouple     --seed 2026 --kv 0 --kl 0
-python src\v41\hvac_study_v41bbd.py --out data\v41\v41_couple       --seed 2026 --kv 0.5 --kl 0.35
-python src\v41\hvac_study_v41bbd.py --out data\v41\v41_couple_trim4 --seed 2026 --kv 0.5 --kl 0.35 --tone_trim 4
+python src\v41\hvac_study_v41_bbd.py --out data\v41\v41_nocoupled     --seed 2026 --kv 0 --kl 0
+python src\v41\hvac_study_v41_bbd.py --out data\v41\v41_coupled_trim0       --seed 2026 --kv 0.5 --kl 0.35
+python src\v41\hvac_study_v41_bbd.py --out data\v41\v41_coupled_trim4 --seed 2026 --kv 0.5 --kl 0.35 --tone_trim 4
 
 # 审计与作图
-python src\v41\audit_v41.py data\v41\v41_couple_trim6
-python analysis\plot_compare.py data\v40\v4bbd_dataset
-python analysis\plot_spectra.py data\v40\v4bbd_dataset
+python src\v41\hvac_audit_v41.py data\v41\v41_coupled_trim6
+python analysis\plot_compare.py data\v40\v40_bbd
+python analysis\plot_spectra.py data\v40\v40_bbd
 ~~~
 
 要点：遇到不合理工作点会**拒绝**并写入 `rejections.csv`，不允许填造（本次 117/117 配置全部接受、0 拒绝）；`runs_truth_hidden.csv`、`designs_hidden_latent.csv` 为内部审计用，不作为预测模型输入；`BPF_tone_detected = False` 时 `BPF_tone_SPL_dB` 为 NaN，不可填 0 dB。
@@ -126,21 +126,21 @@ python analysis\plot_spectra.py data\v40\v4bbd_dataset
 
 | Release | 附件 | 内容 |
 |---|---|---|
-| `dataset-v1` | `Dataset_Package_v1.zip`（63 MB） | 第 4 节的交付包（3510 条记录 + 谱矩阵 + 字段说明） |
-| `dataset-v1` | `v4_3_narrowband.zip`（90 MB） | 早期 v4.3 分支的窄带/倍频程派生表 |
+| `dataset-v1` | `dataset_v41_public_v1.zip`（63 MB） | 第 4 节的交付包（3510 条记录 + 谱矩阵 + 字段字典） |
+| `dataset-v1` | `v43_narrowband.zip`（90 MB） | 早期 v4.3 分支的窄带/倍频程派生表 |
 
 下载与核对：
 
 ~~~powershell
-gh release download dataset-v1 --pattern "Dataset_Package_v1.zip"
-Get-FileHash .\Dataset_Package_v1.zip -Algorithm SHA256
+gh release download dataset-v1 --pattern "dataset_v41_public_v1.zip"
+Get-FileHash .\dataset_v41_public_v1.zip -Algorithm SHA256
 ~~~
 
 发布新版本：
 
 ~~~powershell
 git tag dataset-v2; git push origin refs/tags/dataset-v2
-gh release create dataset-v2 data\deliverable\Dataset_Package_v2.zip --title "Dataset v2" --notes "变更说明"
+gh release create dataset-v2 data\deliverable\dataset_v41_public_v2.zip --title "Dataset v2" --notes "变更说明"
 ~~~
 
 **为什么数据不入库**：GitHub 对单个 Git 文件有 100 MB 硬上限，而 `spectra_measured_dB.npy` 约 70 MB、`narrowband_train.csv` 约 331 MB，直接提交会被服务端拒绝；`git clone` 也会被拖到 GB 级。因此 `.gitignore` 排除了：
@@ -154,11 +154,11 @@ data/v41/  data/v40/  data/legacy/  data/archive/
 
 ~~~text
 python -m pip install numpy scipy pillow matplotlib
-python src\legacy\hvac_v4.py --check
-python src\legacy\hvac_v4.py data\legacy\v4_reference_full --full
+python src\legacy\hvac_generator_v4.py --check
+python src\legacy\hvac_generator_v4.py data\legacy\v4_reference_full --full
 python analysis\check_v4.py data\legacy\v4_reference_full results\audit\v4_checks_local.json
-python analysis\audit_v3.py docs\v3_original.md --quick
-python src\legacy\export_v42_tables.py data\legacy\v4_2_reference_full   # units_60 / conditions_84 / records_5040
+python analysis\audit_v3.py docs\06_manuscript_v3_original.md --quick
+python src\legacy\export_tables_v42.py data\legacy\v42_reference_full   # units_60 / conditions_84 / records_5040
 ~~~
 
 v4.0 全量 ZIP（271 MiB）在此前 Release 中作为 `v4_synthetic_5040.zip` 发布，SHA-256：
@@ -177,15 +177,15 @@ python analysis\digitize_grigg.py applsci-11-09811-g005.png metadata\grigg_fig5b
 
 | 文件 | 内容 |
 |---|---|
-| `src/v41/hvac_noise_generator_v41.py` | **V4.1 物理降阶模型**（八声源分量 + 尾迹耦合） |
-| `src/v41/hvac_study_v41bbd.py` | V4.1 BBD 数据集驱动（117 配置 × 30 工况） |
-| `src/v41/audit_v41.py`、`src/v41/full_audit.txt` | V4.1 全库审计脚本与结果 |
-| `data/deliverable/Dataset_Package/` | 对外交付包 + `字段说明.md`（82 列字段字典） |
-| `src/v40/hvac_noise_generator_v4.py`、`src/v40/hvac_study_v4bbd.py` | V4.0 审查期模型与 BBD 驱动 |
+| `src/v41/hvac_generator_v41.py` | **V4.1 物理降阶模型**（八声源分量 + 尾迹耦合） |
+| `src/v41/hvac_study_v41_bbd.py` | V4.1 BBD 数据集驱动（117 配置 × 30 工况） |
+| `src/v41/hvac_audit_v41.py`、`src/v41/hvac_audit_v41_full.txt` | V4.1 全库审计脚本与结果 |
+| `data/deliverable/dataset_v41_public/` | 对外交付包 + `field_dictionary_zh.md`（82 列字段字典） |
+| `src/v40/hvac_generator_v40.py`、`src/v40/hvac_study_v40_bbd.py` | V4.0 审查期模型与 BBD 驱动 |
 | `analysis/plot_spectra.py`、`analysis/plot_compare.py`、`analysis/draw_volute_tongue.py` | 频谱/对比/蜗舌几何作图脚本 |
-| `docs/完整数据方案_3D打印叶轮版.md` | 3D 打印叶轮 + 单数据集方案（研究设计依据） |
-| `src/legacy/hvac_v4.py`、`hvac_v42.py`、`hvac_v43.py` | v4.0/v4.2/v4.3 早期版本生成器（归档） |
-| `docs/01_v3审查.md`、`docs/02_v4完整方案.md`、`docs/03_实测文献与验证.md`、`docs/04_v43_麦克风采集链路.md` | 审查与方案文档 |
+| `docs/08_design_printed_impeller.md` | 3D 打印叶轮 + 单数据集方案（研究设计依据） |
+| `src/legacy/hvac_generator_v4.py`、`hvac_generator_v42.py`、`hvac_generator_v43.py` | v4.0/v4.2/v4.3 早期版本生成器（归档） |
+| `docs/01_review_v3.md`、`docs/02_plan_dataset_v4.md`、`docs/03_literature_and_validation.md`、`docs/04_mic_chain_v43.md` | 审查与方案文档 |
 | `metadata/grigg_fig5b.csv`、`analysis/digitize_grigg.py` | **真实实测**曲线读数与复读脚本 |
 | `analysis/check_v4.py`、`analysis/audit_v3.py`、`results/audit/` | 数值检查工具与已保存结果 |
 | `results/figures/`、`results/figures/v41/` | 频谱对照、叶轮/基座/模式对比、纯音档对比图 |

@@ -205,18 +205,18 @@
 
 ## 13. 文件与代码清单
 
-| 文件（`data1210_run/` 或 `data1210/`） | 内容 |
+| 文件 | 内容 |
 |---|---|
-| `hvac_noise_generator.py` | 物理引擎（**原版，未改**，哈希一致） |
-| `hvac_study_configA.py` | 本方案生成脚本（Config A） |
-| `hvac_study_impeller.py` | 早期 60 叶轮版生成脚本（参考） |
+| `hvac_generator_proto.py` | 物理引擎（**原版，未改**，哈希一致） |
+| `hvac_study_proto_config_a.py` | 本方案生成脚本（Config A） |
+| `hvac_study_proto_impeller.py` | 早期 60 叶轮版生成脚本（参考） |
 | `configA_dataset/` | designs/runs/spectra/design_summary/split/spec/README |
-| `data1210/fig_volute_tongue.png/.svg` | 蜗壳-叶轮-蜗舌间隙示意图（自绘） |
-| `data1210/完整数据方案_3D打印叶轮版.md` | 早期方案（60 叶轮，参考） |
+| `results/figures/geometry_volute_tongue.png/.svg` | 蜗壳-叶轮-蜗舌间隙示意图（自绘） |
+| `docs/08_design_printed_impeller.md` | 早期方案（60 叶轮，参考） |
 
 ---
 
 ## 14. 定稿
 
 基座因子已定为 **蜗舌间隙（0.08/0.13）× 换热器厚度（35/60 mm）**，4 种配置 B1–B4（见第 5 节）。
-`hvac_study_configA.py` 已按此更新并重跑，`configA_dataset/` 与本说明一致。
+`hvac_study_proto_config_a.py` 已按此更新并重跑，`configA_dataset/` 与本说明一致。

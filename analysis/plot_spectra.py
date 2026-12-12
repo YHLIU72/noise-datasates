@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""从 v4bbd_dataset 画两张代表性频谱图.
+r"""从 v4.0 BBD 数据集画两张代表性频谱图.
 
-用法: python plot_spectra.py [数据目录]   (默认 ../data/v40/v4bbd_dataset)
+用法: python analysis\plot_spectra.py [数据目录]   (默认 data/v40/v40_bbd)
 """
 import sys
 import numpy as np
@@ -14,7 +14,7 @@ import matplotlib as mpl
 mpl.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 mpl.rcParams["axes.unicode_minus"] = False
 
-o = sys.argv[1] if len(sys.argv) > 1 else "data/v40/v4bbd_dataset"
+o = sys.argv[1] if len(sys.argv) > 1 else "data/v40/v40_bbd"
 R = pd.read_csv(f"{o}/runs.csv")
 S = np.load(f"{o}/spectra_measured_dB.npy").astype(float)
 f = np.load(f"{o}/freq_Hz.npy").astype(float)
@@ -40,7 +40,7 @@ ax.text(bp, ax.get_ylim()[1]*0.98, f" BPF≈{bp:.0f} Hz", va="top", fontsize=9, 
 ax.set_xlim(20, 20000); ax.set_xlabel("频率 (Hz)"); ax.set_ylabel("声压级 (dB re 20µPa / bin)")
 ax.set_title("图1  同一基座 B5、主工况(吹面/内循环/最高档) 不同叶轮的窄带谱")
 ax.grid(True, which="both", alpha=0.25); ax.legend(fontsize=9, loc="upper right")
-plt.tight_layout(); plt.savefig("fig_spectrum_impellers.png", dpi=160, bbox_inches="tight"); plt.close()
+plt.tight_layout(); plt.savefig("spectrum_impellers_v40.png", dpi=160, bbox_inches="tight"); plt.close()
 
 # ---------- 图2: 同一叶轮 I13_B5，不同档位(转速) 谱 ----------
 fig, ax = plt.subplots(figsize=(10, 4.6))
@@ -55,5 +55,5 @@ for lv in [1, 2, 4, 6, 8]:
 ax.set_xlim(20, 20000); ax.set_xlabel("频率 (Hz)"); ax.set_ylabel("声压级 (dB re 20µPa / bin)")
 ax.set_title("图2  同一叶轮 I13_B5、主工况 不同转速的窄带谱 (BPF 随转速右移)")
 ax.grid(True, which="both", alpha=0.25); ax.legend(fontsize=9, loc="upper right")
-plt.tight_layout(); plt.savefig("fig_spectrum_speeds.png", dpi=160, bbox_inches="tight"); plt.close()
-print("saved fig_spectrum_impellers.png, fig_spectrum_speeds.png")
+plt.tight_layout(); plt.savefig("spectrum_speeds_v40.png", dpi=160, bbox_inches="tight"); plt.close()
+print("saved spectrum_impellers_v40.png, spectrum_speeds_v40.png")

@@ -1,8 +1,8 @@
 """Automotive bare HVAC, v4.1. Synthetic reduced-order reference implementation.
 
-python hvac_v4.py example             # one virtual unit, 84 requested points
-python hvac_v4.py full_run --full     # 60 units, 5040 requested points
-python hvac_v4.py --check             # regression and limiting-case diagnostics
+python hvac_generator_v4.py example             # one virtual unit, 84 requested points
+python hvac_generator_v4.py full_run --full     # 60 units, 5040 requested points
+python hvac_generator_v4.py --check             # regression and limiting-case diagnostics
 Optional JSON parameter overrides: --config path.json. All spectra are one-sided.
 """
 

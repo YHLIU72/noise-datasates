@@ -8,7 +8,7 @@ Only the observed narrowband levels (spec_nb_Z_db / spec_nb_A_db) are exported t
 keep the tables manageable; all other narrowband fields remain in unit_XXX.npz.
 
 Run:
-  python export_narrowband.py                 # -> v4_3_narrowband/
+  python export_narrowband.py                 # -> v43_narrowband/
   python export_narrowband.py SRC OUT
 """
 from __future__ import annotations
@@ -22,15 +22,15 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src" / "legacy"))
-import hvac_v4 as v41  # noqa: E402
+import hvac_generator_v4 as v41  # noqa: E402
 
 MODES = list(v41.MODES)
 SPEEDS = list(v41.SPEEDS)
 
 
 def main() -> None:
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "legacy" / "v4_3_reference_full"
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "legacy" / "v4_3_narrowband"
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "legacy" / "v43_reference_full"
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "legacy" / "v43_narrowband"
     if not (src / "manifest.json").is_file():
         raise SystemExit(f"未找到 v4.3 数据: {src}")
     out.mkdir(parents=True, exist_ok=True)

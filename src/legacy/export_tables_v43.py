@@ -13,8 +13,8 @@ Outputs (into OUTDIR):
   octave_test.csv
 
 Run:
-  python organize_v43.py            # defaults: v4_3_reference_full -> v4_3_tables
-  python organize_v43.py SRC OUT
+  python export_tables_v43.py            # defaults: v43_reference_full -> v43_tables
+  python export_tables_v43.py SRC OUT
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
-import hvac_v4 as v41  # noqa: E402
+import hvac_generator_v4 as v41  # noqa: E402
 
 GEOM_NAMES = list(v41.NAMES)
 OP_NAMES = list(v41.OP_NAMES)
@@ -284,7 +284,7 @@ def build_readme(dest: Path, m43: dict, units_df: pd.DataFrame,
                  split_counts: dict) -> str:
     lines = []
     lines.append("# v4.3 数据整理说明\n")
-    lines.append("本文件夹由 `organize_v43.py` 从 `%s` 自动整理生成，"
+    lines.append("本文件夹由 `export_tables_v43.py` 从 `%s` 自动整理生成，"
                  "包含按 **训练/验证/测试** 划分的表格化数据、结构参数表、"
                  "字段与假设说明工作簿。\n" % m43["provenance"])
     lines.append("> ⚠️ 数据性质：%s。%s\n" % (m43["data_kind"], m43["calibration_status"]))
@@ -370,8 +370,8 @@ def build_readme(dest: Path, m43: dict, units_df: pd.DataFrame,
     lines.append("")
 
     lines.append("## 七、数据来源链\n")
-    lines.append("`hvac_v4.py`(v4.1 八声源物理源模型) → `hvac_v42.py`(v4.2 频域合成，加纹理/背景/观测起伏) "
-                 "→ `hvac_v43.py`(v4.3 麦克风+前放+ADC+Welch 采集链路)。本表数据为最终 v4.3 采集链路输出。\n")
+    lines.append("`hvac_generator_v4.py`(v4.1 八声源物理源模型) → `hvac_generator_v42.py`(v4.2 频域合成，加纹理/背景/观测起伏) "
+                 "→ `hvac_generator_v43.py`(v4.3 麦克风+前放+ADC+Welch 采集链路)。本表数据为最终 v4.3 采集链路输出。\n")
 
     lines.append("## 八、注意事项\n")
     lines.append("1. 全部为**频域合成**数据，非实测、非标定到具体样机；绝对声级未与实际总成配对校准。")
@@ -383,14 +383,14 @@ def build_readme(dest: Path, m43: dict, units_df: pd.DataFrame,
 
 
 def main() -> None:
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "legacy" / "v4_3_reference_full"
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "legacy" / "v4_3_tables"
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "legacy" / "v43_reference_full"
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "legacy" / "v43_tables"
     if not (src / "manifest.json").is_file():
         raise SystemExit(f"未找到 v4.3 数据: {src}")
     out.mkdir(parents=True, exist_ok=True)
 
     m43 = json.loads((src / "manifest.json").read_text(encoding="utf-8"))
-    v42_dir = ROOT / "data" / "legacy" / "v4_2_reference_full"
+    v42_dir = ROOT / "data" / "legacy" / "v42_reference_full"
     m42 = json.loads((v42_dir / "manifest.json").read_text(encoding="utf-8")) if (v42_dir / "manifest.json").is_file() else {}
 
     units_df = build_units_frame(m43["models"])

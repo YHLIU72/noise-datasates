@@ -57,13 +57,13 @@ ADC 采用 48 kHz、±5 V、理想 24 位量化。只加入理想均匀量化白
 预览四个工况：
 
 ```powershell
-python -B hvac_v43.py "C:\Users\26586\Documents\Codex\v4_2_reference_full_final" "C:\Users\26586\Documents\Codex\v4_3_preview_run1" --preview --seed 20261207
+python -B hvac_generator_v43.py "C:\Users\26586\Documents\Codex\v42_reference_full_final" "C:\Users\26586\Documents\Codex\v4_3_preview_run1" --preview --seed 20261207
 ```
 
 生成完整库并附带预览图：
 
 ```powershell
-python -B hvac_v43.py "C:\Users\26586\Documents\Codex\v4_2_reference_full_final" "C:\Users\26586\Documents\Codex\v4_3_full_run1" --full --with-preview --seed 20261207
+python -B hvac_generator_v43.py "C:\Users\26586\Documents\Codex\v42_reference_full_final" "C:\Users\26586\Documents\Codex\v4_3_full_run1" --full --with-preview --seed 20261207
 ```
 
 输出目录必须尚不存在，以免覆盖已有数据。代码需要 NumPy、SciPy 和 Matplotlib。

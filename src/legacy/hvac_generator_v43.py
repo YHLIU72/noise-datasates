@@ -6,8 +6,8 @@ equivalent self-noise, an ideal 24-bit ADC floor and a Welch-like spectral kerne
 It does not synthesize a waveform and does not create measured or calibrated data.
 
 Examples (PowerShell):
-  python hvac_v43.py <v4.2-folder> <preview-folder> --preview
-  python hvac_v43.py <v4.2-folder> <full-folder> --full --with-preview
+  python hvac_generator_v43.py <v4.2-folder> <preview-folder> --preview
+  python hvac_generator_v43.py <v4.2-folder> <full-folder> --full --with-preview
 """
 from __future__ import annotations
 
@@ -33,10 +33,10 @@ from scipy.optimize import brentq
 HERE = Path(__file__).resolve().parent
 FALLBACK_MODEL_DIR = Path(r"C:\Users\26586\Documents\ChatGPT\噪声数据生成方案\noise-datasates")
 for _candidate in (HERE, FALLBACK_MODEL_DIR):
-    if (_candidate / "hvac_v4.py").is_file() and str(_candidate) not in sys.path:
+    if (_candidate / "hvac_generator_v4.py").is_file() and str(_candidate) not in sys.path:
         sys.path.insert(0, str(_candidate))
-import hvac_v4 as v41  # noqa: E402
-import hvac_v42 as v42  # noqa: E402
+import hvac_generator_v4 as v41  # noqa: E402
+import hvac_generator_v42 as v42  # noqa: E402
 
 
 VERSION = "4.3"

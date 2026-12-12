@@ -5,8 +5,8 @@ The v4.1 physical source model is reused. Device texture, background sound and
 record-to-record observation scatter are added as separate, reproducible layers.
 
 Examples:
-  python hvac_v42.py v4_2_preview --preview
-  python hvac_v42.py v4_2_reference_full --full
+  python hvac_generator_v42.py v4_2_preview --preview
+  python hvac_generator_v42.py v42_reference_full --full
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
 
-import hvac_v4 as v41
+import hvac_generator_v4 as v41
 
 
 VERSION = "4.2"
@@ -351,7 +351,7 @@ def run(destination, full, seed=2026):
                         data_kind="frequency_domain_synthetic", experimental_data=False,
                         calibration_status="synthetic priors; not calibrated to a target assembly",
                         code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-                        base_model="hvac_v4.py v4.1 eight-source spectrum",
+                        base_model="hvac_generator_v4.py v4.1 eight-source spectrum",
                         seed=seed, scipy=v41.scipy.__version__, numpy=np.__version__,
                         parameters=asdict(params), observation_model=_manifest_params(params),
                         background=background_meta,

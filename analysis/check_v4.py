@@ -1,13 +1,17 @@
-"""Numerical, sensitivity and screening checks. Inputs: a full hvac_v4 run and grigg_fig5b.csv."""
+"""Numerical, sensitivity and screening checks. Inputs: a full v4.0 run and metadata/grigg_fig5b.csv."""
 import argparse
 from collections import Counter
 import csv
 from dataclasses import replace
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
-import hvac_v4 as v
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src" / "legacy"))
+import hvac_generator_v4 as v  # noqa: E402
 
 
 def saved_checks(folder):

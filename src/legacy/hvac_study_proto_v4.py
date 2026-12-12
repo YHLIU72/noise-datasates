@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-v4.0 数据集生成器  hvac_study_v4.py
+v4.0 数据集生成器  hvac_study_proto_v4.py
 =====================================================================
 依据《HVAC鼓风机噪声研究方案 V4.0 审查及最终方案》:
   * 叶轮因子(3): b2(60/65/70) / D1_D2(0.76/0.79/0.82) / beta2(150/157/164) -> BBD 13 点
@@ -11,7 +11,7 @@ v4.0 数据集生成器  hvac_study_v4.py
   * 裸总成: 无长风道(duct_len=0.1), 无内衬
   * 电机/壳体等其余参数固定为捐赠台基准
 
-用法: python hvac_study_v4.py --out v4_dataset
+用法: python hvac_study_proto_v4.py --out v4_dataset
 可选: --seed 2026 --df 4 --latent_scale 0.3 --no_clean
 """
 import os, json, argparse
@@ -19,7 +19,7 @@ from dataclasses import dataclass, asdict
 import numpy as np
 import pandas as pd
 
-import hvac_noise_generator as G
+import hvac_generator_proto as G
 
 # ------------------------------------------------------------------ 捐赠台基准(固定)
 BASELINE = dict(

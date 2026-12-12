@@ -106,7 +106,7 @@
 
 ## 5. 代码结构及执行步骤
 
-- `hvac_noise_generator_v4.py`：完整可运行生成器，基于原代码改写，不依赖原始TXT文件。
+- `hvac_generator_v40.py`：完整可运行生成器，基于原代码改写，不依赖原始TXT文件。
 - `check_v4.py`：小规模端到端测试和完整数据集数值检查。
 - `requirements.txt`：NumPy、SciPy、pandas依赖；建议Python 3.10及以上，当前运行环境为较新Python及依赖，不兼容Python 3.6。
 - `smoke_test.json`：此次运行的真实检查结果，仅代表小规模计算测试。
@@ -115,9 +115,9 @@
 
 先检查：`python check_v4.py`
 
-小规模生成：`python hvac_noise_generator_v4.py --n_designs 10 --seed 2026 --out hvac_demo`
+小规模生成：`python hvac_generator_v40.py --n_designs 10 --seed 2026 --out hvac_demo`
 
-正式生成：`python hvac_noise_generator_v4.py --n_designs 300 --seed 2026 --out hvac_noise_dataset_v4`
+正式生成：`python hvac_generator_v40.py --n_designs 300 --seed 2026 --out hvac_noise_dataset_v4`
 
 生成后检查：`python check_v4.py --data hvac_noise_dataset_v4`
 

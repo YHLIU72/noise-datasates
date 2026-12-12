@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-HVAC 总成(鼓风机模块)噪声合成数据生成器  hvac_noise_generator.py
+HVAC 总成(鼓风机模块)噪声合成数据生成器  hvac_generator_proto.py
 =====================================================================
 物理链路:
   结构参数(LHS 拉丁超立方) + 制造公差(每个样件)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-配置A 数据集生成器  hvac_study_configA.py
+配置A 数据集生成器  hvac_study_proto_config_a.py
 =====================================================================
 设计（自包含，无需外部 CSV）:
   * 基座因子(2): 声学内衬(无/有) x 壳体加强筋(弱/强) -> 4 种基座配置, 同一壳体/电机/叶轮接口
@@ -11,8 +11,8 @@
   * 划分: 按基座 (B1,B2=训练 / B3=验证 / B4=测试); 叶轮泛化请用"留一叶轮"交叉验证
   * 电机/换热器/风道等其余参数固定为捐赠台基准
 
-依赖: hvac_noise_generator.py (同目录)
-用法: python hvac_study_configA.py --out configA_dataset
+依赖: hvac_generator_proto.py (同目录)
+用法: python hvac_study_proto_config_a.py --out configA_dataset
 可选: --seed 2026 --df 4 --latent_scale 0.3 --no_clean
 """
 import os, json, argparse, itertools
@@ -20,7 +20,7 @@ from dataclasses import dataclass, asdict
 import numpy as np
 import pandas as pd
 
-import hvac_noise_generator as G
+import hvac_generator_proto as G
 
 # ------------------------------------------------------------------ 捐赠台基准(固定)
 BASELINE = dict(

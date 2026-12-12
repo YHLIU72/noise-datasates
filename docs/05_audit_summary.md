@@ -1,6 +1,6 @@
 # HVAC 噪声数据库研究适用性审查报告
 
-- 审查对象：`v4_3_reference_full`（60 台 × 84 工况 = 5,040 条记录）
+- 审查对象：`v43_reference_full`（60 台 × 84 工况 = 5,040 条记录）
 - 审查工具：`hvac_data_audit_v1` v1.0
 - 审查结论：**BLOCK = 0，WARN = 3**，未发现硬性阻断项
 - 输出目录：`audit_results_v43/`（含 28 张诊断表、10 张图与 `REPORT.md`）

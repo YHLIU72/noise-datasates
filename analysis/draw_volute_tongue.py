@@ -112,7 +112,7 @@ ax.set_xlim(-1.8, 2.0)
 ax.set_ylim(-1.7, 2.6)
 ax.axis("off")
 plt.tight_layout()
-out = "fig_volute_tongue"
+out = "geometry_volute_tongue"
 plt.savefig(out + ".png", dpi=300, bbox_inches="tight")
 plt.savefig(out + ".svg", bbox_inches="tight")
 plt.close()

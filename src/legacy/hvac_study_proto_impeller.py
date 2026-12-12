@@ -1,25 +1,25 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-HVAC 鼓风机 · 3D打印叶轮数据集生成器  hvac_study_impeller.py  v3
+HVAC 鼓风机 · 3D打印叶轮数据集生成器  hvac_study_proto_impeller.py  v3
 =====================================================================
-与 hvac_noise_generator.py 同目录。基于"1 台捐赠试验台 + 60 个 3D 打印叶轮"方案:
+与 hvac_generator_proto.py 同目录。基于"1 台捐赠试验台 + 60 个 3D 打印叶轮"方案:
   * 5 个叶轮设计变量: 叶片数 Z / 出口角 beta2 / 内外径比 D1_D2 / 叶片高度 b2 / 叶片不等距
-  * 60 个叶轮变体来自 maximin LHS (printed_impeller_doe60.csv)
+  * 60 个叶轮变体来自 maximin LHS (doe_impeller_lhs60.csv)
   * 电机/换热器/壳体/风道/内衬固定为捐赠台基准 (BASELINE)
   * 每个叶轮扫 ~52 个核心工况 (8 档 x 多模式)
   * 按叶轮划分: 训练 42 / 验证 9 / 测试 9
 
 用法:
-  python hvac_study_impeller.py --out impeller_dataset
-可选: --doe printed_impeller_doe60.csv --seed 2026 --df 4 --latent_scale 0.3 --no_clean
+  python hvac_study_proto_impeller.py --out impeller_dataset
+可选: --doe doe_impeller_lhs60.csv --seed 2026 --df 4 --latent_scale 0.3 --no_clean
 """
 import os, json, argparse
 from dataclasses import dataclass, asdict
 import numpy as np
 import pandas as pd
 
-import hvac_noise_generator as G
+import hvac_generator_proto as G
 
 # ------------------------------------------------------------------ 捐赠试验台基准(固定)
 BASELINE = dict(
@@ -226,7 +226,8 @@ train 42 / val 9 / test 9 —— 见 designs.csv 的 split 列或 split.json。
 """
 
 
-def run(out="impeller_dataset", seed=2026, df=4.0, save_clean=True, latent_scale=0.3, doe_csv="printed_impeller_doe60.csv"):
+def run(out="impeller_dataset", seed=2026, df=4.0, save_clean=True, latent_scale=0.3,
+        doe_csv="data/designs/doe_impeller_lhs60.csv"):
     scfg = StudyConfig(seed=seed, latent_scale=latent_scale)
     cfg = G.GenConfig(n_designs=1, seed=seed, df=df, out_dir=out, save_clean=save_clean,
                       p_second_unit=0.0, p_second_lab=0.0, p_replicate=0.0,
@@ -250,7 +251,7 @@ def run(out="impeller_dataset", seed=2026, df=4.0, save_clean=True, latent_scale
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="impeller_dataset")
-    ap.add_argument("--doe", default="printed_impeller_doe60.csv")
+    ap.add_argument("--doe", default="data/designs/doe_impeller_lhs60.csv")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--df", type=float, default=4.0)
     ap.add_argument("--latent_scale", type=float, default=0.3)

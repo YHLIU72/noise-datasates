@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-方案 A(定稿): 鼓风机叶轮/蜗壳气动声学优化数据集 — 一步生成  hvac_study_A.py  v2
+方案 A(定稿): 鼓风机叶轮/蜗壳气动声学优化数据集 — 一步生成  hvac_study_proto_a.py  v2
 ==========================================================================
-依赖同目录下的 hvac_noise_generator.py (物理模型 + 半消声室 + 测量链)。
+依赖同目录下的 hvac_generator_proto.py (物理模型 + 半消声室 + 测量链)。
 
   * 设计变量 5 个: 蜗舌间隙比 / 蜗舌圆角比 / 叶片出口角 / 内外径比 / 蜗壳扩张角; 其余参数固定为基准值
   * 60 个设计 = 60 个样件 (每设计 1 个样件, 不做重复样件), maximin 优化拉丁超立方一次性铺点
@@ -12,7 +12,7 @@
   * 所有设计在同一目标风量下比较 (最高档转速由目标风量自动反算)
 
 用法 (一条命令生成全部):
-  python hvac_study_A.py --out studyA_dataset
+  python hvac_study_proto_a.py --out studyA_dataset
   可选: --seed 2026  --df 4  --no_clean  --latent_scale 0.3
 """
 import os, json, argparse
@@ -22,7 +22,7 @@ import pandas as pd
 from scipy.stats import qmc
 from scipy.spatial.distance import pdist, cdist
 
-import hvac_noise_generator as G
+import hvac_generator_proto as G
 
 # ----------------------------------------------------------------------------- 研究定义
 STUDY_PARAMS = {   # 名称: (下限, 上限, 说明)

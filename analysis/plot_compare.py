@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""v4bbd 数据集对比图: 工作模式 / 叶轮 / 基座. Z 计权窄带谱.
+"""v4.0 BBD 数据集对比图: 工作模式 / 叶轮 / 基座. Z 计权窄带谱.
 
-用法: python plot_compare.py [数据目录]   (默认 data/v40/v4bbd_dataset)
+用法: python plot_compare.py [数据目录]   (默认 data/v40/v40_bbd)
 """
 import sys
 import numpy as np, pandas as pd
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt, matplotlib as mpl
 mpl.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 mpl.rcParams["axes.unicode_minus"] = False
 
-o = sys.argv[1] if len(sys.argv) > 1 else "data/v40/v4bbd_dataset"
+o = sys.argv[1] if len(sys.argv) > 1 else "data/v40/v40_bbd"
 R = pd.read_csv(f"{o}/runs.csv")
 S = np.load(f"{o}/spectra_measured_dB.npy").astype(float)
 f = np.load(f"{o}/freq_Hz.npy").astype(float)
@@ -40,7 +40,7 @@ for grp, lab in modes:
 ax.set_xlim(20, 20000); ax.set_xlabel("频率 (Hz)"); ax.set_ylabel("声压级 (dB re 20µPa/bin)")
 ax.set_title("图A  不同工作模式对比 (叶轮 I13, 基座 B5, 最高档)")
 ax.grid(True, which="both", alpha=0.25); ax.legend(fontsize=8, loc="upper right")
-plt.tight_layout(); plt.savefig("fig_cmp_modes.png", dpi=160, bbox_inches="tight"); plt.close()
+plt.tight_layout(); plt.savefig("cmp_modes_v40.png", dpi=160, bbox_inches="tight"); plt.close()
 
 # ---------------- 图B: 不同叶轮 (B5, C1, level8) ----------------
 imps = ["I01", "I05", "I13", "I08"]
@@ -54,7 +54,7 @@ for imp in imps:
 ax.set_xlim(20, 20000); ax.set_xlabel("频率 (Hz)"); ax.set_ylabel("声压级 (dB re 20µPa/bin)")
 ax.set_title("图B  不同叶轮对比 (基座 B5, 吹面/内循环/全冷, 最高档)")
 ax.grid(True, which="both", alpha=0.25); ax.legend(fontsize=8, loc="upper right")
-plt.tight_layout(); plt.savefig("fig_cmp_impellers.png", dpi=160, bbox_inches="tight"); plt.close()
+plt.tight_layout(); plt.savefig("cmp_impellers_v40.png", dpi=160, bbox_inches="tight"); plt.close()
 
 # ---------------- 图C: 不同基座 (I13, C1, level8) 两面板 ----------------
 fig, axs = plt.subplots(1, 2, figsize=(14, 4.8), sharey=True)
@@ -72,6 +72,6 @@ for a in axs:
     a.set_xlim(20, 20000); a.set_xlabel("频率 (Hz)"); a.grid(True, which="both", alpha=0.25); a.legend(fontsize=8)
 axs[0].set_ylabel("声压级 (dB re 20µPa/bin)")
 fig.suptitle("图C  不同基座对比 (叶轮 I13, 吹面/内循环/全冷, 最高档)", y=1.02)
-plt.tight_layout(); plt.savefig("fig_cmp_bases.png", dpi=160, bbox_inches="tight"); plt.close()
-print("saved fig_cmp_modes.png, fig_cmp_impellers.png, fig_cmp_bases.png")
+plt.tight_layout(); plt.savefig("cmp_bases_v40.png", dpi=160, bbox_inches="tight"); plt.close()
+print("saved cmp_modes_v40.png, cmp_impellers_v40.png, cmp_bases_v40.png")
 
