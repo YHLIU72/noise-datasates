@@ -97,6 +97,7 @@ python -m src.v50.dataset.bbd --out data\v50\_smoke --limit 60
 - OASPL_dBA 42.0–71.7；BPF 检出率 50.6%，突出度中位数 6.58 dB；源功率/轴功 4.4e-8–6.5e-7；风机效率 0.426–0.577；限功率/限流 192/156 条。
 - 速度斜率对照（非物理确认）：Grigg 数字化曲线 55.4 dB/decade，V5 C3 中位 51.2 dB/decade。
 - COMSOL 6.4 `open_pipe.mph` 的 Study 1/3 收敛（7.1 s/4.1 s），仅作外部求解器与管道声学工作流检查。
+- MLP 可学习性探针（`analysis/mlp_probe_v50.py`、`analysis/compare_mlp_v41_v50.py`，结果在 `results/v50_complexity/`）：普通 MLP 在随机划分、留基座、留叶轮和 A/B 上对总级/31 带的 MAE 约 0.1–0.4 dB，BPF 突出度约 0.8–1.6 dB；总级接近线性，BPF 是主要非线性目标。该数据当前是确定性的、没有测量/样件随机变异，因此**不是**一个“MLP 难以拟合”的数据集。详见 `docs/14_v50_implementation.md` §6.2。
 
 ## 7. 验证与限制
 

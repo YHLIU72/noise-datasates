@@ -1,0 +1,12 @@
+{
+  "no_op_leave_base": {
+    "mae_oaspla": 0.1577,
+    "mae_bpf": 0.9356,
+    "mae_bands": 0.194
+  },
+  "no_op_leave_impeller": {
+    "mae_oaspla": 0.3299,
+    "mae_bpf": 1.5776,
+    "mae_bands": 0.3889
+  }
+}

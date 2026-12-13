@@ -1,0 +1,7 @@
+{
+  "test": "regenerate I13_B5 (30 conditions) with seed=999 and compare to the stored V5.0-L runs",
+  "n": 30,
+  "max_abs_diff_dB": 0.0,
+  "bit_identical": true,
+  "conclusion": "V5-L has no per-run random measurement term; outputs are deterministic functions of design + condition + closures."
+}

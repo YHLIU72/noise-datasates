@@ -1,0 +1,56 @@
+[
+  {
+    "label": "V4.1 trim6",
+    "n": 3510,
+    "n_features": 22,
+    "random_split": {
+      "mlp_mae_oaspla": 0.6322338570617259,
+      "mlp_r2_oaspla": 0.9929979917010783,
+      "mlp_mae_bpf": 0.5512328162242853,
+      "mlp_r2_bpf": 0.9090486641816666,
+      "mlp_mae_bands": 0.7267893840342686,
+      "ridge_mae_oaspla": 1.1430873894408116,
+      "ridge_mae_bpf": 1.1929608843630122,
+      "ridge_mae_bands": 1.7809264200632815
+    },
+    "leave_base_out": {
+      "n_folds": 9,
+      "mae_oaspla": 1.6548059549484706,
+      "mae_bpf": 1.2745896019802732,
+      "mae_bands": 2.417251065756359
+    },
+    "leave_impeller_out": {
+      "n_folds": 13,
+      "mae_oaspla": 1.2828313680734453,
+      "mae_bpf": 1.208869351173469,
+      "mae_bands": 1.70553689448242
+    }
+  },
+  {
+    "label": "V5.0-L",
+    "n": 3510,
+    "n_features": 22,
+    "random_split": {
+      "mlp_mae_oaspla": 0.14458409074131598,
+      "mlp_r2_oaspla": 0.9995815151733715,
+      "mlp_mae_bpf": 0.9457255121564663,
+      "mlp_r2_bpf": 0.908107843724771,
+      "mlp_mae_bands": 0.19590371431328535,
+      "ridge_mae_oaspla": 0.12377945796351499,
+      "ridge_mae_bpf": 2.2182443218044776,
+      "ridge_mae_bands": 0.3185794249248384
+    },
+    "leave_base_out": {
+      "n_folds": 9,
+      "mae_oaspla": 0.12143906690441504,
+      "mae_bpf": 0.8501804248173509,
+      "mae_bands": 0.17448961915629027
+    },
+    "leave_impeller_out": {
+      "n_folds": 13,
+      "mae_oaspla": 0.18646213518154017,
+      "mae_bpf": 1.454451369525192,
+      "mae_bands": 0.24697386517914477
+    }
+  }
+]
