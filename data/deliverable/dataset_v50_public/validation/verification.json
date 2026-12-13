@@ -1,0 +1,103 @@
+{
+  "version": "5.0.0-L",
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "core_resistance_recovery",
+      "passed": true,
+      "detail": {
+        "invK": 20000000.000000004,
+        "CF": 300.00000000000006,
+        "max_residual": 5.684341886080802e-14
+      }
+    },
+    {
+      "name": "duct_tmm_determinant",
+      "passed": true,
+      "detail": {
+        "max_det_error": 1.1102230246251565e-16
+      }
+    },
+    {
+      "name": "coherent_and_csd_interference",
+      "passed": true,
+      "detail": {
+        "tone": [
+          4.0,
+          0.0
+        ],
+        "broadband": [
+          4.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "welch_energy_and_bands",
+      "passed": true,
+      "detail": {
+        "n_bins": 4996,
+        "LZ": 93.97940008672036,
+        "n_bands": 31,
+        "band_energy_error": 0.0
+      }
+    },
+    {
+      "name": "a_weighting_1000Hz",
+      "passed": true,
+      "detail": {
+        "A1000": 0.0001415276948792954
+      }
+    },
+    {
+      "name": "parametric_geometry_all_13",
+      "passed": true,
+      "detail": {
+        "n_designs": 13,
+        "min_passage_mm": 2.771669856997407
+      }
+    },
+    {
+      "name": "piston_radiation_resistance",
+      "passed": true,
+      "detail": {
+        "ReZ": [
+          8.791731426123109,
+          219.15564770478886,
+          16250.017647682878,
+          23972.690229505984
+        ]
+      }
+    },
+    {
+      "name": "center_30_operating_points",
+      "passed": true,
+      "detail": {
+        "n_conditions": 30,
+        "max_voltage_residual": 3.552713678800501e-15,
+        "max_pressure_residual": 6.315707423709682e-08,
+        "min_N": 1139.3905933404317,
+        "max_N": 4074.3767614456474
+      }
+    },
+    {
+      "name": "bpf_metric_synthetic_tone",
+      "passed": true,
+      "detail": {
+        "BPF_prominence_dB": 50.0,
+        "BPF_peak_dB": 53.979400086720375,
+        "BPF_background_dB": 3.9794000867203785,
+        "BPF_tone_SPL_dB": 53.979356657055035,
+        "BPF_tone_detected": true
+      }
+    },
+    {
+      "name": "plate_modal_model",
+      "passed": true,
+      "detail": {
+        "f11": 76.96641075449547,
+        "mass": 0.18216
+      }
+    }
+  ]
+}

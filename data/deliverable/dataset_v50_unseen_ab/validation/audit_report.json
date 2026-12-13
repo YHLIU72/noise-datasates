@@ -1,0 +1,218 @@
+{
+  "all_passed": true,
+  "n_checks": 35,
+  "n_passed": 35,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "required_files",
+      "passed": true,
+      "detail": "14 files present",
+      "max_error": NaN
+    },
+    {
+      "check": "frequency_axis",
+      "passed": true,
+      "detail": "len=4996, [20.0, 20000.0]",
+      "max_error": NaN
+    },
+    {
+      "check": "spectrum_shape",
+      "passed": true,
+      "detail": "S=(60, 4996), Pp=(60, 4996), runs=60",
+      "max_error": NaN
+    },
+    {
+      "check": "spectrum_finite",
+      "passed": true,
+      "detail": "dB finite=True, Pa2 finite=True",
+      "max_error": NaN
+    },
+    {
+      "check": "spectrum_physical_nonnegative",
+      "passed": true,
+      "detail": "min=7.393160389446152e-11",
+      "max_error": NaN
+    },
+    {
+      "check": "mask_shape_values",
+      "passed": true,
+      "detail": "values=[0, 1]",
+      "max_error": NaN
+    },
+    {
+      "check": "mask_high_frequency_unresolved",
+      "passed": true,
+      "detail": "bins>10k unresolved=150000/150000",
+      "max_error": NaN
+    },
+    {
+      "check": "mask_low_frequency_closure",
+      "passed": true,
+      "detail": "bins<=10k closure=149760/149760",
+      "max_error": NaN
+    },
+    {
+      "check": "oaspl_reconstruction",
+      "passed": true,
+      "detail": "max error=4.797e-05 dB",
+      "max_error": 4.797280213608701e-05
+    },
+    {
+      "check": "oaspl_a_reconstruction",
+      "passed": true,
+      "detail": "max error=4.928e-05 dB",
+      "max_error": 4.927805871801638e-05
+    },
+    {
+      "check": "third_octave_reconstruction",
+      "passed": true,
+      "detail": "max error=5.051e-05 dB",
+      "max_error": 5.051031305569609e-05
+    },
+    {
+      "check": "third_octave_column_count",
+      "passed": true,
+      "detail": "TO_full=31, TO=31",
+      "max_error": NaN
+    },
+    {
+      "check": "to_full_vs_output_consistency",
+      "passed": true,
+      "detail": "max error=0.000e+00 dB",
+      "max_error": 0.0
+    },
+    {
+      "check": "bpf_metrics_reconstruction",
+      "passed": true,
+      "detail": "max error=8.958e-06 dB",
+      "max_error": 8.95751953144952e-06
+    },
+    {
+      "check": "bpf_detected_consistency",
+      "passed": true,
+      "detail": "mismatches=0",
+      "max_error": NaN
+    },
+    {
+      "check": "bpf_frequency_from_rpm",
+      "passed": true,
+      "detail": "max error=2.967e-03 Hz",
+      "max_error": 0.0029666666666798847
+    },
+    {
+      "check": "fan_system_pressure_balance",
+      "passed": true,
+      "detail": "max residual=0.000e+00 Pa",
+      "max_error": 0.0
+    },
+    {
+      "check": "motor_voltage_balance",
+      "passed": true,
+      "detail": "max residual=5.702e-05 V",
+      "max_error": 5.701982682015938e-05
+    },
+    {
+      "check": "operating_point_consistency",
+      "passed": true,
+      "detail": "Q/rpm/I match reference",
+      "max_error": NaN
+    },
+    {
+      "check": "source_power_ratio",
+      "passed": true,
+      "detail": "min=4.808e-08, max=6.199e-07",
+      "max_error": NaN
+    },
+    {
+      "check": "fan_efficiency_range",
+      "passed": true,
+      "detail": "[0.450, 0.548]",
+      "max_error": NaN
+    },
+    {
+      "check": "hot_fraction_range",
+      "passed": true,
+      "detail": "[0.000, 1.000]",
+      "max_error": NaN
+    },
+    {
+      "check": "blend_logic",
+      "passed": true,
+      "detail": "cold max=0.000, hot min=1.000",
+      "max_error": NaN
+    },
+    {
+      "check": "design_count",
+      "passed": true,
+      "detail": "n=2",
+      "max_error": NaN
+    },
+    {
+      "check": "geometry_valid",
+      "passed": true,
+      "detail": "passage_min=3.326 mm, B2=[0.215,0.265]",
+      "max_error": NaN
+    },
+    {
+      "check": "cad_hash_present",
+      "passed": true,
+      "detail": "16-char hashes",
+      "max_error": NaN
+    },
+    {
+      "check": "condition_completeness",
+      "passed": true,
+      "detail": "min=30, max=30, designs=2",
+      "max_error": NaN
+    },
+    {
+      "check": "no_duplicate_runs",
+      "passed": true,
+      "detail": "duplicates=0",
+      "max_error": NaN
+    },
+    {
+      "check": "split_disjoint",
+      "passed": true,
+      "detail": "train=0, val=0, test=0, unseen=2",
+      "max_error": NaN
+    },
+    {
+      "check": "split_cover",
+      "passed": true,
+      "detail": "covered=2, designs=2",
+      "max_error": NaN
+    },
+    {
+      "check": "manifest_count",
+      "passed": true,
+      "detail": "manifest=60, runs=60",
+      "max_error": NaN
+    },
+    {
+      "check": "manifest_provenance",
+      "passed": true,
+      "detail": "input hashes and fidelity",
+      "max_error": NaN
+    },
+    {
+      "check": "metadata_consistency",
+      "passed": true,
+      "detail": "n_runs=60, n_designs=2",
+      "max_error": NaN
+    },
+    {
+      "check": "hdf5_evidence",
+      "passed": true,
+      "detail": "source=(60, 5, 256), operator=(60, 512), geometry=2",
+      "max_error": NaN
+    },
+    {
+      "check": "uncertainty_table",
+      "passed": true,
+      "detail": "uncertainty.csv non-empty",
+      "max_error": NaN
+    }
+  ]
+}

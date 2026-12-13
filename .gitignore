@@ -5,6 +5,7 @@ __pycache__/
 # ===== 大体积数据产物：不入库，走 GitHub Release / 网盘 =====
 *.npy
 *.npz
+*.h5
 *.zip
 *.7z
 *.tar.gz
@@ -12,6 +13,7 @@ __pycache__/
 # 数据集目录（均可由 src/ 下生成器重建）
 data/v41/
 data/v40/
+data/v50/
 data/legacy/
 data/archive/
 

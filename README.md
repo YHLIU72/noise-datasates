@@ -1,11 +1,38 @@
 # 汽车 HVAC 鼓风机噪声：V4.1 物理降阶模型、BBD 数据集与实测曲线读数
 
-本仓库是鼓风机气动噪声研究的工作仓库，当前主线为 **V4.1 物理降阶模型 + BBD 设计数据集（`src/v41` + `data/v41`）**（117 个配置 × 30 个工况 = 3510 条窄带谱记录），并保留公开实测试验的曲线数字化读数、早期 v4.0–v4.3 版本与审计材料。
+本仓库是鼓风机气动噪声研究的工作仓库。当前数据主线为 **V5.0-L 多物理场降阶模型 + BBD 设计数据集（`src/v50` + `data/v50`）**（117 个配置 × 30 个工况 = 3510 条窄带谱记录，另有 A/B 60 条）；**V4.1 已冻结为对照**（`src/v41` + `data/v41`）。仓库同时保留公开实测试验的曲线数字化读数、早期 v4.0–v4.3 版本与审计材料。
 
 > **数据来源声明（请务必区分）**
-> - `data/v41/`、`data/v40/`、`data/legacy/` 下全部记录的数据来源标记为 `physics_synthetic`：由未标定的物理降阶模型生成，**不是实测、不是 CFD/FEA、也不是时域录音**。绝对声级尚未与具体样机标定。
+> - `data/v50/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom`：V5.0 多物理场降阶合成，**不是实测、不是 CFD/FEA、不是录音**。
+> - `data/v41/`、`data/v40/`、`data/legacy/` 下全部记录标记为 `physics_synthetic`：未标定物理降阶模型，**不是实测、不是 CFD/FEA、也不是时域录音**。
 > - 本仓库唯一的实测量是 `grigg_fig5b.csv`，即 Grigg 等公开论文图 5(b) 曲线的数字化读数（真实台架试验，见第 5 节）。
-> - 任何对外使用都应保留上述区分，不可把生成数据表述为实测数据。
+> - 任何对外使用都应保留上述区分，不可把生成数据表述为实测或高保真 CFD/FEA 数据。
+
+## 0. V5.0-L 新增（当前数据主线）
+
+按《HVAC_V50_多物理场高保真噪声数据生成方案》实现 **V5-L（低成本物理增强）**，代码在 `src/v50/`，主数据在 `data/v50/v50_L_rom/`（117×30=3510 条），未见结构 A/B 在 `data/v50/v50_L_rom_unseen_ab/`（60 条）。
+
+V5-L 相对 V4.1 的实质变化：
+
+- **几何**：Hermite/Bézier 参数化叶型、实际弦长/稠度/堵塞/最小通道间隙、蜗壳面积律、芯体 REV；不再把 `blade_chord_ratio` 当作叶型。
+- **工作点**：速度三角形 + Euler 功 + 几何损失 + 支路阻力 + 风机—系统稳定交点 + 有刷直流电机/绕组热平衡；不再用多项式压升曲线。
+- **纯音**：尾迹对流—扩散 + Sears 蜗舌响应 + 腔体/端口/壳体复传递；纯音与壳体声共享同一压力源和相位。
+- **宽频**：Goody/Amiet 型尾缘、前缘湍流、涡脱落、芯体、电机噪声；单一声学效率闭合 + 风机相似律，不再堆叠经验 dB 项。
+- **声学**：TMM + 粘热芯体 + 高阶模态 + 腔体 Green 函数 + 扩散场闭合；结构用等效板模态。
+- **数据**：`spectra_physical_Pa2.npy`、`spectra_fidelity_mask.npy`（1=closure ≤10 kHz，0=unresolved >10 kHz）、`case_manifest.jsonl`、`uncertainty.csv`、逐模块 `*_fidelity` 字段。
+
+> **明确未完成**：真实 CAD/测绘、OpenFOAM/ANSYS/COMSOL 的 RANS/URANS/LES/FEA、网格/时间收敛、与实测的物理确认、V5-M/H 高保真锚点。因此 V5.0-L 不能宣称绝对精度或“高保真 CFD 数据”；绝对声级由单次标定闭合决定，详见 [V5.0-L 实施说明](docs/14_v50_implementation.md) 与 [字段字典](docs/15_field_dictionary_v50.md)。
+
+快速开始：
+
+```powershell
+python -m src.v50.dataset.bbd --out data\v50\v50_L_rom
+python -m src.v50.dataset.unseen --out data\v50\v50_L_rom_unseen_ab
+python -m src.v50.audit.verify --out data\v50\v50_L_rom
+python -m src.v50.audit.audit_dataset data\v50\v50_L_rom
+```
+
+**本次实际运行**：主数据 3510 条（117×30）、A/B 60 条，0 拒绝；验证 10/10、审计 35/35 通过；OASPL_dBA 42.0–71.7；BPF 检出率 50.6%、突出度中位数 6.58 dB；Grigg 速度斜率 55.4 vs V5 51.2 dB/decade（趋势对照，非物理确认）。详见 [V5.0-L 实施说明](docs/14_v50_implementation.md) 的 §6.1。
 
 ## 1. 仓库现状
 
@@ -13,10 +40,14 @@
 
 | 路径 | 内容 |
 |---|---|
-| `src/v41/` | **V4.1 主线代码**：`hvac_generator_v41.py`、`hvac_study_v41_bbd.py`、`hvac_audit_v41.py`、审计结果 |
-| `data/v41/` | 四套主数据（各 3510 条）及 `v41_unseen_hvac_new_ab` 两套未见结构验证数据（60 条） |
-| `data/deliverable/dataset_v41_public/` | **对外交付包**：82 列 `runs.csv`、`designs.csv`、窄带谱矩阵、划分文件与《field_dictionary_zh.md》 |
-| `data/deliverable/dataset_v41_unseen_ab/` | **未见结构验证包**：HVAC-NEW-A/B 两套总成、60 条记录、窄带谱、字段字典与生成代码 |
+| `src/v50/` | **V5.0-L 主线代码**：参数化几何、平均流/电机、尾迹/宽频、声学/结构、相干合成、虚拟仪器、3510 条驱动、验证/审计 |
+| `data/v50/` | V5.0-L 主数据 `v50_L_rom`（3510 条）与 `v50_L_rom_unseen_ab`（60 条） |
+| `src/v41/` | V4.1 冻结对照代码：`hvac_generator_v41.py`、`hvac_study_v41_bbd.py`、`hvac_audit_v41.py`、审计结果 |
+| `data/v41/` | V4.1 四套对照数据（各 3510 条）及 `v41_unseen_hvac_new_ab` 两套未见结构验证数据（60 条） |
+| `data/deliverable/dataset_v50_public/` | **V5.0-L 对外交付包**：128 列 `runs.csv`、`designs.csv`、物理/虚拟谱、保真度掩码、manifest、字段字典与审计 |
+| `data/deliverable/dataset_v50_unseen_ab/` | **V5.0-L 未见结构验证包**：HVAC-NEW-A/B、60 条记录、同一名义电机 |
+| `data/deliverable/dataset_v41_public/` | V4.1 冻结交付包：82 列 `runs.csv`、`designs.csv`、窄带谱矩阵、划分文件与《field_dictionary_zh.md》 |
+| `data/deliverable/dataset_v41_unseen_ab/` | V4.1 未见结构验证包：HVAC-NEW-A/B 两套总成、60 条记录、窄带谱、字段字典与生成代码 |
 | `src/v40/` | 上一代模型：`hvac_generator_v40.py`、`hvac_study_v40_bbd.py` |
 | `src/legacy/` | 归档：v4.0/v4.2/v4.3 生成器、早期原型、LHS 实验、沙箱导出副本 |
 | `analysis/` | 作图与检查脚本：`audit_v3.py`、`check_v4.py`、`plot_spectra.py`、`plot_compare.py`、`digitize_grigg.py` |

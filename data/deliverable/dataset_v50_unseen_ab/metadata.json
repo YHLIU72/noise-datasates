@@ -1,0 +1,380 @@
+{
+  "data_origin": "physics_hybrid_synthetic",
+  "model_version": "5.0.0-L",
+  "role": "unseen_ab",
+  "fidelity": "L_rom",
+  "solver_status": "reduced_order_closure",
+  "generated_utc": "2026-12-13T13:53:44.415837+00:00",
+  "seed": 2027,
+  "df": 4.0,
+  "f_min": 20.0,
+  "f_max": 20000.0,
+  "f_calc_min": 16.0,
+  "f_calc_max": 22500.0,
+  "design": "13 BBD impellers x 9 base configurations x 30 conditions",
+  "n_designs": 2,
+  "n_runs": 60,
+  "n_rejections": 0,
+  "rejections_reasons": {},
+  "modules": {
+    "overall": "L_rom",
+    "aero": "1D_meanline_closure",
+    "tone": "wake_transport_sears_closure",
+    "broadband": "semiempirical_power_closure",
+    "transfer": "tmm_multimode_rom",
+    "structure": "modal_plate_rom",
+    "motor": "lumped_dynamic_thermal_rom",
+    "measurement": "virtual_instrument",
+    "data_origin": "physics_hybrid_synthetic",
+    "solver_status": "reduced_order_closure"
+  },
+  "closures": {
+    "aero": {
+      "eta_w0": 0.59,
+      "k_inc": 0.1,
+      "k_diff": 0.2,
+      "k_block": 0.6,
+      "k_flow": 0.1,
+      "f_blade": 0.008,
+      "zeta_volute": 0.45,
+      "eta_diffuser": 0.9,
+      "zeta_misc": 0.03,
+      "disk_coeff": 0.05,
+      "system_scale": 1.76
+    },
+    "sources": {
+      "C_tongue": 2.0,
+      "eta_bb": 5e-07,
+      "tone_rel_width": 0.0015,
+      "C_TE": 0.05,
+      "C_LE": 0.02,
+      "C_VS": 0.15,
+      "C_core": 2e-06,
+      "C_motor": 1e-08,
+      "eta_motor_tone": 2e-09
+    }
+  },
+  "motor": {
+    "Ke": 0.023014977587909977,
+    "Kt": 0.023014977587909977,
+    "R20": 0.2094635270259946,
+    "alpha_cu": 0.00393,
+    "I_limit": 17.808660748943275,
+    "P_limit": 231.51258973626258,
+    "V_brush": 0.998809046280167,
+    "J": 0.002,
+    "L_a": 0.0011,
+    "R_th0": 0.9,
+    "C_th": 120.0,
+    "T_fric0": 0.006,
+    "k_fric": 1e-05,
+    "rpm_limit": 5500.0
+  },
+  "lab": {
+    "name": "LabA",
+    "desc": "OEM semi-anechoic room, 63 Hz cut-off, ~13 dB(A) background, 0.5 m / 30 deg",
+    "r": 0.5,
+    "theta_deg": 30.0,
+    "h_src": 0.9,
+    "h_mic": 1.1,
+    "f_cut": 63.0,
+    "bg_dBA": 13.0,
+    "T_rec_s": [
+      10.0,
+      30.0
+    ],
+    "mic_incidence_deg": 30.0,
+    "windscreen": false
+  },
+  "fidelity_mask": {
+    "array": "spectra_fidelity_mask.npy",
+    "shape": [
+      60,
+      4996
+    ],
+    "values": {
+      "0": "unresolved",
+      "1": "closure",
+      "2": "interpolated",
+      "3": "direct_resolved"
+    },
+    "resolved_above_Hz": 10000.0
+  },
+  "spectrum_note": "Hann autopower Pa^2 per bin, dB re 20 uPa; PSD = value - 10 lg(df); spectra_measured_dB is the virtual-instrument output, not a recording.",
+  "physical_note": "spectra_physical_Pa2.npy is the ideal observation-point per-bin mean-square pressure before the virtual instrument.",
+  "claim": "V5-L reduced-order synthesis. Not measured and not CFD/FEA. V5-M/V5-H require CAD, external CFD/FEA and independent anchors; they were not executed for this release.",
+  "high_frequency_note": "Bins above 10 kHz are present but flagged unresolved (mask=0). The broadband closure is not a scale-resolving LES result.",
+  "conditions": [
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 1,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 2,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 3,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 4,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 5,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 6,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 7,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 8,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 9,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 10,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 11,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 12,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 13,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 14,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 15,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 16,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 17,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 18,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 19,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 20,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 21,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 22,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 23,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 24,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 25,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 26,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 27,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 28,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 29,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 30,
+      "cond_group": "C5_VENT_REC_HOT"
+    }
+  ],
+  "git_commit": "3ea8ccf4d4fecaaf088927addf2b00fe5505a09b"
+}

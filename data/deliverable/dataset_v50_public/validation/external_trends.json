@@ -1,0 +1,18 @@
+{
+  "note": "Trend-only comparison; different unit, distance and mode. Not a physical validation.",
+  "grigg": {
+    "n": 7,
+    "slope_dB_per_decade": 55.41313991158002,
+    "intercept": -132.3164529147,
+    "doi": "10.3390/app11219811",
+    "data_type": "digitized_measurement"
+  },
+  "v5": {
+    "n": 23,
+    "slope_dB_per_decade": 51.18191168986221,
+    "intercept": -111.79119113677402,
+    "condition": "C3_FOOT_REC_COLD, median across designs, 0.5 m"
+  },
+  "slope_difference_dB_per_decade": -4.2312282217178065,
+  "distance_note": "Grigg is 1 m rear array; V5 is 0.5 m. A 6 dB free-field offset is not applied to the slope comparison."
+}

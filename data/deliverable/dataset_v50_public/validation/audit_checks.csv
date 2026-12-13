@@ -1,0 +1,36 @@
+check,passed,detail,max_error
+required_files,True,14 files present,
+frequency_axis,True,"len=4996, [20.0, 20000.0]",
+spectrum_shape,True,"S=(3510, 4996), Pp=(3510, 4996), runs=3510",
+spectrum_finite,True,"dB finite=True, Pa2 finite=True",
+spectrum_physical_nonnegative,True,min=6.040006689245203e-11,
+mask_shape_values,True,"values=[0, 1]",
+mask_high_frequency_unresolved,True,bins>10k unresolved=8775000/8775000,
+mask_low_frequency_closure,True,bins<=10k closure=8760960/8760960,
+oaspl_reconstruction,True,max error=5.002e-05 dB,5.001671195259405e-05
+oaspl_a_reconstruction,True,max error=5.006e-05 dB,5.00561843352898e-05
+third_octave_reconstruction,True,max error=5.194e-05 dB,5.193553078086666e-05
+third_octave_column_count,True,"TO_full=31, TO=31",
+to_full_vs_output_consistency,True,max error=1.000e-04 dB,0.00010000000000331966
+bpf_metrics_reconstruction,True,max error=6.615e-03 dB,0.006614866824037335
+bpf_detected_consistency,True,mismatches=0,
+bpf_frequency_from_rpm,True,max error=3.200e-03 Hz,0.003200000000106229
+fan_system_pressure_balance,True,max residual=0.000e+00 Pa,0.0
+motor_voltage_balance,True,max residual=6.380e-05 V,6.379904420406035e-05
+operating_point_consistency,True,Q/rpm/I match reference,
+source_power_ratio,True,"min=4.367e-08, max=6.521e-07",
+fan_efficiency_range,True,"[0.426, 0.577]",
+hot_fraction_range,True,"[0.000, 1.000]",
+blend_logic,True,"cold max=0.000, hot min=1.000",
+design_count,True,n=117,
+geometry_valid,True,"passage_min=2.772 mm, B2=[0.181,0.329]",
+cad_hash_present,True,16-char hashes,
+condition_completeness,True,"min=30, max=30, designs=117",
+no_duplicate_runs,True,duplicates=0,
+split_disjoint,True,"train=78, val=13, test=26, unseen=0",
+split_cover,True,"covered=117, designs=117",
+manifest_count,True,"manifest=3510, runs=3510",
+manifest_provenance,True,input hashes and fidelity,
+metadata_consistency,True,"n_runs=3510, n_designs=117",
+hdf5_evidence,True,"source=(3510, 5, 256), operator=(3510, 512), geometry=117",
+uncertainty_table,True,uncertainty.csv non-empty,

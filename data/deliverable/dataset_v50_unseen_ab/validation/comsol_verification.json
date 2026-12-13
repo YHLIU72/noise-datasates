@@ -1,0 +1,11 @@
+{
+  "model": "COMSOL 6.4 Acoustics Module Verification Examples / open_pipe.mph",
+  "studies": [
+    {"name": "Study 1 - Flanged pipe with impedance BC", "converged": true, "seconds": 7.1},
+    {"name": "Study 3 - Unflanged pipe with impedance BC", "converged": true, "seconds": 4.1}
+  ],
+  "model_parameters": {"a": "0.25 m", "L": "1.5 m", "c": "343 m/s", "rho": "1.25 kg/m3", "fcut": "836.8 Hz"},
+  "purpose": "Independent solver smoke/verification of the pipe-acoustics workflow; not an HVAC validation and not used to calibrate V5-L.",
+  "limitation": "The tutorial is a circular pipe with a radiation impedance; it does not validate the V5-L cavity/port/structural model or absolute levels.",
+  "generated_utc": "2026-12-13"
+}
