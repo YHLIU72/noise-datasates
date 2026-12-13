@@ -107,6 +107,8 @@
 | `BPF_tone_detected` | — | 启发式检出标志；不是 DIN/ECMA 标准判据 |
 
 > 参考声压 `p0=20 µPa`。`spectra_measured_dB` 为每频点级（非 PSD）；PSD(dB/Hz) = 值 − 10·lg(4)。`TO_*` 与 `TO_full_*` 在非边缘带一致；字段字典明确区分，避免 V4.1 的“31 列/21 中心”歧义。
+>
+> **高频注意**：`spectra_fidelity_mask.npy` 在 >10 kHz 全为 `0 = unresolved`。`TO_full_20000Hz` 由内部 16–22.5 kHz 频轴计算，因此包含未解析闭合内容；它不是已解析 LES/实测的 20 kHz 频带。使用高频标签时必须结合掩码与 `metadata.json` 的 `high_frequency_note`。
 
 ### 3.6 部件压降
 
