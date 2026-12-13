@@ -23,9 +23,14 @@ python src\v41\hvac_study_v41_bbd.py --out data\v41\v41_coupled_trim4 --seed 202
 
 # 审计
 python src\v41\hvac_audit_v41.py data\v41\v41_coupled_trim6
+
+# 两套未见结构 HVAC-NEW-A/B（physics_synthetic，不是实测）
+python src\v41\hvac_study_v41_unseen.py --out data\v41\v41_unseen_hvac_new_ab
 ```
 
 `--no_clean` 不保存理想自由场谱；`--tone_trim` 默认 0，不能为追求某个相关系数或中位数任意调整。保持 seed 一致可做耦合模块配对对照（若出现拒绝，随机流可能错位，需按 `design_id + cond_id` 关联）。`--kv` 与 `--kl` 可设负值作为替代闭合方向的压力测试，不是已验证的物理系数。
+
+未见结构脚本按与主数据相同的 V4.1 物理降阶模型生成两套结构各 30 个工况的模拟记录及 4 Hz 窄带谱。输入表未指定的总成尺寸、电机与材料属性沿用 BBD 基准 `FIXED` 参数和中心参考电机；请勿把输出当成实测、CFD/FEA 或时域录音。
 
 正式规模目标 117×30=3510；遇到不合理工作点会拒绝并记录，不能填造。先检查 metadata.json、rejections.csv、每个配置的条件完整性。内部 truth 字段用于审计，不用于预测模型特征。`BPF_tone_SPL_dB` 是局部背景估计后积分的近似值；未检出为 NaN，不能填 0 dB。`BPF_tone_expected_SPL_dB` 是内部独立基频分量经传递及测量频响后的期望级，不含噪声估计误差。
 

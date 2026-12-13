@@ -14,8 +14,9 @@
 | 路径 | 内容 |
 |---|---|
 | `src/v41/` | **V4.1 主线代码**：`hvac_generator_v41.py`、`hvac_study_v41_bbd.py`、`hvac_audit_v41.py`、审计结果 |
-| `data/v41/` | 四套主数据：`v41_nocoupled`、`v41_coupled_trim0`、`v41_coupled_trim4`、`v41_coupled_trim6`（各 3510 条） |
+| `data/v41/` | 四套主数据（各 3510 条）及 `v41_unseen_hvac_new_ab` 两套未见结构验证数据（60 条） |
 | `data/deliverable/dataset_v41_public/` | **对外交付包**：82 列 `runs.csv`、`designs.csv`、窄带谱矩阵、划分文件与《field_dictionary_zh.md》 |
+| `data/deliverable/dataset_v41_unseen_ab/` | **未见结构验证包**：HVAC-NEW-A/B 两套总成、60 条记录、窄带谱、字段字典与生成代码 |
 | `src/v40/` | 上一代模型：`hvac_generator_v40.py`、`hvac_study_v40_bbd.py` |
 | `src/legacy/` | 归档：v4.0/v4.2/v4.3 生成器、早期原型、LHS 实验、沙箱导出副本 |
 | `analysis/` | 作图与检查脚本：`audit_v3.py`、`check_v4.py`、`plot_spectra.py`、`plot_compare.py`、`digitize_grigg.py` |
@@ -107,6 +108,9 @@ python -B hvac_generator_v43.py "C:\path\to\v42_reference_full" "C:\path\to\v4_3
 # 主数据：尾迹耦合开 + tone_trim = 6 dB
 python src\v41\hvac_study_v41_bbd.py --out data\v41\v41_coupled_trim6 --seed 2026 --kv 0.5 --kl 0.35 --tone_trim 6
 
+# 两套未见结构验证数据（默认 seed 20261213、相同 V4.1 模型参数）
+python src\v41\hvac_study_v41_unseen.py --out data\v41\v41_unseen_hvac_new_ab
+
 # 消融对照（同一 seed，按 design_id + cond_id 配对）
 python src\v41\hvac_study_v41_bbd.py --out data\v41\v41_nocoupled     --seed 2026 --kv 0 --kl 0
 python src\v41\hvac_study_v41_bbd.py --out data\v41\v41_coupled_trim0       --seed 2026 --kv 0.5 --kl 0.35
@@ -128,12 +132,17 @@ python analysis\plot_spectra.py data\v40\v40_bbd
 |---|---|---|
 | `dataset-v1` | `dataset_v41_public_v1.zip`（63 MB） | 第 4 节的交付包（3510 条记录 + 谱矩阵 + 字段字典） |
 | `dataset-v1` | `v43_narrowband.zip`（90 MB） | 早期 v4.3 分支的窄带/倍频程派生表 |
+| `dataset-v1-unseen-ab` | `dataset_v41_unseen_ab_v1.zip`（1.1 MB） | 两套未见结构 HVAC-NEW-A/B（60 条记录 + 谱矩阵 + 字段字典 + 生成代码） |
 
 下载与核对：
 
 ~~~powershell
 gh release download dataset-v1 --pattern "dataset_v41_public_v1.zip"
 Get-FileHash .\dataset_v41_public_v1.zip -Algorithm SHA256
+
+gh release download dataset-v1-unseen-ab --pattern "dataset_v41_unseen_ab_v1.zip"
+Get-FileHash .\dataset_v41_unseen_ab_v1.zip -Algorithm SHA256
+# 期望：F61C418065C08FC6496F93D5C1A618445AB2FC11A087CCF6628AEC5E4867E9EC
 ~~~
 
 发布新版本：
@@ -181,6 +190,7 @@ python analysis\digitize_grigg.py applsci-11-09811-g005.png metadata\grigg_fig5b
 | `src/v41/hvac_study_v41_bbd.py` | V4.1 BBD 数据集驱动（117 配置 × 30 工况） |
 | `src/v41/hvac_audit_v41.py`、`src/v41/hvac_audit_v41_full.txt` | V4.1 全库审计脚本与结果 |
 | `data/deliverable/dataset_v41_public/` | 对外交付包 + `field_dictionary_zh.md`（82 列字段字典） |
+| `data/deliverable/dataset_v41_unseen_ab/`、`src/v41/hvac_study_v41_unseen.py` | 未见结构 HVAC-NEW-A/B 验证包与生成脚本 |
 | `src/v40/hvac_generator_v40.py`、`src/v40/hvac_study_v40_bbd.py` | V4.0 审查期模型与 BBD 驱动 |
 | `analysis/plot_spectra.py`、`analysis/plot_compare.py`、`analysis/draw_volute_tongue.py` | 频谱/对比/蜗舌几何作图脚本 |
 | `docs/08_design_printed_impeller.md` | 3D 打印叶轮 + 单数据集方案（研究设计依据） |

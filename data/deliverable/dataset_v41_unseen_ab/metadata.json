@@ -1,0 +1,52 @@
+{
+  "data_origin": "physics_synthetic",
+  "model_version": "v4.1-reduced-order+unseen-designs",
+  "tone_trim_dB": 6.0,
+  "platform_motor": {
+    "rpm_top": 3571.5454960695656,
+    "motor_Ke_nom": 0.02430731376498612,
+    "motor_R20_nom": 0.18397163662165783,
+    "motor_I_limit_A": 17.580738098853974,
+    "motor_P_limit_W": 228.54959528510165,
+    "motor_Vloss_V": 0.9991923951412459
+  },
+  "lab_policy": "fixed LabA",
+  "latent_policy": "shared platform/impeller/base + assembly residual",
+  "design": "Two user-specified held-out assemblies; 30 conditions each",
+  "n_designs_len": 2,
+  "n_accepted": 2,
+  "n_runs": 60,
+  "n_rejections": 0,
+  "config": {
+    "wake_k_velocity": 0.5,
+    "wake_k_loading": 0.35,
+    "n_designs": 2,
+    "seed": 20261213,
+    "df": 4.0,
+    "f_min": 20.0,
+    "f_max": 20000.0,
+    "f_calc_min": 14.0,
+    "f_calc_max": 22500.0,
+    "p_second_unit": 0.0,
+    "p_second_lab": 0.0,
+    "p_replicate": 0.0,
+    "p_anomaly": 0.0,
+    "p_label_error": 0.0,
+    "save_clean": false,
+    "spectrum_dtype": "float32",
+    "out_dir": "data\\v41\\v41_unseen_hvac_new_ab"
+  },
+  "rejections_reasons": {},
+  "spectrum_note": "Hann autopower Pa^2 per bin, dB re 20uPa; PSD = value - 10lg(df)",
+  "labs": {
+    "LabA": "OEM 半消声室: 截止 63 Hz, 背景约 13 dB(A), 1/2in 自由场传声器, 无风罩, 0.5 m/30deg",
+    "LabB": "供应商半消声室: 截止 100 Hz, 背景约 18 dB(A), 带风罩, 1.0 m/15deg",
+    "LabC": "小型半消声室: 截止 160 Hz, 背景约 22 dB(A), 带风罩, 0.6 m/20deg, 早期反射"
+  },
+  "validation_role": "unseen-structure validation",
+  "design_labels": {
+    "I14_B10": "HVAC-NEW-A",
+    "I15_B11": "HVAC-NEW-B"
+  },
+  "unprovided_parameters_policy": "All dimensions and motor parameters not listed in the input table use the V4.1 BBD baseline FIXED values and calibrated reference motor."
+}

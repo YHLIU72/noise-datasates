@@ -26,7 +26,8 @@ def audit(folder):
         calc=10*np.log10(np.sum(10**((L+a_weight_db(f))/10),axis=1))
         err.extend(calc-r.OASPL_dBA.iloc[i:i+128].to_numpy())
     assert np.max(np.abs(err))<1e-3
-    print('rows:',len(r),'designs:',len(d),'target complete:',len(r)==3510 and len(d)==117 and r.groupby('design_id').size().eq(30).all())
+    counts=r.groupby('design_id').size()
+    print('rows:',len(r),'designs:',len(d),'conditions per design:',sorted(counts.unique().tolist()),'uniform:',counts.nunique()==1)
     print('OASPL reconstruction max abs error dB:',np.max(np.abs(err)))
     print('max acoustic/shaft ratio:',(t.W_source_screen_W/t.P_shaft_W).max())
     print('detected fraction:',r.BPF_tone_detected.mean())

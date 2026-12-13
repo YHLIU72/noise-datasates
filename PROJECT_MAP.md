@@ -14,6 +14,7 @@
 | `analysis/` | 作图与检查脚本（`audit_v3.py`、`check_v4.py`、`plot_*.py`、`digitize_grigg.py`…） | ✅ 只读数据、不改数据 |
 | `data/v41/` | 四套主数据：`v41_nocoupled`/`v41_coupled_trim0`/`v41_coupled_trim4`/`v41_coupled_trim6` | ⚠️ 大文件，Git 忽略，可重建 |
 | `data/deliverable/dataset_v41_public/` | **对外交付包**（`runs.csv` 等小表入库，`spectra_*.npy` 走 Release） | ✅ 对外唯一数据集 |
+| `data/deliverable/dataset_v41_unseen_ab/` | 未见结构 HVAC-NEW-A/B 验证包（60 条，小表入库，谱矩阵走 Release） | ✅ 验证数据集 |
 | `data/v40/`、`data/legacy/` | 旧数据集（v4.0 BBD 三套、v4.2/v4.3 全量、run_prototype） | ⛔ 归档，约 2.1 GB |
 | `data/archive/` | 历史 zip（含 `hvac_v41_code_and_audit.zip`） | ⛔ 归档 |
 | `data/designs/` | DOE 表（Box-Behnken、LHS、样例） | ✅ 设计依据 |
@@ -33,6 +34,8 @@ V4.1  尾迹耦合        → src/v41/  data/v41/  ★当前主线
 ```
 
 **代码 ↔ 数据 ↔ Release 一一对应**：`src/v4X/` 对应 `data/v4X/` 对应 git tag `dataset-vN` 与同名 Release。
+
+未见结构验证包 HVAC-NEW-A/B 不是新版本，而是 `dataset-v1` 的补充评估集，独立发布为 Release `dataset-v1-unseen-ab`（包位置 `data/deliverable/dataset_v41_unseen_ab/`，代码 `src/v41/hvac_study_v41_unseen.py`）。
 
 ## 3. 常用命令（在仓库根目录执行）
 
