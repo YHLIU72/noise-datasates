@@ -54,7 +54,7 @@ python -m src.v50.audit.audit_dataset data\v50\v50_L_rom
 | `data/v40/`、`data/legacy/` | 归档数据：v4.0 BBD 三套、v4.2/v4.3 全量、早期原型数据集 |
 | `data/designs/` | DOE 设计表（Box-Behnken、LHS） |
 | `results/` | 审计输出（`audit_v43/`、`audit/`）与图表（`figures/`、`figures/v41/`） |
-| `docs/` | 审查与方案文档（`01–04`、3D 打印叶轮方案、v4.1 审查 docx） |
+| `docs/` | 审查与方案文档（`01–04`、3D 打印叶轮方案、V4.1 审查 docx、V5.0 实施/字段/数据审查 `14–16`） |
 | `metadata/` | 实测读数 `grigg_fig5b.csv`、84 工况入口压力/流量工作簿 |
 
 大体积产物（`*.npy`、`*.npz`、`*.zip`、`data/v41`、`data/v40`、`data/legacy`、`data/archive`）已由 `.gitignore` 排除，通过 GitHub Releases 分发，详见第 8 节。
@@ -217,7 +217,13 @@ python analysis\digitize_grigg.py applsci-11-09811-g005.png metadata\grigg_fig5b
 
 | 文件 | 内容 |
 |---|---|
-| `src/v41/hvac_generator_v41.py` | **V4.1 物理降阶模型**（八声源分量 + 尾迹耦合） |
+| `src/v50/` | **V5.0-L 多物理场降阶模型**：几何、平均流/电机、尾迹/宽频、声学/结构、相干合成、虚拟仪器、审计 |
+| `data/deliverable/dataset_v50_public/`、`dataset_v50_unseen_ab/` | V5.0-L 对外交付包（3510 + 60 条；大谱矩阵/HDF5 走 Release） |
+| `docs/14_v50_implementation.md` | V5.0-L 实施说明、闭合、验证与限制 |
+| `docs/15_field_dictionary_v50.md` | V5.0-L 字段字典（128/78/51 列） |
+| `docs/16_v50_data_review.md` | **V5.0-L 数据审查结果总结**（一致性、V5.0 符合性、复杂度、MLP 可学习性） |
+| `analysis/mlp_probe_v50.py`、`analysis/compare_mlp_v41_v50.py` | V5 复杂度/MLP 可学习性探针 |
+| `src/v41/hvac_generator_v41.py` | V4.1 物理降阶模型（八声源分量 + 尾迹耦合，冻结对照） |
 | `src/v41/hvac_study_v41_bbd.py` | V4.1 BBD 数据集驱动（117 配置 × 30 工况） |
 | `src/v41/hvac_audit_v41.py`、`src/v41/hvac_audit_v41_full.txt` | V4.1 全库审计脚本与结果 |
 | `data/deliverable/dataset_v41_public/` | 对外交付包 + `field_dictionary_zh.md`（82 列字段字典） |
