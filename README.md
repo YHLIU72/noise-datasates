@@ -16,6 +16,7 @@
 - 关键物理：12 扇区周向集流器–径向条带–风机系统–有刷直流电机/热闭环（含显式 mean-flow fallback 标记）、统一全局坐标 GeometryGraph 与有限面积/偶极投影、多模态腔体 Green + 多模态风道节点网络、增量声阻 `d(dp)/dQ`、双向简支板声固反馈、分布式 Goody+Corcos 有限面积 CSD 与尾迹纯音、虚拟时域 Welch 测量（复用 V5.1 仪器/背景/传感链路）及无气动配对控制谱。
 - 有效性：`validity_mask.npy` 逐频带标记确定性/统计延拓/未解析，并标记附面层筛查、自适应插值、模型形式未验证与能量筛查；fallback/stall 显式入行与掩码。
 - 审计：`results/v60_audit/`（数值/解析 59 项验证、网格/模态收敛、数据集审计、V6 控制谱 BPF fold 阈值检测器、配对消融与转速扫频、MLP 诊断）。
+- **GitHub Release**：`dataset-v6.0-candidate`（[发布说明](docs/26_v60_release_notes.md)），资产 `dataset_v60_candidate_v1.zip`（367,136,815 B，SHA256 `04c85df7fe09b22f92594cb7feda2e0912baf99dadbf52a9f37e84031bb7d769`）与 `checksums_v60_release.txt`；zip 内含完整的 `v60.0_candidate/`（四库 + `manifest.json` + `geometry/` + `audit/`）。
 - 声明：**候选数据集，不是实测、不是 CFD/FEA，未外部验证，绝对声级不可辨识**；MLP 指标仅诊断、不作放行门槛。
 
 ## 0. V5.0-L 新增（当前数据主线）
