@@ -1,0 +1,1327 @@
+{
+  "schema": "hvac_geometry_structure/v1",
+  "source_dir": "<local CAD directory> (path omitted)",
+  "units": {
+    "length": "mm",
+    "note": "STEP/IGES 源单位均为 mm；COMSOL 内部 m 已换算回 mm；Gmsh/OCC 按源 mm 读取。"
+  },
+  "coordinate_frame_note": "多个 STEP/CATPart 文件共享同一装配全局坐标系（mm）：已通过 keti.stp tag10=bufenketi.stp、fengmen.stp tag4/5≈fengmen_remesh_shapes.stp、fengmen.stp tag31/32=PRD_BYD_p7_AllCATPart.stp、问题风门.stp 子实体与 fengmen.stp 体积/位置对应等交叉验证。",
+  "summary": {
+    "file_count": 23,
+    "total_bytes": 4692733682,
+    "by_format": {
+      "CATPART": {
+        "count": 10,
+        "bytes": 3120522458
+      },
+      "IGS": {
+        "count": 3,
+        "bytes": 160529404
+      },
+      "STP": {
+        "count": 8,
+        "bytes": 894850430
+      },
+      "SLDPRT": {
+        "count": 2,
+        "bytes": 516831390
+      }
+    },
+    "gmsh_ok": 9,
+    "gmsh_failed": 1,
+    "comsol_ok": 5,
+    "comsol_failed": 4,
+    "comsol_timeout": 2
+  },
+  "files": [
+    {
+      "name": "Delete the blower.CATPart",
+      "format": "CATPART",
+      "family": "full_assembly",
+      "inferred_role": "删除鼓风机后的壳体总成（Delete the blower）",
+      "bytes": 579820951,
+      "sha256": "c83fa9fee689c2b6098ec8af474aa6382742c3aa0fc47b9f81dff98ef3599a5d",
+      "modified_local": "2024-04-09T22:03:24",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": null,
+        "status": "timeout",
+        "note": "COMSOL 6.4 原生 CATIA 导入运行约 38 分钟仍未完成，已中止；未获得可用域/尺寸数据。"
+      },
+      "notes": [
+        "580 MB 原生 CATIA 文件（删除鼓风机后的版本）。",
+        "COMSOL 6.4 原生 CATIA 导入运行约 38 分钟仍未完成（readcatiav5/几何构建进程活跃、无报错），已中止测试；大体积装配建议在 CATIA 中拆分或导出 STEP，或尝试 fin.action=assembly 重试。"
+      ]
+    },
+    {
+      "name": "Geom.igs",
+      "format": "IGS",
+      "family": "housing_keti",
+      "inferred_role": "Distribution housing Middle + Divider Wall Left（IGES）",
+      "bytes": 41662533,
+      "sha256": "8ccc9f5c7388e00f1f041ca5f06b17e4b954f8a81503d6676dc36f660d8a7e3b",
+      "modified_local": "2024-05-29T19:56:02",
+      "iges_structure": {
+        "lines": 508079,
+        "sections": {
+          "S": 1,
+          "G": 3,
+          "D": 141780,
+          "P": 366293,
+          "1": 1,
+          "T": 1
+        },
+        "directory_entries": 70890,
+        "top_entity_types": {
+          "Line": 11506,
+          "BSplineCurve": 11015,
+          "Face": 9299,
+          "Shell": 9120,
+          "Direction": 6908,
+          "TransformationMatrix": 5226,
+          "Arc": 5226,
+          "Point": 3454,
+          "TabulatedCylinder": 3036,
+          "BSplineSurface": 2006,
+          "RightCircularCone": 1759,
+          "RightCircularCylinder": 1695,
+          "SurfaceOfRevolution": 624,
+          "SubfigureDefinition": 3,
+          "SubfigureInstance": 3
+        }
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 39.9,
+        "error": null,
+        "entity_counts": {
+          "0": 10903,
+          "1": 18160,
+          "2": 6868,
+          "3": 1
+        },
+        "bbox_mm": [
+          506.603,
+          -78.635,
+          -194.658,
+          994.419,
+          98.58,
+          574.439
+        ],
+        "dims_mm": [
+          487.815,
+          177.216,
+          769.097
+        ],
+        "volumes_count": 1,
+        "valid_volumes_count": 1,
+        "volume_sum_mm3": 577147.375
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "Gmsh 导入为 1 个合并体（名称 T_TB8570(0)），体积 577147.4 mm³；包围盒明显大于 Geom.stp/其它壳体文件（x 到 994、z 到 -195），与 Geom.stp 不可直接视为同版几何；COMSOL 导入失败（未导入几何）。"
+      ]
+    },
+    {
+      "name": "Geom.stp",
+      "format": "STP",
+      "family": "housing_keti",
+      "inferred_role": "Distribution housing Middle + Divider Wall Left（STEP）",
+      "bytes": 30438519,
+      "sha256": "53ab25b8e6c73eb585467e9046f9bc916dd46b8de55c90294d7990f67bb4296f",
+      "modified_local": "2024-05-29T19:39:21",
+      "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }",
+      "header_file_name": "Geom.stp",
+      "header_timestamp": "2024-05-29T11:39:18",
+      "cad_structure": {
+        "schema": "AUTOMOTIVE_DESIGN (AP214)",
+        "products": 3,
+        "nauo": 2,
+        "product_names": [
+          "Geom",
+          "Distribution housing Middle",
+          "Divider Wall Left"
+        ],
+        "solids": 2,
+        "brep_with_voids": 0,
+        "surface_models": 0,
+        "faces": 9135,
+        "edges": 23487,
+        "vertices": 14403,
+        "cartesian_points": 207120,
+        "assembly_tree": {
+          "name": "Geom",
+          "children": [
+            {
+              "name": "Distribution housing Middle (PRT_TB85709_001.1)",
+              "solids": 1,
+              "faces": 6875,
+              "edges": 17572,
+              "vertices": 10729
+            },
+            {
+              "name": "Divider Wall Left (PRT_TB85714_001.1)",
+              "solids": 1,
+              "faces": 2260,
+              "edges": 5915,
+              "vertices": 3674
+            }
+          ]
+        }
+      },
+      "gmsh": {
+        "ok": false,
+        "seconds": 22.0,
+        "error": "Exception: Could not fix wire in surface 3974"
+      },
+      "comsol": {
+        "ok": true,
+        "seconds": 142.74,
+        "run_seconds": 75.72,
+        "domains": 4,
+        "boundaries": 9241,
+        "edges": 23568,
+        "vertices": 14362,
+        "finite_voids": 3,
+        "n_entities": [
+          14362,
+          23568,
+          9241,
+          4
+        ],
+        "bbox_mm": [
+          506.601,
+          -83.48,
+          166.535,
+          809.938,
+          98.544,
+          574.451
+        ],
+        "dims_mm": [
+          303.337,
+          182.024,
+          407.916
+        ],
+        "volume_mm3": null,
+        "surface_area_mm2": null,
+        "message": "Geom(38): warning: Unknown ISO 8859 alphabet code 'R', expecting \\P[A-I]\\.",
+        "object_names": [
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRD_TB85647_001_1PRT_TB85714_001_1Divider_Wall_LeftSolid_1",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRD_TB85647_001_1PRT_TB85709_001_1_Distribution_housing_Middle_Solid_1"
+        ]
+      },
+      "notes": [
+        "Gmsh/OCC 导入失败（Could not fix wire in surface 3974）；COMSOL 导入成功，含 2 个导入对象（Distribution housing Middle、Divider Wall Left），但产生 4 个域、3 个有限空腔且测量体积失败（域拓扑被修复拆分）。"
+      ]
+    },
+    {
+      "name": "PRD_BYD_p7_AllCATPart.stp",
+      "format": "STP",
+      "family": "damper_fengmen",
+      "inferred_role": "2 个风门小实体（与 fengmen.stp 实体 #31/#32 对应）",
+      "bytes": 10613210,
+      "sha256": "72d2c9d825af255460355497ef896a8d78d753ae9f8bc014171ed3f11be6735f",
+      "modified_local": "2024-05-30T16:23:59",
+      "schema": "CONFIG_CONTROL_DESIGN",
+      "cad_structure": {
+        "schema": "CONFIG_CONTROL_DESIGN",
+        "products": 1,
+        "product_names": [
+          "PRD_BYD_p7_AllCATPart"
+        ],
+        "nauo": 0,
+        "solids": 2,
+        "brep_with_voids": 0,
+        "surface_models": 0,
+        "faces": 2755,
+        "edges": 6444,
+        "vertices": 3758,
+        "cartesian_points": 92775
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 5.92,
+        "error": null,
+        "entity_counts": {
+          "0": 3753,
+          "1": 6710,
+          "2": 2756,
+          "3": 2
+        },
+        "bbox_mm": [
+          697.117,
+          -98.461,
+          272.79,
+          770.099,
+          141.393,
+          348.448
+        ],
+        "dims_mm": [
+          72.982,
+          239.854,
+          75.659
+        ],
+        "volumes_count": 2,
+        "valid_volumes_count": 2,
+        "volume_sum_mm3": 46337.741
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "2 个实体分别对应 fengmen.stp 的 tag 31（体积 23618.4 mm³，偏差 0.25%）与 tag 32（23040.5 mm³，偏差 1.1%），位置包围盒一致；为风门总成中的 2 个门板实体。"
+      ]
+    },
+    {
+      "name": "PRD_BYD_p7__HTH_20230906_AllCATPart.CATPart",
+      "format": "CATPART",
+      "family": "full_assembly",
+      "inferred_role": "BYD p7 全总成 CATIA 装配（AllCATPart）",
+      "bytes": 733802053,
+      "sha256": "1d91aa4b1cfd08e70c9658221a581608ee918e01afcf2ab6bad24861098d98c4",
+      "modified_local": "2024-04-08T09:57:31",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": null,
+        "status": "timeout",
+        "note": "COMSOL 6.4 原生 CATIA 导入运行约 38 分钟仍未完成，已中止；未获得可用域/尺寸数据。"
+      },
+      "notes": [
+        "734 MB 全总成原生 CATIA 装配文件。",
+        "COMSOL 6.4 原生 CATIA 导入运行约 38 分钟仍未完成（readcatiav5/几何构建进程活跃、无报错），已中止测试；大体积装配建议在 CATIA 中拆分或导出 STEP，或尝试 fin.action=assembly 重试。"
+      ]
+    },
+    {
+      "name": "bufenketi.CATPart",
+      "format": "CATPART",
+      "family": "housing_keti",
+      "inferred_role": "部分壳体（CATIA 原生）",
+      "bytes": 18572750,
+      "sha256": "da4163da6b378faf47463f9335b800a67235c75e72527b76b49a2bd24e4d3717",
+      "modified_local": "2024-05-29T20:43:12",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": true,
+        "seconds": 154.3,
+        "run_seconds": 84.24,
+        "domains": 1,
+        "boundaries": 10684,
+        "edges": 26331,
+        "vertices": 17263,
+        "finite_voids": 0,
+        "n_entities": [
+          17263,
+          26331,
+          10684,
+          1
+        ],
+        "bbox_mm": [
+          506.603,
+          -78.629,
+          166.536,
+          800.071,
+          98.522,
+          574.441
+        ],
+        "dims_mm": [
+          293.468,
+          177.151,
+          407.905
+        ],
+        "volume_mm3": 480952.615,
+        "surface_area_mm2": 514007.821,
+        "message": "",
+        "object_names": [
+          "imp1"
+        ]
+      },
+      "notes": [
+        "COMSOL 原生 CATIA 导入：1 个域、10684 个边界；体积 480952.6 mm³、表面积 514007.8 mm²（与 bufenketi.stp 体积 480837.4 mm³ 相差约 0.024%）；包围盒与 STP 在 y/x 上略有不同（版本/内核修复差异）。",
+        "COMSOL 6.4 导入成功：1 个域、10684 个边界、1 个导入对象。"
+      ]
+    },
+    {
+      "name": "bufenketi.igs",
+      "format": "IGS",
+      "family": "housing_keti",
+      "inferred_role": "部分壳体（IGES 表面导出）",
+      "bytes": 58032207,
+      "sha256": "39405ab179dbfa1d8a38a17a9334547b735753ab1cd291a933830a7f8e4eb9c5",
+      "modified_local": "2024-05-29T20:45:32",
+      "iges_structure": {
+        "lines": 716447,
+        "sections": {
+          "S": 1,
+          "G": 5,
+          "D": 284638,
+          "P": 431802,
+          "T": 1
+        },
+        "directory_entries": 142319,
+        "top_entity_types": {
+          "Line": 28598,
+          "BSplineCurve": 22565,
+          "TransformationMatrix": 21769,
+          "Arc": 21769,
+          "CompositeCurve": 14145,
+          "CurveOnSurface": 12476,
+          "TrimmedSurface": 10763,
+          "SurfaceOfRevolution": 6186,
+          "Plane": 2081,
+          "BSplineSurface": 1669,
+          "TabulatedCylinder": 227,
+          "RuledSurface": 69,
+          "ColorDefinition": 1,
+          "Property": 1
+        }
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 705.48,
+        "error": null,
+        "entity_counts": {
+          "0": 53251,
+          "1": 57843,
+          "2": 10763
+        },
+        "bbox_mm": [
+          506.603,
+          -78.621,
+          166.538,
+          800.071,
+          153.442,
+          574.44
+        ],
+        "dims_mm": [
+          293.467,
+          232.063,
+          407.902
+        ],
+        "volumes_count": 0,
+        "valid_volumes_count": 0,
+        "volume_sum_mm3": 0
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "IGES 表面模型（0 个实体域，10763 个 TrimmedSurface），对应 bufenketi 的曲面集合；Gmsh 导入耗时约 705 秒。"
+      ]
+    },
+    {
+      "name": "bufenketi.stp",
+      "format": "STP",
+      "family": "housing_keti",
+      "inferred_role": "部分壳体（STEP 实体）",
+      "bytes": 33773049,
+      "sha256": "27614e780e9313ec7d851ce5c3b2901e4ef1fc1a51f9156496240fb761097dc3",
+      "modified_local": "2024-05-29T20:43:44",
+      "schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}",
+      "header_file_name": "bufenketi.stp",
+      "header_timestamp": "2024-05-29T12:43:42+00:00",
+      "cad_structure": {
+        "schema": "AP242",
+        "products": 1,
+        "product_names": [
+          "PRD_BYD_p7_AllCATPart"
+        ],
+        "nauo": 0,
+        "solids": 1,
+        "brep_with_voids": 0,
+        "surface_models": 0,
+        "faces": 10763,
+        "edges": 26614,
+        "vertices": 17467,
+        "cartesian_points": 210608
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 36.46,
+        "error": null,
+        "entity_counts": {
+          "0": 17467,
+          "1": 29798,
+          "2": 10763,
+          "3": 1
+        },
+        "bbox_mm": [
+          506.084,
+          -78.635,
+          166.524,
+          806.453,
+          153.456,
+          574.453
+        ],
+        "dims_mm": [
+          300.369,
+          232.091,
+          407.929
+        ],
+        "volumes_count": 1,
+        "valid_volumes_count": 1,
+        "volume_sum_mm3": 480837.421
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "与 wentiketi.stp 仅 12 字节头部差异（文件名/时间戳），几何载荷相同。",
+        "实体尺寸与 keti.stp 的 tag 10 完全一致：是 keti.stp 中的一个壳体实体。"
+      ]
+    },
+    {
+      "name": "casing.CATPart",
+      "format": "CATPART",
+      "family": "full_assembly",
+      "inferred_role": "鼓风机/壳体总成（casing）",
+      "bytes": 599859334,
+      "sha256": "f2483cc62e6f717efe8a97a47fc7aab6ee7985d2f15b39ce9125b312eb0d8160",
+      "modified_local": "2024-04-09T21:37:14",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": false,
+        "seconds": 1221.71,
+        "run_seconds": 1206.74,
+        "error": "com.comsol.util.exceptions.FlException: Exception: com.comsol.util.exceptions.FlException: 布尔几何操作失败。 Messages: 在“几何 1”中构建“形成联合体”时出错： 布尔几何操作失败。 "
+      },
+      "notes": [
+        "600 MB 原生 CATIA 壳体。",
+        "COMSOL 6.4 读取后在几何 Finalize（默认 Form Union/形成联合体）阶段失败：com.comsol.util.exceptions.FlException: Exception: com.comsol.util.exceptions.FlException: 布尔几何操作失败。 Messages: 在“几何 1”中构建“形成联合体”时出错： 布尔几何操作失败。 ；属布尔合并失败，可尝试 Fin action=assembly 或使用 STEP 版本。"
+      ]
+    },
+    {
+      "name": "fengmen.CATPart",
+      "format": "CATPART",
+      "family": "damper_fengmen",
+      "inferred_role": "风门/风道门板与执行机构子总成（CATIA 原生，75 个导入对象）",
+      "bytes": 194739945,
+      "sha256": "d8cfebe0f7ad61505fdb5a5603a0147173449deab0db41ae90062f6562336797",
+      "modified_local": "2024-05-28T21:47:18",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": true,
+        "seconds": 2115.02,
+        "run_seconds": 1954.23,
+        "domains": 343,
+        "boundaries": 100494,
+        "edges": 281437,
+        "vertices": 184982,
+        "finite_voids": 5,
+        "n_entities": [
+          184982,
+          281437,
+          100494,
+          343
+        ],
+        "bbox_mm": [
+          348.657,
+          -181.544,
+          209.958,
+          796.274,
+          565.156,
+          562.376
+        ],
+        "dims_mm": [
+          447.618,
+          746.7,
+          352.418
+        ],
+        "volume_mm3": 1346073.93,
+        "surface_area_mm2": 1097103.341,
+        "message": "导入几何包含错误。",
+        "object_names": [
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_TB94308_001_1AirIntake_CAM",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_TB94216_001_1GearRack_Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_TB96934_00_1RecirculatingAir_GEAR",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_T68319A_001_Left_Intake_Door_2UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_T68319A_001_Middle_Intake_Door_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_T68319A_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_1MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T991390_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14082_001_1Body_9HOTL",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T991393_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14100_001_1Hot_Door_Right",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14004_001_1Defrost_Door__Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14004_001_2Defrost_Door__Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14032_001VENT_RIGHT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14120_001_1Rear_Mix_Door_Right_Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14112_001_1Rear_Mix_door_Left_Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772554_001_1Body_1530_SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T995881_001_1Body_1544_SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC00139_001_2UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC00168_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772564_001_1SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772566_001_1Body_1500_SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772572_001_1SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772575_001_1SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772602_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772602_001_2UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14190_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14210_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC00172_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC00175_001_1UNIVERSAL_FLAPHARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC14125_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC00183_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC25953_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC25948_001__1GearFoot_Door_Right",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC25953_001_2PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC25948_001__2GearFoot_Door_Right",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_3MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_4MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_7MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_8MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_10MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_13MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_14MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_2MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_5MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_1MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_6MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T991388_001_1Body_4",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T991388_001_2Body_4",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRT_TC53705_001_1Evaporator_connector_cap",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TC56440_001_1PRT_TC16299_001_1Evaporator_Pipe_Outlet",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TC56440_001_1PRT_TC16313_001_1Outlet__pipe_MB",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TC56440_001_1PRT_TC32016_001_1TXV_NEW",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TD54216_001_1SKL_TD54216_001_1Result_of___1_2Product5_1Product4_1Product1_1Part3_1_____",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TD54216_001_1SKL_TD54216_001_1Result_of_PRD_TC16367_001_AllCATPart_5Body_89_3",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TD54216_001_1SKL_TD54216_001_1Result_of_Part106_1H660137__3",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TD54216_001_1SKL_TD54216_001_1Result_2_of_PRD_TC16367_001_AllCATPart_4Body_89_2",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T950395_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T950387_002_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T45150B_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T960556_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T960630_002_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T45150B_001_2PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRT_TC04038_001_1HEATER_IN",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRT_TC04058_001_1HEATER_OUT_PIPE",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRT_TC53755_001_1IC_connector_cap",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD07662_001_1PRD_TD07677_001_1PRD_TD07688_001_1PRT_TD07740_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD07662_001_1PRD_TD07677_001_1PRD_TD07688_001_1PRT_TD07752_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD07662_001_1PRD_TD07677_001_1PRD_TD07688_001_1PRT_TD07752_001_2PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD11138_001_1PRT_TC04067_001_1IC_OUT_PIPE",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD11138_001_1PRT_TC04076_001_1IC_IN_PIPE_44",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD11138_001_1PRT_TC16901_001_IC_CONNECTOR_1IC_TXV_CONNECTOR",
+          "imp1.PRD_P7_HVAC_001_1PRT_TC16323_001_1New_EVAPORATOR_FOAM_1_PIECE__COMPRESSED_20230428",
+          "imp1.PRD_P7_HVAC_001_1PRT_TC16352_001_1TXV_foam_new_20230406",
+          "imp1.PRD_P7_HVAC_001_1PRT_T297019_001_1PartBody"
+        ]
+      },
+      "notes": [
+        "COMSOL 导入结果与 zhixingqi.CATPart 完全一致（343 域、100494 边界、281437 边、184982 点、体积 1346073.9 mm³、75 个导入对象、5 个有限空腔）；与 fengmen.stp 总容积 1349619.9 mm³ 相差仅 0.26%，为同一风门/风道子总成的不同表示。",
+        "COMSOL 6.4 导入成功：343 个域、100494 个边界、75 个导入对象；提示：导入几何包含错误。"
+      ]
+    },
+    {
+      "name": "fengmen.SLDPRT",
+      "format": "SLDPRT",
+      "family": "damper_fengmen",
+      "inferred_role": "风门总成（SolidWorks 原生）",
+      "bytes": 249737730,
+      "sha256": "5a382a69fb3c2f7e9517f2b44acdb42cc409092420c0d35b060ed74918ed5fb7",
+      "modified_local": "2024-05-29T09:46:32",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "SolidWorks 原生二进制；COMSOL 导入约 24 分钟后在生成几何阶段失败（报错生成的多重体包含非流形边/退化边），SolidWorks COM 自动化不可用；建议使用 fengmen.stp 或 fengmen.CATPart。"
+      ]
+    },
+    {
+      "name": "fengmen.stp",
+      "format": "STP",
+      "family": "damper_fengmen",
+      "inferred_role": "风门总成（STEP，77 个实体）",
+      "bytes": 367773077,
+      "sha256": "6009fbb0e5b45184dede6092fdd4e781f6ff00f4ef2749b47d87fe4f55cc75c4",
+      "modified_local": "2024-05-28T21:52:28",
+      "schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}",
+      "header_file_name": "fengmen.stp",
+      "header_timestamp": "2024-05-28T13:52:04+00:00",
+      "cad_structure": {
+        "schema": "AP242",
+        "products": 1,
+        "product_names": [
+          "PRD_BYD_p7_AllCATPart"
+        ],
+        "nauo": 0,
+        "solids": 77,
+        "brep_with_voids": 0,
+        "surface_models": 0,
+        "faces": 112746,
+        "edges": 309687,
+        "vertices": 200985,
+        "cartesian_points": 2102606
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 248.28,
+        "error": null,
+        "entity_counts": {
+          "0": 200985,
+          "1": 312043,
+          "2": 112746,
+          "3": 77
+        },
+        "bbox_mm": [
+          348.658,
+          -183.553,
+          198.084,
+          838.45,
+          585.77,
+          613.334
+        ],
+        "dims_mm": [
+          489.792,
+          769.323,
+          415.25
+        ],
+        "volumes_count": 77,
+        "valid_volumes_count": 77,
+        "volume_sum_mm3": 1349619.902
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "77 个实体全部有正体积；其中 11 个实体体积同为 43276.3 mm³（重复的门板/叶片类实体，姿态不同）。",
+        "tag 4 与 tag 5 分别对应 fengmen_remesh_shapes.stp 的 2 个重网格实体（体积分别相差约 0.03% 与 3.0%）。",
+        "tag 30/31/32/75 与 问题风门.stp / PRD_BYD_p7_AllCATPart.stp 中的小实体位置/体积对应。"
+      ]
+    },
+    {
+      "name": "fengmen_remesh_shapes.stp",
+      "format": "STP",
+      "family": "damper_fengmen",
+      "inferred_role": "风门重网格化形状（2 个实体）",
+      "bytes": 10960041,
+      "sha256": "9de0c980140a24f0065eccf0480c0a7bc81039705cf71026111bf0f4f9026f54",
+      "modified_local": "2024-05-30T18:28:43",
+      "schema": "CONFIG_CONTROL_DESIGN",
+      "cad_structure": {
+        "schema": "CONFIG_CONTROL_DESIGN",
+        "products": 1,
+        "product_names": [
+          "fengmen_remesh_shapes"
+        ],
+        "nauo": 0,
+        "solids": 2,
+        "brep_with_voids": 0,
+        "surface_models": 0,
+        "faces": 2448,
+        "edges": 5723,
+        "vertices": 3323,
+        "cartesian_points": 101932
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 7.3,
+        "error": null,
+        "entity_counts": {
+          "0": 3325,
+          "1": 5946,
+          "2": 2448,
+          "3": 2
+        },
+        "bbox_mm": [
+          369.011,
+          266.361,
+          502.667,
+          645.618,
+          498.792,
+          613.257
+        ],
+        "dims_mm": [
+          276.607,
+          232.43,
+          110.59
+        ],
+        "volumes_count": 2,
+        "valid_volumes_count": 2,
+        "volume_sum_mm3": 55353.711
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "2 个实体是 fengmen.stp tag 4（29258.0→29267.9 mm³）与 tag 5（26905.8→26085.8 mm³）的重网格版本。"
+      ]
+    },
+    {
+      "name": "keti.CATPart",
+      "format": "CATPART",
+      "family": "housing_keti",
+      "inferred_role": "壳体总成（CATIA 原生）",
+      "bytes": 196421537,
+      "sha256": "11fb9d7c80bc2470d53bf8e88d7fe381c8b706f48b4cbf42a43c5a00a8dafece",
+      "modified_local": "2024-05-28T22:00:47",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": false,
+        "seconds": 1285.49,
+        "run_seconds": 1269.92,
+        "error": "com.comsol.util.exceptions.FlException: Exception: com.comsol.util.exceptions.FlException: 布尔几何操作失败。 Messages: 在“几何 1”中构建“形成联合体”时出错： 布尔几何操作失败。 "
+      },
+      "notes": [
+        "196 MB 原生 CATIA 主壳体。",
+        "COMSOL 6.4 读取后在几何 Finalize（默认 Form Union/形成联合体）阶段失败：com.comsol.util.exceptions.FlException: Exception: com.comsol.util.exceptions.FlException: 布尔几何操作失败。 Messages: 在“几何 1”中构建“形成联合体”时出错： 布尔几何操作失败。 ；属布尔合并失败，可尝试 Fin action=assembly 或使用 STEP 版本。"
+      ]
+    },
+    {
+      "name": "keti.SLDPRT",
+      "format": "SLDPRT",
+      "family": "housing_keti",
+      "inferred_role": "壳体总成（SolidWorks 原生）",
+      "bytes": 267093660,
+      "sha256": "930032cdb0c8134d5ec1d1e859943dd78a9b9d769a6a4d9743f0dbe5a04208f3",
+      "modified_local": "2024-05-29T09:45:16",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "SolidWorks 原生二进制；未做完整解析，建议使用 keti.stp / keti.CATPart。"
+      ]
+    },
+    {
+      "name": "keti.stp",
+      "format": "STP",
+      "family": "housing_keti",
+      "inferred_role": "壳体总成（STEP，14 个实体）",
+      "bytes": 367854041,
+      "sha256": "e6ca796c245210493acc63c88cd5a437db5156558acff26846e3a9b3b1587a6a",
+      "modified_local": "2024-05-28T22:10:26",
+      "schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}",
+      "header_file_name": "keti.stp",
+      "header_timestamp": "2024-05-28T14:10:00+00:00",
+      "cad_structure": {
+        "schema": "AP242",
+        "products": 1,
+        "product_names": [
+          "PRD_BYD_p7_AllCATPart"
+        ],
+        "nauo": 0,
+        "solids": 14,
+        "brep_with_voids": 0,
+        "surface_models": 0,
+        "faces": 92966,
+        "edges": 235496,
+        "vertices": 146902,
+        "cartesian_points": 2540635
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 352.31,
+        "error": null,
+        "entity_counts": {
+          "0": 146905,
+          "1": 244730,
+          "2": 92969,
+          "3": 14
+        },
+        "bbox_mm": [
+          390.101,
+          -192.177,
+          129.917,
+          834.48,
+          593.882,
+          599.333
+        ],
+        "dims_mm": [
+          444.379,
+          786.059,
+          469.415
+        ],
+        "volumes_count": 14,
+        "valid_volumes_count": 13,
+        "volume_sum_mm3": 3536420.859
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "14 个实体中 13 个正体积，1 个（tag 8）为 -502221.5 mm³（壳面法向/空腔方向导致负体积）；正体积合计 3536420.9 mm³。",
+        "tag 10 与 bufenketi.stp / wentiketi.stp 完全一致（体积 480837.4 mm³，同一包围盒）。"
+      ]
+    },
+    {
+      "name": "kongtiazhengji.CATPart",
+      "format": "CATPART",
+      "family": "full_assembly",
+      "inferred_role": "空调总成（kongtiazhengji）",
+      "bytes": 359421227,
+      "sha256": "3c93f263308c27183a3574eb1b115a661f75dccff2cf90432b0a108adf2aa1d2",
+      "modified_local": "2024-05-28T22:37:50",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": false,
+        "seconds": 1294.33,
+        "run_seconds": 1278.69,
+        "error": "com.comsol.util.exceptions.FlException: Exception: com.comsol.util.exceptions.FlException: 布尔几何操作失败。 Messages: 在“几何 1”中构建“形成联合体”时出错： 布尔几何操作失败。 "
+      },
+      "notes": [
+        "359 MB 原生 CATIA 空调总成。",
+        "COMSOL 6.4 读取后在几何 Finalize（默认 Form Union/形成联合体）阶段失败：com.comsol.util.exceptions.FlException: Exception: com.comsol.util.exceptions.FlException: 布尔几何操作失败。 Messages: 在“几何 1”中构建“形成联合体”时出错： 布尔几何操作失败。 ；属布尔合并失败，可尝试 Fin action=assembly 或使用 STEP 版本。"
+      ]
+    },
+    {
+      "name": "wentifengmen.CATPart",
+      "format": "CATPART",
+      "family": "damper_fengmen",
+      "inferred_role": "问题风门（CATIA 原生）",
+      "bytes": 47136207,
+      "sha256": "4cbc756469301e2c642b6c273c2970ce391065e332bcf202d349fbb081e2f52a",
+      "modified_local": "2024-05-30T10:41:24",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": true,
+        "seconds": 1091.12,
+        "run_seconds": 1051.66,
+        "domains": 8,
+        "boundaries": 28656,
+        "edges": 80508,
+        "vertices": 52788,
+        "finite_voids": 0,
+        "n_entities": [
+          52788,
+          80508,
+          28656,
+          8
+        ],
+        "bbox_mm": [
+          467.888,
+          -98.369,
+          280.768,
+          796.273,
+          498.763,
+          562.376
+        ],
+        "dims_mm": [
+          328.385,
+          597.132,
+          281.608
+        ],
+        "volume_mm3": 134813.803,
+        "surface_area_mm2": 139257.024,
+        "message": "导入几何包含错误。",
+        "object_names": [
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_T68319A_001_Left_Intake_Door_2UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_T68319A_001_Middle_Intake_Door_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC00175_001_1UNIVERSAL_FLAPHARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC14125_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC00183_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRT_T297019_001_1PartBody"
+        ]
+      },
+      "notes": [
+        "47 MB 原生 CATIA 问题风门。",
+        "COMSOL 6.4 导入成功：8 个域、28656 个边界、6 个导入对象；提示：导入几何包含错误。"
+      ]
+    },
+    {
+      "name": "wentiketi.CATPart",
+      "format": "CATPART",
+      "family": "housing_keti",
+      "inferred_role": "问题壳体（CATIA 原生）",
+      "bytes": 196421277,
+      "sha256": "2e88a3f67c0d424f4546fd16e11d33f89097f327a7b852a7a7d91fe3d54b5d0d",
+      "modified_local": "2024-05-30T09:53:44",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": false,
+        "seconds": 1283.51,
+        "run_seconds": 1267.55,
+        "error": "com.comsol.util.exceptions.FlException: Exception: com.comsol.util.exceptions.FlException: 布尔几何操作失败。 Messages: 在“几何 1”中构建“形成联合体”时出错： 布尔几何操作失败。 "
+      },
+      "notes": [
+        "196 MB 原生 CATIA 问题壳体。",
+        "COMSOL 6.4 读取后在几何 Finalize（默认 Form Union/形成联合体）阶段失败：com.comsol.util.exceptions.FlException: Exception: com.comsol.util.exceptions.FlException: 布尔几何操作失败。 Messages: 在“几何 1”中构建“形成联合体”时出错： 布尔几何操作失败。 ；属布尔合并失败，可尝试 Fin action=assembly 或使用 STEP 版本。"
+      ]
+    },
+    {
+      "name": "wentiketi.stp",
+      "format": "STP",
+      "family": "housing_keti",
+      "inferred_role": "问题壳体（STEP，与 bufenketi.stp 几何相同）",
+      "bytes": 33773049,
+      "sha256": "bdfbf93a6d3e7614abef847be2a94d9292d7cb4a1ea51bb2a872dc341d457fa7",
+      "modified_local": "2024-05-30T09:58:49",
+      "schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}",
+      "header_file_name": "wentiketi.stp",
+      "header_timestamp": "2024-05-30T01:58:47+00:00",
+      "cad_structure": {
+        "schema": "AP242",
+        "products": 1,
+        "product_names": [
+          "PRD_BYD_p7_AllCATPart"
+        ],
+        "nauo": 0,
+        "solids": 1,
+        "brep_with_voids": 0,
+        "surface_models": 0,
+        "faces": 10763,
+        "edges": 26614,
+        "vertices": 17467,
+        "cartesian_points": 210608
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 36.57,
+        "error": null,
+        "entity_counts": {
+          "0": 17467,
+          "1": 29798,
+          "2": 10763,
+          "3": 1
+        },
+        "bbox_mm": [
+          506.084,
+          -78.635,
+          166.524,
+          806.453,
+          153.456,
+          574.453
+        ],
+        "dims_mm": [
+          300.369,
+          232.091,
+          407.929
+        ],
+        "volumes_count": 1,
+        "valid_volumes_count": 1,
+        "volume_sum_mm3": 480837.421
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "与 bufenketi.stp 仅 12 字节头部差异（文件名/时间戳），几何载荷相同。"
+      ]
+    },
+    {
+      "name": "zhixingqi.CATPart",
+      "format": "CATPART",
+      "family": "damper_fengmen",
+      "inferred_role": "执行器（文件名）；实际几何与 fengmen.CATPart 相同（75 个导入对象）",
+      "bytes": 194327177,
+      "sha256": "39eff6e043ac72973e548d276cf8440b19fc8c1a5f3fa9c4913ebed6d959b9c9",
+      "modified_local": "2024-05-29T18:49:41",
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": true,
+        "seconds": 2115.34,
+        "run_seconds": 1958.16,
+        "domains": 343,
+        "boundaries": 100494,
+        "edges": 281437,
+        "vertices": 184982,
+        "finite_voids": 5,
+        "n_entities": [
+          184982,
+          281437,
+          100494,
+          343
+        ],
+        "bbox_mm": [
+          348.657,
+          -181.544,
+          209.958,
+          796.274,
+          565.156,
+          562.376
+        ],
+        "dims_mm": [
+          447.618,
+          746.7,
+          352.418
+        ],
+        "volume_mm3": 1346073.93,
+        "surface_area_mm2": 1097103.34,
+        "message": "导入几何包含错误。",
+        "object_names": [
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_TB94308_001_1AirIntake_CAM",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_TB94216_001_1GearRack_Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_TB96934_00_1RecirculatingAir_GEAR",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_T68319A_001_Left_Intake_Door_2UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_T68319A_001_Middle_Intake_Door_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1PRT_T68319A_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85807_001_1PRD_TC65987_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_1MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T991390_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14082_001_1Body_9HOTL",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T991393_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14100_001_1Hot_Door_Right",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14004_001_1Defrost_Door__Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14004_001_2Defrost_Door__Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14032_001VENT_RIGHT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14120_001_1Rear_Mix_Door_Right_Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14112_001_1Rear_Mix_door_Left_Lever",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772554_001_1Body_1530_SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T995881_001_1Body_1544_SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC00139_001_2UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC00168_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772564_001_1SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772566_001_1Body_1500_SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772572_001_1SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772575_001_1SMART_FLAP__HARD_COMPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772602_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T772602_001_2UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14190_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC14210_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC00172_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC00175_001_1UNIVERSAL_FLAPHARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC14125_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC00183_001_1UNIVERSAL_FLAP__HARD_CONPONENT",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC25953_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC25948_001__1GearFoot_Door_Right",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC25953_001_2PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_TC65268_001_1PRT_TC25948_001__2GearFoot_Door_Right",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_3MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_4MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_7MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_8MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_10MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_13MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_14MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_2MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_5MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_1MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1ACTUATOR_MOUNT_Lin_STEPPER_4X16_SCREW_xm_6MANIFOLD_SOLID_BREP_38",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T991388_001_1Body_4",
+          "imp1.PRD_P7_HVAC_001_1PRD_TB85628_001_1PRT_T991388_001_2Body_4",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRT_TC53705_001_1Evaporator_connector_cap",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TC56440_001_1PRT_TC16299_001_1Evaporator_Pipe_Outlet",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TC56440_001_1PRT_TC16313_001_1Outlet__pipe_MB",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TC56440_001_1PRT_TC32016_001_1TXV_NEW",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TD54216_001_1SKL_TD54216_001_1Result_of___1_2Product5_1Product4_1Product1_1Part3_1_____",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TD54216_001_1SKL_TD54216_001_1Result_of_PRD_TC16367_001_AllCATPart_5Body_89_3",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TD54216_001_1SKL_TD54216_001_1Result_of_Part106_1H660137__3",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16367_001_1PRD_TD54216_001_1SKL_TD54216_001_1Result_2_of_PRD_TC16367_001_AllCATPart_4Body_89_2",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T950395_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T950387_002_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T45150B_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T960556_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T960630_002_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRD_T355673_001_1PRT_T45150B_001_2PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRT_TC04038_001_1HEATER_IN",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC16439_001_1PRT_TC04058_001_1HEATER_OUT_PIPE",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRT_TC53755_001_1IC_connector_cap",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD07662_001_1PRD_TD07677_001_1PRD_TD07688_001_1PRT_TD07740_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD07662_001_1PRD_TD07677_001_1PRD_TD07688_001_1PRT_TD07752_001_1PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD07662_001_1PRD_TD07677_001_1PRD_TD07688_001_1PRT_TD07752_001_2PartBody",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD11138_001_1PRT_TC04067_001_1IC_OUT_PIPE",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD11138_001_1PRT_TC04076_001_1IC_IN_PIPE_44",
+          "imp1.PRD_P7_HVAC_001_1PRD_TC17132_001PRD_TD11138_001_1PRT_TC16901_001_IC_CONNECTOR_1IC_TXV_CONNECTOR",
+          "imp1.PRD_P7_HVAC_001_1PRT_TC16323_001_1New_EVAPORATOR_FOAM_1_PIECE__COMPRESSED_20230428",
+          "imp1.PRD_P7_HVAC_001_1PRT_TC16352_001_1TXV_foam_new_20230406",
+          "imp1.PRD_P7_HVAC_001_1PRT_T297019_001_1PartBody"
+        ]
+      },
+      "notes": [
+        "COMSOL 导入结果与 fengmen.CATPart 完全一致（343 域、100494 边界、281437 边、184982 点、体积 1346073.9 mm³、75 个导入对象、5 个有限空腔），尽管文件名是“执行器”，实际是同一风门/风道门板+执行机构子总成；两者文件字节不同但几何等价。",
+        "COMSOL 6.4 导入成功：343 个域、100494 个边界、75 个导入对象；提示：导入几何包含错误。"
+      ]
+    },
+    {
+      "name": "问题风门.igs",
+      "format": "IGS",
+      "family": "damper_fengmen",
+      "inferred_role": "问题风门（IGES 表面导出）",
+      "bytes": 60834664,
+      "sha256": "782bd161480f01a108168e24fbd8f5237693f617e1adfaa8670cf20339e3f120",
+      "modified_local": "2024-05-29T23:56:50",
+      "iges_structure": {
+        "lines": 741885,
+        "sections": {
+          "S": 1,
+          "G": 3,
+          "D": 224878,
+          "P": 517000,
+          ",": 1,
+          "1": 1,
+          "T": 1
+        },
+        "directory_entries": 112439,
+        "top_entity_types": {
+          "Line": 32365,
+          "BSplineCurve": 17607,
+          "Face": 7303,
+          "Shell": 6959,
+          "TabulatedCylinder": 6349,
+          "ColorDefinition": 5972,
+          "CompositeCurve": 5192,
+          "CurveOnSurface": 5192,
+          "TrimmedSurface": 5027,
+          "TransformationMatrix": 3933,
+          "Arc": 3933,
+          "Direction": 3106,
+          "BSplineSurface": 2948,
+          "Point": 1553,
+          "SurfaceOfRevolution": 1136
+        }
+      },
+      "gmsh": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "Gmsh/OCC 导入触发 access violation（进程崩溃）；COMSOL 导入失败（未导入几何）；仅能解析 IGES 目录结构（112439 个目录项，5027 个 TrimmedSurface、6959 个 Shell、7303 个 Face）。"
+      ]
+    },
+    {
+      "name": "问题风门.stp",
+      "format": "STP",
+      "family": "damper_fengmen",
+      "inferred_role": "问题风门子装配（STEP，4 个子产品）",
+      "bytes": 39665444,
+      "sha256": "1c49eead45b4a107dbdcc4de850363a22cab18262b18190468bc9e15ccddd466",
+      "modified_local": "2024-05-29T23:59:42",
+      "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }",
+      "header_file_name": ".stp",
+      "header_timestamp": "2024-05-29T15:59:40",
+      "cad_structure": {
+        "schema": "AUTOMOTIVE_DESIGN (AP214)",
+        "products": 5,
+        "nauo": 4,
+        "product_names": [
+          "问题风门",
+          "Left Intake Door (T68319A_001_L)",
+          "Middle Intake Door (T68319A_001_M)",
+          "UNIVERSAL FLAP - HARD CONPONENT",
+          "PartBodySolid.1 (PRT_T297019_001.1)"
+        ],
+        "solids": 919,
+        "brep_with_voids": 30,
+        "surface_models": 10,
+        "faces": 14053,
+        "faces_advanced_face": 8790,
+        "faces_face_surface": 5263,
+        "edges": 32989,
+        "vertices": 21595,
+        "cartesian_points": 249188,
+        "closed_shells": 1092,
+        "assembly_tree": {
+          "name": "问题风门",
+          "children": [
+            {
+              "name": "Left Intake Door.2 / UNIVERSAL FLAP - HARD CONPONENT",
+              "solids": 634,
+              "brep_with_voids": 23,
+              "surface_models": 10,
+              "total_bodies": 667
+            },
+            {
+              "name": "Middle Intake Door.1 / UNIVERSAL FLAP - HARD CONPONENT",
+              "solids": 283,
+              "brep_with_voids": 7,
+              "surface_models": 0,
+              "total_bodies": 290
+            },
+            {
+              "name": "UNIVERSAL FLAP-HARD CONPONENT",
+              "solids": 1,
+              "brep_with_voids": 0,
+              "surface_models": 0,
+              "total_bodies": 1
+            },
+            {
+              "name": "PartBodySolid.1 (PRT_T297019_001.1)",
+              "solids": 1,
+              "brep_with_voids": 0,
+              "surface_models": 0,
+              "total_bodies": 1
+            }
+          ]
+        }
+      },
+      "gmsh": {
+        "ok": true,
+        "seconds": 43.87,
+        "error": null,
+        "entity_counts": {
+          "0": 13881,
+          "1": 20202,
+          "2": 8790,
+          "3": 1227
+        },
+        "bbox_mm": [
+          467.906,
+          -53.825,
+          372.828,
+          796.883,
+          487.348,
+          563.017
+        ],
+        "dims_mm": [
+          328.977,
+          541.173,
+          190.189
+        ],
+        "volumes_count": 1227,
+        "valid_volumes_count": 5,
+        "volume_sum_mm3": 59114.349
+      },
+      "comsol": {
+        "ok": null,
+        "status": "not_run"
+      },
+      "notes": [
+        "STEP 含混合面实体：8790 个 ADVANCED_FACE + 5263 个 FACE_SURFACE = 14053 个面；Gmsh/OCC 只导入了 8790 个面（疑似未处理 FACE_SURFACE），产生 1227 个体/壳，其中 1222 个为零体积退化壳，仅 5 个正体积（合计 59114.3 mm³）。",
+        "子产品 Left Intake Door / Middle Intake Door 各被拆成数百个壳片（Left 667 体、Middle 290 体），属于问题几何；建议优先使用 fengmen_remesh_shapes.stp 或 CATIA 修复后的版本。",
+        "COMSOL 对该 STEP 的 readstep 转换超过 7 分钟未完成（已中止）；问题风门.igs 在 COMSOL 中同样导入失败。"
+      ]
+    }
+  ]
+}
