@@ -1,0 +1,208 @@
+built 8 nominal designs under legacy_v50
+stage=M1 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 3.7s
+tasks 8/80 3.7s
+tasks 12/80 3.9s
+tasks 16/80 3.9s
+tasks 20/80 4.0s
+tasks 24/80 4.0s
+tasks 28/80 4.2s
+tasks 32/80 4.2s
+tasks 36/80 4.3s
+tasks 40/80 4.3s
+tasks 44/80 4.4s
+tasks 48/80 4.5s
+tasks 52/80 4.6s
+tasks 56/80 4.7s
+tasks 60/80 4.7s
+tasks 64/80 4.8s
+tasks 68/80 4.9s
+tasks 72/80 5.0s
+tasks 76/80 5.1s
+tasks 80/80 5.2s
+done: accepted=80 rejected=0 -> data\v51\ablations\M1 (6.2s)
+built 8 nominal designs under legacy_v50
+stage=M2 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 3.8s
+tasks 8/80 4.0s
+tasks 12/80 4.1s
+tasks 16/80 4.3s
+tasks 20/80 4.3s
+tasks 24/80 4.3s
+tasks 28/80 4.5s
+tasks 32/80 4.5s
+tasks 36/80 4.6s
+tasks 40/80 4.7s
+tasks 44/80 4.7s
+tasks 48/80 4.8s
+tasks 52/80 4.9s
+tasks 56/80 4.9s
+tasks 60/80 5.0s
+tasks 64/80 5.1s
+tasks 68/80 5.2s
+tasks 72/80 5.3s
+tasks 76/80 5.3s
+tasks 80/80 5.4s
+done: accepted=80 rejected=0 -> data\v51\ablations\M2 (6.0s)
+built 8 nominal designs under fixed_platform_crossed
+stage=M3 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 4.5s
+tasks 8/80 4.9s
+tasks 12/80 5.2s
+tasks 16/80 5.6s
+tasks 20/80 5.9s
+tasks 24/80 5.9s
+tasks 28/80 6.0s
+tasks 32/80 6.2s
+tasks 36/80 6.5s
+tasks 40/80 6.6s
+tasks 44/80 6.7s
+tasks 48/80 6.8s
+tasks 52/80 7.2s
+tasks 56/80 7.3s
+tasks 60/80 7.4s
+tasks 64/80 7.5s
+tasks 68/80 7.9s
+tasks 72/80 7.9s
+tasks 76/80 8.1s
+tasks 80/80 8.1s
+done: accepted=80 rejected=0 -> data\v51\ablations\M3 (8.8s)
+built 8 nominal designs under fixed_platform_crossed
+stage=M4 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 4.2s
+tasks 8/80 4.3s
+tasks 12/80 4.5s
+tasks 16/80 5.1s
+tasks 20/80 5.3s
+tasks 24/80 5.4s
+tasks 28/80 5.8s
+tasks 32/80 6.0s
+tasks 36/80 6.1s
+tasks 40/80 6.6s
+tasks 44/80 6.7s
+tasks 48/80 6.8s
+tasks 52/80 7.3s
+tasks 56/80 7.6s
+tasks 60/80 7.6s
+tasks 64/80 7.7s
+tasks 68/80 8.0s
+tasks 72/80 8.6s
+tasks 76/80 8.8s
+tasks 80/80 9.1s
+done: accepted=80 rejected=0 -> data\v51\ablations\M4 (9.9s)
+built 8 nominal designs under fixed_platform_crossed
+stage=M5 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 6.6s
+tasks 8/80 6.8s
+tasks 12/80 6.8s
+tasks 16/80 7.3s
+tasks 20/80 10.3s
+tasks 24/80 10.3s
+tasks 28/80 10.8s
+tasks 32/80 11.1s
+tasks 36/80 13.4s
+tasks 40/80 13.7s
+tasks 44/80 14.3s
+tasks 48/80 14.9s
+tasks 52/80 16.8s
+tasks 56/80 17.1s
+tasks 60/80 17.7s
+tasks 64/80 18.2s
+tasks 68/80 20.0s
+tasks 72/80 20.3s
+tasks 76/80 21.2s
+tasks 80/80 21.8s
+done: accepted=80 rejected=0 -> data\v51\ablations\M5 (22.5s)
+built 8 nominal designs under legacy_v50
+stage=M5 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 6.7s
+tasks 8/80 7.5s
+tasks 12/80 7.7s
+tasks 16/80 7.9s
+tasks 20/80 10.2s
+tasks 24/80 11.2s
+tasks 28/80 11.6s
+tasks 32/80 11.8s
+tasks 36/80 13.9s
+tasks 40/80 14.4s
+tasks 44/80 15.2s
+tasks 48/80 15.6s
+tasks 52/80 17.5s
+tasks 56/80 17.8s
+tasks 60/80 18.7s
+tasks 64/80 19.1s
+tasks 68/80 20.9s
+tasks 72/80 21.2s
+tasks 76/80 22.3s
+tasks 80/80 22.7s
+done: accepted=80 rejected=0 -> data\v51\ablations\M5_geom_legacy (23.4s)
+built 8 nominal designs under fixed_platform_crossed
+stage=M5 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 6.1s
+tasks 8/80 6.2s
+tasks 12/80 6.4s
+tasks 16/80 6.6s
+tasks 20/80 9.6s
+tasks 24/80 10.0s
+tasks 28/80 10.1s
+tasks 32/80 10.2s
+tasks 36/80 12.6s
+tasks 40/80 12.9s
+tasks 44/80 13.0s
+tasks 48/80 13.5s
+tasks 52/80 15.6s
+tasks 56/80 15.9s
+tasks 60/80 16.6s
+tasks 64/80 16.7s
+tasks 68/80 18.7s
+tasks 72/80 18.9s
+tasks 76/80 19.9s
+tasks 80/80 20.1s
+done: accepted=80 rejected=0 -> data\v51\ablations\M5_csd_none (20.8s)
+built 8 nominal designs under fixed_platform_crossed
+stage=M5 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 5.2s
+tasks 8/80 5.6s
+tasks 12/80 6.5s
+tasks 16/80 6.5s
+tasks 20/80 7.1s
+tasks 24/80 7.5s
+tasks 28/80 8.8s
+tasks 32/80 8.9s
+tasks 36/80 9.5s
+tasks 40/80 9.6s
+tasks 44/80 10.5s
+tasks 48/80 10.6s
+tasks 52/80 11.9s
+tasks 56/80 12.0s
+tasks 60/80 12.0s
+tasks 64/80 12.2s
+tasks 68/80 13.2s
+tasks 72/80 13.6s
+tasks 76/80 13.8s
+tasks 80/80 14.2s
+done: accepted=80 rejected=0 -> data\v51\ablations\M5_tone_legacy (14.8s)
+built 8 nominal designs under fixed_platform_crossed
+stage=M5 role=ablation tasks=80 workers=16 seed=2026 scenario=default
+tasks 4/80 6.9s
+tasks 8/80 7.5s
+tasks 12/80 7.9s
+tasks 16/80 8.1s
+tasks 20/80 10.3s
+tasks 24/80 11.4s
+tasks 28/80 11.8s
+tasks 32/80 12.1s
+tasks 36/80 13.7s
+tasks 40/80 14.8s
+tasks 44/80 15.6s
+tasks 48/80 16.0s
+tasks 52/80 17.1s
+tasks 56/80 18.7s
+tasks 60/80 19.0s
+tasks 64/80 19.7s
+tasks 68/80 20.3s
+tasks 72/80 22.4s
+tasks 76/80 22.7s
+tasks 80/80 23.3s
+done: accepted=80 rejected=0 -> data\v51\ablations\M5_source_A1 (24.0s)
+ablations: 9 variants, 80 paired common keys -> results\v51_review\ablations.csv

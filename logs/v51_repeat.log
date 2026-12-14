@@ -1,0 +1,24 @@
+built 9 nominal designs under fixed_platform_crossed
+stage=M5 role=repeat_library tasks=270 workers=16 seed=2026 scenario=default
+tasks 13/270 19.1s
+tasks 26/270 22.5s
+tasks 39/270 25.8s
+tasks 52/270 28.5s
+tasks 65/270 31.9s
+tasks 78/270 34.8s
+tasks 91/270 37.2s
+tasks 104/270 40.0s
+tasks 117/270 42.8s
+tasks 130/270 46.3s
+tasks 143/270 49.3s
+tasks 156/270 52.5s
+tasks 169/270 54.9s
+tasks 182/270 57.4s
+tasks 195/270 60.6s
+tasks 208/270 63.2s
+tasks 221/270 66.0s
+tasks 234/270 68.1s
+tasks 247/270 71.0s
+tasks 260/270 73.9s
+tasks 270/270 77.4s
+done: accepted=270 rejected=0 -> data\v51\v51_repeat_library (78.8s)

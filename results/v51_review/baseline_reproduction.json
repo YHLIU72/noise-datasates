@@ -1,0 +1,220 @@
+{
+  "baseline_dir": "data\\v50\\v50_L_rom",
+  "reproduced_dir": "data\\v51\\reproduced_v50",
+  "generated_utc": "2026-12-14T09:18:27.494451+00:00",
+  "command": "python -m src.v50.dataset.bbd --out data/v51/reproduced_v50 --seed 2026",
+  "git_commit": "b2f6d0ad37b208e118b34d49828ddbd8f65a23db",
+  "dependency_versions": {
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "h5py": "3.16.0",
+    "sklearn": "1.9.1"
+  },
+  "n_runs_baseline": 3510,
+  "n_runs_reproduced": 3510,
+  "files_compared": 17,
+  "files": [
+    "case_manifest.jsonl",
+    "design_summary.csv",
+    "designs.csv",
+    "freq_Hz.npy",
+    "geometry.h5",
+    "metadata.json",
+    "operators.h5",
+    "rejections.csv",
+    "runs.csv",
+    "runs_reference.csv",
+    "sources.h5",
+    "spectra_fidelity_mask.npy",
+    "spectra_measured_dB.npy",
+    "spectra_physical_Pa2.npy",
+    "spectra_virtual_instrument_dB.npy",
+    "split.json",
+    "uncertainty.csv"
+  ],
+  "exact_numeric_matches": [
+    {
+      "file": "case_manifest.jsonl",
+      "baseline_bytes": 2212647,
+      "reproduced_bytes": 2212647,
+      "kind": "binary",
+      "sha256_baseline": "c9ccbb32c37b3da4ebea3fcc54b9b13da654d148d9bff92978f9b9e603e0cb35",
+      "sha256_reproduced": "c9ccbb32c37b3da4ebea3fcc54b9b13da654d148d9bff92978f9b9e603e0cb35",
+      "identical": true
+    },
+    {
+      "file": "design_summary.csv",
+      "baseline_bytes": 49273,
+      "reproduced_bytes": 49273,
+      "kind": "csv",
+      "rows": 117,
+      "cols": 49,
+      "column_order_identical": true,
+      "values_identical": true
+    },
+    {
+      "file": "designs.csv",
+      "baseline_bytes": 89776,
+      "reproduced_bytes": 89776,
+      "kind": "csv",
+      "rows": 117,
+      "cols": 78,
+      "column_order_identical": false,
+      "values_identical": true
+    },
+    {
+      "file": "freq_Hz.npy",
+      "baseline_bytes": 20112,
+      "reproduced_bytes": 20112,
+      "kind": "npy",
+      "shape": [
+        4996
+      ],
+      "dtype": "float32",
+      "identical": true,
+      "sha256": "273b1039eb589f83746ad24c3985d8ab4b45933ae7ee71c96b9683da317b5516"
+    },
+    {
+      "file": "geometry.h5",
+      "baseline_bytes": 849772,
+      "reproduced_bytes": 849772,
+      "kind": "binary",
+      "sha256_baseline": "52359f545be1ab97d5381f3ea46106ff23e6384b38849ecb3d846522ab9c7d07",
+      "sha256_reproduced": "52359f545be1ab97d5381f3ea46106ff23e6384b38849ecb3d846522ab9c7d07",
+      "identical": true
+    },
+    {
+      "file": "metadata.json",
+      "baseline_bytes": 9282,
+      "reproduced_bytes": 9282,
+      "kind": "json",
+      "differing_keys": [
+        "generated_utc",
+        "git_commit"
+      ],
+      "identical_except_allowed": true
+    },
+    {
+      "file": "operators.h5",
+      "baseline_bytes": 72360408,
+      "reproduced_bytes": 72360408,
+      "kind": "binary",
+      "sha256_baseline": "e462e10cfd690694de73859b9bae2995d0b9b574bd68e93cf1d81c3cd49dc687",
+      "sha256_reproduced": "e462e10cfd690694de73859b9bae2995d0b9b574bd68e93cf1d81c3cd49dc687",
+      "identical": true
+    },
+    {
+      "file": "rejections.csv",
+      "baseline_bytes": 26,
+      "reproduced_bytes": 26,
+      "kind": "csv",
+      "rows": 0,
+      "cols": 3,
+      "column_order_identical": true,
+      "values_identical": true
+    },
+    {
+      "file": "runs.csv",
+      "baseline_bytes": 3813826,
+      "reproduced_bytes": 3813826,
+      "kind": "csv",
+      "rows": 3510,
+      "cols": 128,
+      "column_order_identical": true,
+      "values_identical": true
+    },
+    {
+      "file": "runs_reference.csv",
+      "baseline_bytes": 3114715,
+      "reproduced_bytes": 3114715,
+      "kind": "csv",
+      "rows": 3510,
+      "cols": 51,
+      "column_order_identical": true,
+      "values_identical": true
+    },
+    {
+      "file": "sources.h5",
+      "baseline_bytes": 17994616,
+      "reproduced_bytes": 17994616,
+      "kind": "binary",
+      "sha256_baseline": "4f9783e2cea7dc5cd283491774418562cc44174bfbc6557fa3a025f5d0a8cbb7",
+      "sha256_reproduced": "4f9783e2cea7dc5cd283491774418562cc44174bfbc6557fa3a025f5d0a8cbb7",
+      "identical": true
+    },
+    {
+      "file": "spectra_fidelity_mask.npy",
+      "baseline_bytes": 17536088,
+      "reproduced_bytes": 17536088,
+      "kind": "npy",
+      "shape": [
+        3510,
+        4996
+      ],
+      "dtype": "uint8",
+      "identical": true,
+      "sha256": "37d012cfa2df3025a62b8cb3aeb28613f72f017aee44f4bf90b8ccb7dd520bb1"
+    },
+    {
+      "file": "spectra_measured_dB.npy",
+      "baseline_bytes": 70143968,
+      "reproduced_bytes": 70143968,
+      "kind": "npy",
+      "shape": [
+        3510,
+        4996
+      ],
+      "dtype": "float32",
+      "identical": true,
+      "sha256": "dbbf004aa36359ff8c04c05201e90a3395f03d65384898298373c9336737c970"
+    },
+    {
+      "file": "spectra_physical_Pa2.npy",
+      "baseline_bytes": 70143968,
+      "reproduced_bytes": 70143968,
+      "kind": "npy",
+      "shape": [
+        3510,
+        4996
+      ],
+      "dtype": "float32",
+      "identical": true,
+      "sha256": "eb2df435bfd1ca4556c04c2c9b02ecc104e1c90abc4c9cd7f19a7f132d9e3366"
+    },
+    {
+      "file": "spectra_virtual_instrument_dB.npy",
+      "baseline_bytes": 70143968,
+      "reproduced_bytes": 70143968,
+      "kind": "npy",
+      "shape": [
+        3510,
+        4996
+      ],
+      "dtype": "float32",
+      "identical": true,
+      "sha256": "dbbf004aa36359ff8c04c05201e90a3395f03d65384898298373c9336737c970"
+    },
+    {
+      "file": "split.json",
+      "baseline_bytes": 356175,
+      "reproduced_bytes": 356175,
+      "kind": "json",
+      "differing_keys": [],
+      "identical_except_allowed": true
+    },
+    {
+      "file": "uncertainty.csv",
+      "baseline_bytes": 736,
+      "reproduced_bytes": 736,
+      "kind": "csv",
+      "rows": 8,
+      "cols": 5,
+      "column_order_identical": true,
+      "values_identical": true
+    }
+  ],
+  "differences": [],
+  "conclusion": "Exact numerical reproduction of V5.0-L: all arrays/tables/HDF5 are identical (runs 3510/3510).  Only metadata timestamps/commit hash differ and designs.csv has identical values with a different column order (pandas/dict ordering in the frozen V5.0 writer); no numerical difference was found."
+}

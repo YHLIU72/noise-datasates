@@ -1,0 +1,40 @@
+<frozen runpy>:130: RuntimeWarning: 'src.v51.audit.audit_dataset' found in sys.modules after import of package 'src.v51.audit', but prior to execution of 'src.v51.audit.audit_dataset'; this may result in unpredictable behaviour
+[PASS] required_files_exist: missing=[]
+[PASS] counts_match_metadata: runs=3510 meta=3510 ref=3510 manifest=3510
+[PASS] rejections_match_metadata: rejections=0 meta=0
+[PASS] run_ids_unique_sequential: n=3510
+[PASS] record_keys_unique: duplicates=0
+[PASS] data_origin_and_version_labels: bad={'data_origin': 0, 'model_version': 0, 'fidelity': 0, 'solver_status': 0}
+[PASS] metadata_claims_honest: synthetic/closure metadata and blocked items recorded
+[PASS] calibration_status: <StringArray>
+['uncalibrated_closure_priors']
+Length: 1, dtype: str
+[PASS] no_audit_only_truth_in_runs_csv: leaked=[]
+[PASS] reference_truth_fields_present: missing=[]
+[PASS] observed_inputs_present: missing=[]
+[PASS] observed_vs_true_not_identical: max_abs_diff=23.88
+[PASS] time_series_welch_configuration: fs=51200.0 dur=20.0 nperseg=12800 navg=159
+[PASS] spectral_array_shapes: freq=(4996,) layers=(3510, 4996),(3510, 4996),(3510, 4996),(3510, 4996) mask=(3510, 4996)
+[PASS] frequency_grid_20_20000_4hz: f0=20.0 f1=20000.0 df=4.0 n=4996
+[PASS] array_alias_identical: spectra_measured_dB alias
+[PASS] spectral_arrays_finite_nonnegative: nominal min=1.46e-16 virtual_exp min=4.97e-12
+[PASS] four_level_mask_definition: values=[0, 1] <=10k=1 >10k=0
+[PASS] labels_reconstruct_from_same_observed_spectrum: max_errors_dB={'OASPL': np.float64(5e-05), 'OASPL_dBA': np.float64(5e-05), 'band': np.float64(5e-05), 'bpf_prom': 5e-05, 'bpf_spl': 5e-05, 'to': np.float64(5e-05)}
+[PASS] bpf_order_matches_observed_rpm: max|BPF-38*rpm/60|=3.333e-05 Hz
+[PASS] third_octave_columns_present: TO_full=31 TO=31
+[PASS] oaspl_band_and_full_columns: band-limited and full-closure OASPL separated
+[PASS] source_power_nonnegative_and_bounded: max W_source/P_shaft=3.66e-06
+[PASS] core_uses_local_evap_budget: eta_core=1.39e-06
+[PASS] manifest_traceability_complete: manifest_lines=3510
+[PASS] manifest_matches_runs: run ordering matches
+[PASS] dependency_versions_recorded: git=b2f6d0ad37 python=3.14.5
+[PASS] parts_and_assemblies_present: parts=20 assemblies=117 sessions=117
+[PASS] assemblies_sessions_in_runs: run assemblies=117 sessions=117
+[PASS] part_evidence_assumption: uncertainty rows=41
+[PASS] part_pool_shared: unique impeller part designs=13 for 13 designs
+[PASS] split_folds_disjoint: no overlap
+[PASS] ab_not_fitted_flag: replicate_id_nunique=1
+[PASS] uncertainty_assumption_labelled: levels=['assumption', 'closure', 'unavailable']
+[PASS] parameter_source_table_referenced: docs/21_v51_parameter_sources.md
+[PASS] hdf5_archives_consistent: sources=(3510, 5, 256) operators=(3510, 512)
+V5.1-S dataset audit (data\v51\v51_main): 36/36 passed

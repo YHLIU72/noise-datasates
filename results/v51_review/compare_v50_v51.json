@@ -1,0 +1,312 @@
+{
+  "generated_utc": "2026-12-14T09:31:11.952351+00:00",
+  "comparison_note": "V5.0-L uses legacy expected-spectrum measurement; V5.1-S uses Welch time-series virtual observation.  Differences combine both model/physics and measurement changes and are diagnostic only; no metric was used to tune either dataset.",
+  "datasets": {
+    "v50": {
+      "dir": "data\\v50\\v50_L_rom",
+      "n_runs": 3510,
+      "complexity": {
+        "frequency_grid": {
+          "df_Hz": 4.0,
+          "band_Hz": [
+            20.0,
+            10000.0
+          ],
+          "n_freq": 2496,
+          "full_f_max_Hz": 20000.0
+        },
+        "pca": {
+          "row_centered": {
+            "rank95": 5,
+            "rank99": 26,
+            "effective_rank": 3.1453178286051866,
+            "top1_share": 0.6874150756384402,
+            "n_components": 2495
+          },
+          "column_centered": {
+            "rank95": 1,
+            "rank99": 2,
+            "effective_rank": 1.119810537771655,
+            "top1_share": 0.9836893003084677,
+            "n_components": 2013
+          },
+          "detrended_residual": {
+            "rank95": 7,
+            "rank99": 49,
+            "effective_rank": 3.9269863287591704,
+            "top1_share": 0.6720407528887129,
+            "n_components": 2493
+          }
+        },
+        "roughness": {
+          "raw": {
+            "mean": 0.018825322095145255,
+            "median": 0.018151022475914852,
+            "p05": 0.01289089611270663,
+            "p95": 0.026358903534620785,
+            "valid_triplets_mean": 2494.0
+          },
+          "tone_masked": {
+            "mean": 0.015355898583936054,
+            "median": 0.014560749427458924,
+            "p05": 0.012601085665171548,
+            "p95": 0.020946916859793146,
+            "valid_triplets_mean": 2102.2384615384617
+          }
+        },
+        "peaks": {
+          "median_peaks_per_run": 4.0,
+          "mean_peaks_per_run": 4.436182336182336,
+          "p10": 4.0,
+          "p90": 5.0,
+          "median_prominence_dB": 11.674247741699219,
+          "params": {
+            "prominence_dB": 3.0,
+            "distance_bins": 3,
+            "width_bins": 1,
+            "df_Hz": 4.0,
+            "band_Hz": [
+              20.0,
+              10000.0
+            ]
+          }
+        },
+        "tone_mask": {
+          "rule": "BPF harmonics 1..6 +/- relative half-width max(2*df, 0.015*fc) plus +/-1..2 order sidebands",
+          "masked_fraction_by_run_mean": 0.1528329087223318,
+          "masked_bins_total": 1338963
+        },
+        "n_runs": 3510,
+        "n_designs": 117,
+        "n_conditions": 30
+      },
+      "complexity_virtual_expected": null,
+      "T2_OASPL_probe": {
+        "ridge": {
+          "mae": 1.9045934398308069,
+          "rmse": 2.227540249962544,
+          "p50_abs": 2.1726031006880575,
+          "p95_abs": 3.5963777743528227,
+          "max_abs": 4.806840897261679,
+          "by_design": {
+            "mean": 1.9045934398308069,
+            "median": 1.8408685336848856,
+            "std_across_groups": 0.19930236928302902,
+            "n_groups": 26,
+            "ci95_halfwidth": 0.07660936435983473
+          }
+        },
+        "mlp": {
+          "mae": 3.423492617319656,
+          "rmse": 4.175207855994514,
+          "p50_abs": 3.067144869362604,
+          "p95_abs": 8.142492101985262,
+          "max_abs": 11.126697439446275,
+          "by_design": {
+            "mean": 3.4234926173196554,
+            "median": 3.155882473111725,
+            "std_across_groups": 1.4762829297677589,
+            "n_groups": 26,
+            "ci95_halfwidth": 0.5674648890107951
+          }
+        }
+      },
+      "summary": {
+        "OASPL_dB_mean": 60.56821934472935,
+        "OASPL_dB_std": 9.472276383810282,
+        "BPF_prominence_dB_median": 6.58337,
+        "BPF_detection_fraction": 0.5062678062678063
+      }
+    },
+    "v51": {
+      "dir": "data\\v51\\v51_main",
+      "n_runs": 3510,
+      "complexity": {
+        "frequency_grid": {
+          "df_Hz": 4.0,
+          "band_Hz": [
+            20.0,
+            10000.0
+          ],
+          "n_freq": 2496,
+          "full_f_max_Hz": 20000.0
+        },
+        "pca": {
+          "row_centered": {
+            "rank95": 20,
+            "rank99": 153,
+            "effective_rank": 3.588947205787829,
+            "top1_share": 0.7931834333986243,
+            "n_components": 2495
+          },
+          "column_centered": {
+            "rank95": 16,
+            "rank99": 137,
+            "effective_rank": 3.171296812024909,
+            "top1_share": 0.8179585922029033,
+            "n_components": 2496
+          },
+          "detrended_residual": {
+            "rank95": 77,
+            "rank99": 307,
+            "effective_rank": 12.776306379892189,
+            "top1_share": 0.5131166372134053,
+            "n_components": 2493
+          }
+        },
+        "roughness": {
+          "raw": {
+            "mean": 0.5620620853908626,
+            "median": 0.5626575696187239,
+            "p05": 0.5295008634285047,
+            "p95": 0.5929902944400154,
+            "valid_triplets_mean": 2494.0
+          },
+          "tone_masked": {
+            "mean": 0.49246194819297545,
+            "median": 0.4946756681024534,
+            "p05": 0.4478356111058008,
+            "p95": 0.5366646352803831,
+            "valid_triplets_mean": 2102.388034188034
+          }
+        },
+        "peaks": {
+          "median_peaks_per_run": 29.0,
+          "mean_peaks_per_run": 29.425641025641024,
+          "p10": 24.0,
+          "p90": 36.0,
+          "median_prominence_dB": 10.619490146636963,
+          "params": {
+            "prominence_dB": 3.0,
+            "distance_bins": 3,
+            "width_bins": 1,
+            "df_Hz": 4.0,
+            "band_Hz": [
+              20.0,
+              10000.0
+            ]
+          }
+        },
+        "tone_mask": {
+          "rule": "BPF harmonics 1..6 +/- relative half-width max(2*df, 0.015*fc) plus +/-1..2 order sidebands",
+          "masked_fraction_by_run_mean": 0.1527792616334283,
+          "masked_bins_total": 1338493
+        },
+        "n_runs": 3510,
+        "n_designs": 117,
+        "n_conditions": 30
+      },
+      "complexity_virtual_expected": {
+        "frequency_grid": {
+          "df_Hz": 4.0,
+          "band_Hz": [
+            20.0,
+            10000.0
+          ],
+          "n_freq": 2496,
+          "full_f_max_Hz": 20000.0
+        },
+        "pca": {
+          "row_centered": {
+            "rank95": 21,
+            "rank99": 159,
+            "effective_rank": 3.6606968548306305,
+            "top1_share": 0.7900415285142591,
+            "n_components": 2482
+          },
+          "column_centered": {
+            "rank95": 17,
+            "rank99": 143,
+            "effective_rank": 3.236794450785034,
+            "top1_share": 0.8147219963018453,
+            "n_components": 2482
+          },
+          "detrended_residual": {
+            "rank95": 80,
+            "rank99": 306,
+            "effective_rank": 13.103750992359066,
+            "top1_share": 0.5088755473925575,
+            "n_components": 2482
+          }
+        },
+        "roughness": {
+          "raw": {
+            "mean": 0.21824181406080817,
+            "median": 0.21912465748961713,
+            "p05": 0.14118754278644632,
+            "p95": 0.29026295853730927,
+            "valid_triplets_mean": 2494.0
+          },
+          "tone_masked": {
+            "mean": 0.14265457261574507,
+            "median": 0.14722907136093097,
+            "p05": 0.049529975860695984,
+            "p95": 0.23174889805253696,
+            "valid_triplets_mean": 2102.388034188034
+          }
+        },
+        "peaks": {
+          "median_peaks_per_run": 28.0,
+          "mean_peaks_per_run": 27.854700854700855,
+          "p10": 21.0,
+          "p90": 34.0,
+          "median_prominence_dB": 11.631745386660269,
+          "params": {
+            "prominence_dB": 3.0,
+            "distance_bins": 3,
+            "width_bins": 1,
+            "df_Hz": 4.0,
+            "band_Hz": [
+              20.0,
+              10000.0
+            ]
+          }
+        },
+        "tone_mask": {
+          "rule": "BPF harmonics 1..6 +/- relative half-width max(2*df, 0.015*fc) plus +/-1..2 order sidebands",
+          "masked_fraction_by_run_mean": 0.1527792616334283,
+          "masked_bins_total": 1338493
+        },
+        "n_runs": 3510,
+        "n_designs": 117,
+        "n_conditions": 30
+      },
+      "T2_OASPL_probe": {
+        "ridge": {
+          "mae": 2.767612394338797,
+          "rmse": 3.260764110732591,
+          "p50_abs": 2.596685227197252,
+          "p95_abs": 5.658546793532485,
+          "max_abs": 10.030734835160892,
+          "by_design": {
+            "mean": 2.767612394338797,
+            "median": 2.748825146912085,
+            "std_across_groups": 0.4152764011686649,
+            "n_groups": 26,
+            "ci95_halfwidth": 0.1596271095101335
+          }
+        },
+        "mlp": {
+          "mae": 3.9807368155779317,
+          "rmse": 4.895126148477152,
+          "p50_abs": 3.5112527731649905,
+          "p95_abs": 9.424238642270813,
+          "max_abs": 12.578474682978914,
+          "by_design": {
+            "mean": 3.9807368155779317,
+            "median": 3.875137386977357,
+            "std_across_groups": 1.2705310000271974,
+            "n_groups": 26,
+            "ci95_halfwidth": 0.4883763934252285
+          }
+        }
+      },
+      "summary": {
+        "OASPL_dB_mean": 59.470219344729344,
+        "OASPL_dB_std": 6.645507405499224,
+        "BPF_prominence_dB_median": 32.1679,
+        "BPF_detection_fraction": 0.9715099715099715
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "generated_utc": "2026-12-14T09:34:14.297631+00:00",
+  "design": "I13_B5",
+  "conditions": 30,
+  "baseline": {
+    "seed": 2026,
+    "scenario": "default",
+    "summary": {
+      "n": 30,
+      "OASPL_mean": 57.56937333333333,
+      "OASPL_std": 5.6214406106677295,
+      "OASPL_min": 45.3816,
+      "OASPL_max": 64.8934,
+      "BPF_prominence_median": 31.224800000000002,
+      "BPF1_SPL_median": 51.865899999999996,
+      "source_fraction_median": {
+        "trailing_edge": 0.2938878171915358,
+        "leading_edge": 0.1446581899530275,
+        "vortex": 0.2981518074908501,
+        "core": 0.19929127253540907,
+        "motor": 0.07092414782953724
+      }
+    }
+  },
+  "seeds": {
+    "2027": {
+      "summary": {
+        "n": 30,
+        "OASPL_mean": 58.0767,
+        "OASPL_std": 5.658149138403282,
+        "OASPL_min": 45.3566,
+        "OASPL_max": 64.8526,
+        "BPF_prominence_median": 31.026249999999997,
+        "BPF1_SPL_median": 51.49365,
+        "source_fraction_median": {
+          "trailing_edge": 0.3158112525221749,
+          "leading_edge": 0.13653687884241875,
+          "vortex": 0.2873709223393139,
+          "core": 0.19974469155034785,
+          "motor": 0.07201872629365477
+        }
+      },
+      "n_common": 30,
+      "mean_delta_OASPL_vs_2026_dB": 0.5073266666666674,
+      "mean_abs_delta_OASPL_vs_2026_dB": 0.8463466666666671,
+      "rms_delta_OASPL_vs_2026_dB": 1.561559204769388
+    },
+    "2028": {
+      "summary": {
+        "n": 30,
+        "OASPL_mean": 57.46858333333333,
+        "OASPL_std": 5.656663803904409,
+        "OASPL_min": 45.434,
+        "OASPL_max": 64.764,
+        "BPF_prominence_median": 31.55135,
+        "BPF1_SPL_median": 52.25555,
+        "source_fraction_median": {
+          "trailing_edge": 0.274638662078113,
+          "leading_edge": 0.15079611646438762,
+          "vortex": 0.30028514103019827,
+          "core": 0.203747660238106,
+          "motor": 0.07456665995798627
+        }
+      },
+      "n_common": 30,
+      "mean_delta_OASPL_vs_2026_dB": -0.10079000000000041,
+      "mean_abs_delta_OASPL_vs_2026_dB": 0.20481000000000027,
+      "rms_delta_OASPL_vs_2026_dB": 0.23390982236751048
+    }
+  },
+  "scenarios": {
+    "all_sigma_zero": {
+      "summary": {
+        "n": 30,
+        "OASPL_mean": 57.77737,
+        "OASPL_std": 5.720784360144669,
+        "OASPL_min": 45.6529,
+        "OASPL_max": 65.1655,
+        "BPF_prominence_median": 31.71535,
+        "BPF1_SPL_median": 51.52585,
+        "source_fraction_median": {
+          "trailing_edge": 0.304430085551717,
+          "leading_edge": 0.14183897870668855,
+          "vortex": 0.2894989003947405,
+          "core": 0.1999042832865076,
+          "motor": 0.07148504049340942
+        }
+      },
+      "n_common": 30,
+      "mean_delta_OASPL_vs_default_dB": 0.20799666666666639,
+      "mean_abs_delta_OASPL_vs_default_dB": 0.23642333333333312,
+      "rms_delta_OASPL_vs_default_dB": 0.3163668529834729
+    },
+    "sensitivity_rpm": {
+      "summary": {
+        "n": 30,
+        "OASPL_mean": 57.56905333333334,
+        "OASPL_std": 5.621844777340063,
+        "OASPL_min": 45.3868,
+        "OASPL_max": 64.8913,
+        "BPF_prominence_median": 29.89875,
+        "BPF1_SPL_median": 51.86985,
+        "source_fraction_median": {
+          "trailing_edge": 0.2938878171915358,
+          "leading_edge": 0.1446581899530275,
+          "vortex": 0.2981518074908501,
+          "core": 0.19929127253540907,
+          "motor": 0.07092414782953724
+        }
+      },
+      "n_common": 30,
+      "mean_delta_OASPL_vs_default_dB": -0.00031999999999996474,
+      "mean_abs_delta_OASPL_vs_default_dB": 0.007326666666667118,
+      "rms_delta_OASPL_vs_default_dB": 0.009534498763262724
+    },
+    "low_uncertainty": {
+      "summary": {
+        "n": 30,
+        "OASPL_mean": 57.66193,
+        "OASPL_std": 5.668256957110148,
+        "OASPL_min": 45.475,
+        "OASPL_max": 65.0507,
+        "BPF_prominence_median": 31.49305,
+        "BPF1_SPL_median": 51.69945,
+        "source_fraction_median": {
+          "trailing_edge": 0.29792773448811233,
+          "leading_edge": 0.14344297419520408,
+          "vortex": 0.2941440967876682,
+          "core": 0.19962193614637214,
+          "motor": 0.07120483889628053
+        }
+      },
+      "n_common": 30,
+      "mean_delta_OASPL_vs_default_dB": 0.09255666666666684,
+      "mean_abs_delta_OASPL_vs_default_dB": 0.10579000000000036,
+      "rms_delta_OASPL_vs_default_dB": 0.13982441250845054
+    }
+  }
+}

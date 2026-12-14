@@ -1,0 +1,23 @@
+built 2 nominal designs under fixed_platform_crossed
+stage=M5 role=ab tasks=60 workers=24 seed=20261213 scenario=default
+tasks 3/60 17.2s
+tasks 6/60 17.7s
+tasks 9/60 18.3s
+tasks 12/60 19.1s
+tasks 15/60 19.3s
+tasks 18/60 19.3s
+tasks 21/60 20.7s
+tasks 24/60 21.3s
+tasks 27/60 22.1s
+tasks 30/60 22.9s
+tasks 33/60 23.3s
+tasks 36/60 24.6s
+tasks 39/60 24.8s
+tasks 42/60 25.0s
+tasks 45/60 26.1s
+tasks 48/60 26.4s
+tasks 51/60 26.6s
+tasks 54/60 27.4s
+tasks 57/60 28.2s
+tasks 60/60 28.7s
+done: accepted=60 rejected=0 -> data\v51\v51_unseen_ab (30.1s)
