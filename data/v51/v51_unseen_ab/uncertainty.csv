@@ -1,0 +1,42 @@
+prior_id,group,unit,distribution,mean_or_median,sigma,low,high,evidence_level,basis,key_scope
+platform.E_rel,platform,relative,lognormal_rel,1.0,0.05,0.8,1.25,assumption,spec 8.1 initial range 3-8%; handbook nominal E,platform_id
+platform.R20_rel,platform,relative,lognormal_rel,1.0,0.02,0.92,1.08,assumption,spec 8.1 initial range 1-3%; same physical motor across all runs,motor_id
+impeller.beta2_deg,impeller_unit,deg,normal,0.0,0.5,-2.0,2.0,assumption,spec 8.1 initial range 0.3-0.8 deg; uniform exit-angle bias,impeller_unit_id
+impeller.blade_thk_mm,impeller_unit,mm,normal,0.0,0.05,-0.2,0.2,assumption,spec 8.1 initial range 0.02-0.08 mm; thickness bias,impeller_unit_id
+impeller.b2_mm,impeller_unit,mm,normal,0.0,0.12,-0.5,0.5,assumption,spec 8.1 initial range 0.05-0.20 mm; blade height bias,impeller_unit_id
+blade.beta_local_deg,blade,deg,normal,0.0,0.15,-0.6,0.6,assumption,spec 8.1 'to be measured; small perturbation vs zero control'; smooth 60% + independent 40%,impeller_unit_id+blade_index
+blade.pos_local_deg,blade,deg,normal,0.0,0.04,-0.16,0.16,assumption,spec 8.1 local circumferential position deviation; zero-mean over Z blades,impeller_unit_id+blade_index
+blade.thk_local_mm,blade,mm,normal,0.0,0.02,-0.08,0.08,assumption,spec 8.1 local thickness deviation; smooth 60% + independent 40%,impeller_unit_id+blade_index
+impeller.imbalance_gmm_median,impeller_unit,g*mm,lognormal,0.4,0.5,0.05,3.0,assumption,V5 original scale 0.4 g*mm median; rotor balance grade to be measured,impeller_unit_id
+volute.gap_part_mm,volute_unit,mm,normal,0.0,0.15,-0.5,0.5,assumption,spec 8.1 initial range 0.10-0.25 mm; tongue/volute part tolerance,volute_unit_id
+assembly.gap_mm,assembly,mm,normal,0.0,0.1,-0.35,0.35,assumption,spec 8.1 assembly offset separate from part tolerance,assembly_id
+core.permeability_rel,core_unit,relative,lognormal_rel,1.0,0.05,0.8,1.25,assumption,spec 8.1 initial range 3-10% relative; updates steady resistance and acoustic resistance,core_unit_id
+case.wall_mm,case_unit,mm,normal,0.0,0.08,-0.3,0.3,assumption,spec 8.1 initial range 0.05-0.15 mm,case_unit_id
+case.damping_rel,case_unit,relative,lognormal_rel,1.0,0.15,0.7,1.45,assumption,spec 8.1 initial range 10-25% relative,case_unit_id
+assembly.mount_stiffness_rel,assembly,relative,lognormal_rel,1.0,0.1,0.75,1.35,assumption,spec 8.1 initial range 5-15% relative; equivalent boundary stiffness scaling,assembly_id
+assembly.p_2x,assembly,probability,bernoulli,0.35,0.0,0.0,1.0,assumption,spec 5.1: 2X not guaranteed on every unit,assembly_id
+assembly.f2x_ratio,assembly,relative,lognormal_rel,0.35,0.25,0.05,1.0,assumption,2X excitation relative to 1X when present,assembly_id
+session.T_amb_C,test_session,degC,normal,23.0,1.0,18.0,28.0,assumption,spec 8.1 initial range 0.5-2 C; session-constant,session_id
+session.mic_gain_bias_dB,test_session,dB,normal,0.0,0.15,-0.5,0.5,assumption,fixed LabA calibration bias; session-constant,session_id
+session.mic_pos_m,test_session,m,normal,0.0,0.005,-0.02,0.02,assumption,microphone position repeatability; session-constant,session_id
+session.flow_bias_rel,test_session,relative,normal,0.0,0.006,-0.02,0.02,assumption,V5 sensitivity scale; session flow bias,session_id
+session.dp_bias_rel,test_session,relative,normal,0.0,0.01,-0.03,0.03,assumption,V5 sensitivity scale; session dP bias,session_id
+run.voltage_jitter_V,run,V,normal,0.0,0.05,-0.1,0.1,assumption,spec 8.1 initial range 0.02-0.10 V; sampled per condition,run_key
+run.rpm_sd_frac,run,relative,fixed_sigma,0.0,0.0015,0.0,0.006,assumption,spec 5.2 OU speed residual proxy; default 0 in strict mode; sensitivity scenario S1 uses this value,scenario
+run.rpm_tau_s,run,s,fixed,0.3,0.0,0.1,1.0,assumption,spec 5.2 OU correlation time; sensitivity scenario S1,scenario
+sensor.rpm_rel_sigma,sensor,relative,normal,0.0,0.0012,-0.004,0.004,assumption,tachometer observation model; quantize 1 rpm,run_key
+sensor.Q_rel_sigma,sensor,relative,normal,0.0,0.012,-0.04,0.04,assumption,flow observation repeatability; quantize 0.1 m3/h,run_key
+sensor.dP_rel_sigma,sensor,relative,normal,0.0,0.01,-0.03,0.03,assumption,pressure sensor repeatability plus 1 Pa floor,run_key
+sensor.I_rel_sigma,sensor,relative,normal,0.0,0.005,-0.02,0.02,assumption,current sensor repeatability plus 0.05 A floor,run_key
+sensor.V_sigma_V,sensor,V,normal,0.0,0.01,-0.03,0.03,assumption,terminal voltage measurement repeatability,run_key
+sensor.P_rel_sigma,sensor,relative,normal,0.0,0.006,-0.02,0.02,assumption,electrical power observation repeatability,run_key
+M-A1-TE,broadband_te,dB,model_form,,8.0,,,closure,A1 reference scaling; no calibrated absolute TE source power,module
+M-A1-LE,broadband_le,dB,model_form,,10.0,,,closure,A1 reference scaling; no calibrated absolute LE source power,module
+M-M2-CORE,broadband_core,dB,model_form,,10.0,,,closure,independent local available-power closure; eta assumption,module
+M-M2-VORTEX,broadband_vortex,dB,model_form,,8.0,,,closure,vortex shedding Strouhal closure; eta assumption,module
+M-M2-MOTOR,broadband_motor,dB,model_form,,8.0,,,closure,motor loss driver + lumped closure; upper-bound estimate,module
+M-CAVITY-DAMP,transfer,dB,model_form,,6.0,,,assumption,cavity modal damping zeta 0.08 and zero-mode zeta0 0.20 are assumptions,module
+M-CAVITY-PANEL,structure,dB,model_form,,8.0,,,assumption,panel modal properties and Rayleigh radiation are closure-level,module
+M-CSD-CORCOS,csd,dB,model_form,,3.0,,,assumption,Corcos ax=0.10 az=0.70 are generic boundary-layer assumptions,module
+M-OBS-SENSOR,observation,relative,model_form,,0.012,,,assumption,uncalibrated sensor observation priors; see prior_registry,module
+M-ANCHOR,external_anchor,n/a,model_form,,,,,unavailable,"no measured, CFD or FEA anchor was available; not validated externally",module

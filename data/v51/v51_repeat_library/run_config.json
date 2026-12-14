@@ -1,0 +1,84 @@
+{
+  "config": {
+    "out_dir": "data\\v51\\v51_repeat_library",
+    "stage": "M5",
+    "seed": 2026,
+    "scenario": "default",
+    "role": "repeat_library",
+    "library": "repeat_library",
+    "df": 4.0,
+    "f_min": 20.0,
+    "f_max": 20000.0,
+    "f_calc_min": 16.0,
+    "f_calc_max": 22500.0,
+    "limit": null,
+    "workers": 16,
+    "verbose": true,
+    "design_specs": null,
+    "design_ids": [
+      "I13_B5",
+      "I13_B1",
+      "I13_B9",
+      "I01_B5",
+      "I04_B5",
+      "I02_B5",
+      "I08_B5",
+      "I13_B3",
+      "I05_B5"
+    ],
+    "cond_ids": [
+      2,
+      5,
+      8,
+      12,
+      16,
+      23
+    ],
+    "units": [
+      1
+    ],
+    "replicates": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "nominal_cache_dir": "data\\v51\\v51_main",
+    "geometry_policy_override": null,
+    "flag_overrides": null,
+    "frozen_path": "F:\\lyh\\noise dataset\\src\\v51\\configs\\frozen_reference.json",
+    "registry_path": null,
+    "max_workers_cap": 48
+  },
+  "flags": {
+    "note": "M4 plus dynamic phase, virtual time-series synthesis, Welch realization, sensor observation and four spectral layers",
+    "geometry_policy": "fixed_platform_crossed",
+    "source_policy": "independent_budget",
+    "flow_state_policy": "blade_orders",
+    "tone_policy": "order_synchronous",
+    "transfer_policy": "modal_hybrid_v51",
+    "structure_policy": "rayleigh_modal_v51",
+    "csd_policy": "corcos_te_patches",
+    "latent_policy": "hierarchical_priors",
+    "measurement_policy": "time_series_welch",
+    "sensor_policy": "observation_model",
+    "stage": "M5"
+  },
+  "argv": [
+    "F:\\lyh\\noise dataset\\src\\v51\\dataset\\replicates.py",
+    "repeat",
+    "--reference",
+    "data\\v51\\v51_main",
+    "--repeat-out",
+    "data\\v51\\v51_repeat_library",
+    "--stage",
+    "M5",
+    "--seed",
+    "2026",
+    "--workers",
+    "16"
+  ],
+  "command": "F:\\lyh\\noise dataset\\src\\v51\\dataset\\replicates.py repeat --reference data\\v51\\v51_main --repeat-out data\\v51\\v51_repeat_library --stage M5 --seed 2026 --workers 16",
+  "elapsed_s": 78.02795648574829
+}

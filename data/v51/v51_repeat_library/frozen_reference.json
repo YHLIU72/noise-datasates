@@ -1,0 +1,110 @@
+{
+  "registry_version": "V51-FROZEN-1.0",
+  "note": "Reference conversion coefficients and independent-budget efficiencies frozen once at centre I13_B5 / C1 P08 (cond_id=6).  W_ref is the V5.0-L reference mechanism power; scales and etas are derived per geometry policy and must not be refitted per condition or on A/B.",
+  "f_calc_hash": "d2dd3c455c7ba9df",
+  "W_ref": {
+    "trailing_edge": 4.2180173715675816e-05,
+    "leading_edge": 3.4016269125545025e-06,
+    "vortex": 8.844229972641704e-06,
+    "core": 1.0204880737663506e-05,
+    "motor": 3.4016269125545016e-06
+  },
+  "policies": {
+    "legacy_v50": {
+      "geometry_policy": "legacy_v50",
+      "geometry_hash": "",
+      "fit_ok": true,
+      "reference_design": "I13_B5",
+      "reference_cond_id": 6,
+      "reference_condition": "C1_VENT_REC_COLD",
+      "op_summary": {
+        "N_rpm": 3532.076758522914,
+        "Q_m3s": 0.1635639244825674,
+        "dp_static_Pa": 470.93425440318174,
+        "I_A": 17.149080721204637,
+        "P_shaft_W": 145.98564462545073,
+        "dp_evap_Pa": 44.89059808307001
+      },
+      "W_ref": {
+        "trailing_edge": 4.2180173715675816e-05,
+        "leading_edge": 3.4016269125545025e-06,
+        "vortex": 8.844229972641704e-06,
+        "core": 1.0204880737663506e-05,
+        "motor": 3.4016269125545016e-06
+      },
+      "raw_integrals": {
+        "trailing_edge": 4.450196826446637e-06,
+        "leading_edge": 0.0035449152303594776,
+        "vortex": 0.6375775444752404,
+        "core": 77.02785482892276,
+        "motor": 231.2847948967827
+      },
+      "scales": {
+        "trailing_edge": 9.478271492399484,
+        "leading_edge": 0.0009595791976694335,
+        "vortex": 1.3871614596967914e-05,
+        "core": 1.3248299281251348e-07,
+        "motor": 1.4707525041032518e-08
+      },
+      "etas": {
+        "core": 1.3898406817890202e-06,
+        "vortex": 2.0807421895451876e-06,
+        "motor": 4.132332523558892e-08
+      },
+      "f_calc_hash": "d2dd3c455c7ba9df",
+      "f_calc_min": 16.0,
+      "f_calc_max": 22500.0,
+      "n_f_calc": 5622,
+      "source_functions": "V5.1-S A1 raw proxies (goody_like_wall_pressure, continuous LE norm)",
+      "frozen_utc": "2026-12-14"
+    },
+    "fixed_platform_crossed": {
+      "geometry_policy": "fixed_platform_crossed",
+      "geometry_hash": "",
+      "fit_ok": true,
+      "reference_design": "I13_B5",
+      "reference_cond_id": 6,
+      "reference_condition": "C1_VENT_REC_COLD",
+      "op_summary": {
+        "N_rpm": 3532.076758522914,
+        "Q_m3s": 0.1635639244825674,
+        "dp_static_Pa": 470.93425440318174,
+        "I_A": 17.149080721204637,
+        "P_shaft_W": 145.98564462545073,
+        "dp_evap_Pa": 44.89059808307001
+      },
+      "W_ref": {
+        "trailing_edge": 4.2180173715675816e-05,
+        "leading_edge": 3.4016269125545025e-06,
+        "vortex": 8.844229972641704e-06,
+        "core": 1.0204880737663506e-05,
+        "motor": 3.4016269125545016e-06
+      },
+      "raw_integrals": {
+        "trailing_edge": 4.450196826446637e-06,
+        "leading_edge": 0.0035449152303594776,
+        "vortex": 0.6375775444752404,
+        "core": 77.02785482892276,
+        "motor": 231.2847948967827
+      },
+      "scales": {
+        "trailing_edge": 9.478271492399484,
+        "leading_edge": 0.0009595791976694335,
+        "vortex": 1.3871614596967914e-05,
+        "core": 1.3248299281251348e-07,
+        "motor": 1.4707525041032518e-08
+      },
+      "etas": {
+        "core": 1.3898406817890202e-06,
+        "vortex": 2.0807421895451876e-06,
+        "motor": 4.132332523558892e-08
+      },
+      "f_calc_hash": "d2dd3c455c7ba9df",
+      "f_calc_min": 16.0,
+      "f_calc_max": 22500.0,
+      "n_f_calc": 5622,
+      "source_functions": "V5.1-S A1 raw proxies (goody_like_wall_pressure, continuous LE norm)",
+      "frozen_utc": "2026-12-14"
+    }
+  }
+}

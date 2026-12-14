@@ -1,0 +1,603 @@
+{
+  "data_origin": "physics_hybrid_synthetic",
+  "model_version": "5.1-S",
+  "fidelity": "L_rom",
+  "solver_status": "stochastic_reduced_order_closure",
+  "calibration_status": "uncalibrated_closure_priors",
+  "role": "sample_library",
+  "library": "sample_library",
+  "stage": "M5",
+  "flags": {
+    "note": "M4 plus dynamic phase, virtual time-series synthesis, Welch realization, sensor observation and four spectral layers",
+    "geometry_policy": "fixed_platform_crossed",
+    "source_policy": "independent_budget",
+    "flow_state_policy": "blade_orders",
+    "tone_policy": "order_synchronous",
+    "transfer_policy": "modal_hybrid_v51",
+    "structure_policy": "rayleigh_modal_v51",
+    "csd_policy": "corcos_te_patches",
+    "latent_policy": "hierarchical_priors",
+    "measurement_policy": "time_series_welch",
+    "sensor_policy": "observation_model",
+    "stage": "M5"
+  },
+  "geometry_policy": "fixed_platform_crossed",
+  "source_policy": "independent_budget",
+  "transfer_policy": "modal_hybrid_v51",
+  "latent_policy": "hierarchical_priors",
+  "measurement_policy": "time_series_welch",
+  "sensor_policy": "observation_model",
+  "measurement_mode": "virtual_time_series_welch",
+  "generated_utc": "2026-12-14T09:28:30.331148+00:00",
+  "seed": 2026,
+  "scenario": "default",
+  "prior_registry_version": "V51-PRIOR-1.0",
+  "prior_scenario_note": "strict default: all section-8.1 assumption priors on; rpm OU residual 0",
+  "parameter_source_version": "V51-PARAM-1.0",
+  "fidelity_mask_version": "V51-MASK-1.0",
+  "df": 4.0,
+  "f_min": 20.0,
+  "f_max": 20000.0,
+  "f_calc_min": 16.0,
+  "f_calc_max": 22500.0,
+  "n_f_calc": 5622,
+  "n_f_out": 4996,
+  "f_calc_hash": "7286a9e06d4ed1ae",
+  "frozen_reference_hash": "d2dd3c455c7ba9df",
+  "frozen_reference_note": "Reference conversion coefficients and independent-budget efficiencies frozen once at centre I13_B5 / C1 P08 (cond_id=6).  W_ref is the V5.0-L reference mechanism power; scales and etas are derived per geometry policy and must not be refitted per condition or on A/B.",
+  "frozen_reference": {
+    "W_ref": {
+      "trailing_edge": 4.2180173715675816e-05,
+      "leading_edge": 3.4016269125545025e-06,
+      "vortex": 8.844229972641704e-06,
+      "core": 1.0204880737663506e-05,
+      "motor": 3.4016269125545016e-06
+    },
+    "scales": {
+      "trailing_edge": 9.478271492399484,
+      "leading_edge": 0.0009595791976694335,
+      "vortex": 1.3871614596967914e-05,
+      "core": 1.3248299281251348e-07,
+      "motor": 1.4707525041032518e-08
+    },
+    "etas": {
+      "core": 1.3898406817890202e-06,
+      "vortex": 2.0807421895451876e-06,
+      "motor": 4.132332523558892e-08
+    },
+    "raw_integrals": {
+      "trailing_edge": 4.450196826446637e-06,
+      "leading_edge": 0.0035449152303594776,
+      "vortex": 0.6375775444752404,
+      "core": 77.02785482892276,
+      "motor": 231.2847948967827
+    },
+    "reference_design": "I13_B5",
+    "reference_cond_id": 6,
+    "f_calc_hash": "d2dd3c455c7ba9df",
+    "geometry_policy": "fixed_platform_crossed",
+    "source_functions": "V5.1-S A1 raw proxies (goody_like_wall_pressure, continuous LE norm)",
+    "refit_on_this_dataset": false
+  },
+  "n_designs": 27,
+  "n_runs": 2430,
+  "n_units": 81,
+  "n_assemblies": 81,
+  "n_sessions": 81,
+  "n_parts": 60,
+  "n_part_assemblies": 81,
+  "n_part_sessions": 81,
+  "n_rejections": 0,
+  "rejection_reasons": {},
+  "elapsed_s": 214.12222051620483,
+  "platform": {
+    "b_v_m": 0.0845,
+    "b_v_mm": 84.5,
+    "b_v_over_b2": 1.3,
+    "reference_b2_mm": 65.0,
+    "cavity_dims_m": [
+      0.4,
+      0.3129904996781145,
+      0.26
+    ],
+    "case_volume_m3": 0.014335756708133626,
+    "plate_a_m": 0.2782137774916573,
+    "plate_b_m": 0.208660333118743,
+    "b2_max_allowed_mm": 80.5,
+    "min_axial_clearance_mm": 4.0,
+    "ref_volute_r_outer_max_m": 0.17388361093228583,
+    "hash": "PLAT-V51-BV84.5-L0.400x0.313x0.260",
+    "note": "volute width and case cavity frozen from the centre impeller; impeller b2 variation changes axial clearance and effective area",
+    "check_70mm_impeller_clearance_mm": 14.5
+  },
+  "parts_shared_across_crossed_designs": "Impeller units are keyed by (impeller_design_id, unit_index), volute/tongue units by (gap design, unit_index), core units by (thickness design, unit_index), and casing by platform+unit.  The same part instance therefore appears in every crossed base configuration.",
+  "geometry_policy_note": "fixed_platform_crossed freezes cavity envelope, plate dimensions and volute width b_v=1.30*65 mm from the centre I13_B5 impeller; 70 mm impeller clearance is 14.5 mm >= 4 mm minimum.  legacy_v50 is kept only as a control for paired ablations.",
+  "source_policy_note": "No per-condition renormalisation of total source power.  A1 freezes c_i0=W_i0/I_i0 at I13_B5/C1 P08; M2 keeps TE/LE at A1 and uses local independent budgets for vortex/core/motor.  Absolute TE/LE levels remain closure assumptions.",
+  "measurement_note": "M5 synthesizes a 20 s, 51200 Hz record from the expected PSD and synchronous integer-order complex tones, applies one fixed virtual instrument gain/background/self-noise, and computes Hann Welch bins (nperseg=12800, 50% overlap, 159 segments).  All labels in runs.csv are computed from this same observed spectrum.  It is a virtual observation, not a real microphone recording.",
+  "frequency_grid_note": "f_calc is 16-22500 Hz at 4 Hz used for time-series synthesis and full-closure band integration; spectra arrays, freq_Hz.npy and labels use the 20-20000 Hz subset at the same 4 Hz spacing.  TO_full_* integrates the full closure f_calc; TO_* uses the 20-20 kHz output grid; edge bands may differ.",
+  "spectral_layers": {
+    "nominal_expected": "spectra_nominal_expected_Pa2.npy: nominal design, nominal environment, no manufacturing/assembly/session perturbation, ideal microphone plane (physical Pa^2/bin)",
+    "actual_expected": "spectra_actual_expected_Pa2.npy: realized sample and session physics, ideal microphone plane (Pa^2/bin)",
+    "virtual_expected": "spectra_virtual_expected_Pa2.npy: actual sample plus one virtual instrument gain/background/self-noise expectation (Pa^2/bin)",
+    "virtual_instrument_dB": "spectra_virtual_instrument_dB.npy: realized Welch bin level from the synthesized time series (dB re 20 uPa per bin); spectra_measured_dB.npy is a compatibility alias only"
+  },
+  "mask": {
+    "array": "spectra_fidelity_mask.npy",
+    "shape": [
+      2430,
+      4996
+    ],
+    "values": {
+      "1": "closure",
+      "0": "unresolved",
+      "2": "interpolated_from_verified_solver",
+      "3": "direct_solver_resolved"
+    },
+    "resolved_above_Hz": 10000.0,
+    "note": "Per-frequency four-level mask: <=10 kHz closure=1, >10 kHz unresolved=0.  Levels 2/3 are reserved for verified solver interpolation/direct evidence and are not set in this release."
+  },
+  "oaspl_columns": {
+    "OASPL_dB": "20 Hz-20 kHz full closure, dB re 20 uPa",
+    "OASPL_dBA": "A-weighted 20 Hz-20 kHz full closure",
+    "OASPL_resolved_band_dB": "20 Hz-10 kHz resolved closure band",
+    "OASPL_resolved_band_dBA": "A-weighted 20 Hz-10 kHz resolved closure band",
+    "OASPL_full_closure_dB": "20 Hz-20 kHz full closure (same as OASPL_dB)",
+    "OASPL_full_closure_dBA": "A-weighted 20 Hz-20 kHz full closure"
+  },
+  "labels_note": "OASPL, third-octave levels, BPF prominence and BPF harmonic SPL columns are all derived from the same observed spectrum in runs.csv labels; analytic model tone amplitudes are kept only in runs_reference.csv for audit.",
+  "sensor_model": {
+    "policy": "observation_model",
+    "description": "runs.csv holds observed/quantised inputs; runs_reference.csv holds true workpoint and latent manufacturing/session variables; command voltage is also retained.",
+    "observables": [
+      "rpm_meas",
+      "Q_meas_m3h",
+      "dP_fan_static_meas_Pa",
+      "dP_fan_total_meas_Pa",
+      "I_meas_A",
+      "V_motor_meas_V",
+      "P_elec_W",
+      "V_supply_command_V"
+    ]
+  },
+  "time_series": {
+    "fs_Hz": 51200.0,
+    "duration_s": 20.0,
+    "n_samples": 1024000,
+    "welch_window": "hann",
+    "nperseg": 12800,
+    "noverlap": 6400,
+    "n_averages": 159,
+    "df_Hz": 4.0,
+    "rpm_ou_sd_frac": 0.0,
+    "rpm_ou_tau_s": 0.3,
+    "note": "Default strict mode sets run.rpm_sd_frac=0; the optional sensitivity_rpm scenario uses the documented assumption."
+  },
+  "modules": {
+    "aero": "1D_meanline_closure",
+    "tone": "wake_transport_sears_like_order_closure",
+    "broadband": "semiempirical_independent_budget_closure",
+    "transfer": "analytic_cavity_modal_tmm_closure",
+    "structure": "modal_plate_rayleigh_closure",
+    "motor": "lumped_thermal_closure",
+    "measurement": "virtual_time_series_welch",
+    "stochastic": "hierarchical_prior_assumption"
+  },
+  "closure_parameters": {
+    "aero": {
+      "eta_w0": 0.59,
+      "k_inc": 0.1,
+      "k_diff": 0.2,
+      "k_block": 0.6,
+      "k_flow": 0.1,
+      "f_blade": 0.008,
+      "zeta_volute": 0.45,
+      "eta_diffuser": 0.9,
+      "zeta_misc": 0.03,
+      "disk_coeff": 0.05,
+      "system_scale": 1.76
+    },
+    "sources": {
+      "C_tongue": 2.0,
+      "eta_bb": 5e-07,
+      "tone_rel_width": 0.0015,
+      "C_TE": 0.05,
+      "C_LE": 0.02,
+      "C_VS": 0.15,
+      "C_core": 2e-06,
+      "C_motor": 1e-08,
+      "eta_motor_tone": 2e-09
+    },
+    "lab": {
+      "name": "LabA",
+      "desc": "OEM semi-anechoic room, 63 Hz cut-off, ~13 dB(A) background, 0.5 m / 30 deg",
+      "r": 0.5,
+      "theta_deg": 30.0,
+      "h_src": 0.9,
+      "h_mic": 1.1,
+      "f_cut": 63.0,
+      "bg_dBA": 13.0,
+      "T_rec_s": [
+        10.0,
+        30.0
+      ],
+      "mic_incidence_deg": 30.0,
+      "windscreen": false,
+      "inlet_probe_r": 0.65,
+      "inlet_probe_theta_deg": 140.0
+    },
+    "motor": {
+      "Ke": 0.023014977587909977,
+      "Kt": 0.023014977587909977,
+      "R20": 0.2094635270259946,
+      "alpha_cu": 0.00393,
+      "I_limit": 17.808660748943275,
+      "P_limit": 231.51258973626258,
+      "V_brush": 0.998809046280167,
+      "J": 0.002,
+      "R_th0": 0.9,
+      "C_th": 120.0,
+      "T_fric0": 0.006,
+      "k_fric": 1e-05,
+      "rpm_limit": 5500.0
+    }
+  },
+  "prior_registry": {
+    "version": "V51-PRIOR-1.0",
+    "scenario": "default",
+    "scenario_cfg": {
+      "sigma_scale": 1.0,
+      "rpm_sd_frac": 0.0,
+      "rpm_tau_s": 0.3,
+      "note": "strict default: all section-8.1 assumption priors on; rpm OU residual 0"
+    },
+    "file": "prior_registry.json",
+    "parameter_sources": "docs/21_v51_parameter_sources.md",
+    "evidence_level": "assumption (not manufacturer tolerances)"
+  },
+  "claims": {
+    "data_origin": "physics_hybrid_synthetic",
+    "measured": false,
+    "cfd": false,
+    "fea": false,
+    "external_validation": false,
+    "statement": "V5.1-S is a reduced-order stochastic closure synthesis. It is not measured data, not CFD/FEA, and not externally validated.  A/B are same-family unseen designs, not a cross-platform external validation.",
+    "unfinished_or_blocked": [
+      "V5-M/V5-H external CFD/FEA/measured anchors: not executed (no data).",
+      "Direct solver-resolved/interpolated fidelity levels 2/3: reserved, unused.",
+      "Frequency bins >10 kHz: present but unresolved (mask=0).",
+      "Manufacturing/session prior sigmas: assumptions, not factory tolerances.",
+      "Cavity/panel damping and modal properties: closure assumptions.",
+      "A/B: same-family interpolation; not independent platform validation."
+    ],
+    "mlp_role": "MLP/PCA probes are diagnostic only and are not release acceptance criteria; no coefficient was tuned to an MLP."
+  },
+  "conditions": [
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 1,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 2,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 3,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 4,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 5,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 6,
+      "cond_group": "C1_VENT_REC_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 7,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 8,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 9,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 10,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 11,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "VENT",
+      "intake": "FRE",
+      "blend": 0.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 12,
+      "cond_group": "C2_VENT_FRE_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 13,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 14,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 15,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 16,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 17,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "FOOT",
+      "intake": "REC",
+      "blend": 0.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 18,
+      "cond_group": "C3_FOOT_REC_COLD"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 19,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 20,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 21,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 22,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 23,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "DEF",
+      "intake": "FRE",
+      "blend": 1.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 24,
+      "cond_group": "C4_DEF_FRE_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 1,
+      "V_set": 4.0,
+      "cond_id": 25,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 2,
+      "V_set": 5.357142857142858,
+      "cond_id": 26,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 4,
+      "V_set": 8.071428571428571,
+      "cond_id": 27,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 5,
+      "V_set": 9.428571428571429,
+      "cond_id": 28,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 7,
+      "V_set": 12.142857142857142,
+      "cond_id": 29,
+      "cond_group": "C5_VENT_REC_HOT"
+    },
+    {
+      "mode": "VENT",
+      "intake": "REC",
+      "blend": 1.0,
+      "blower_level": 8,
+      "V_set": 13.5,
+      "cond_id": 30,
+      "cond_group": "C5_VENT_REC_HOT"
+    }
+  ],
+  "dependency_versions": {
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "h5py": "3.16.0",
+    "sklearn": "1.9.1"
+  },
+  "git_commit": "b2f6d0ad37b208e118b34d49828ddbd8f65a23db",
+  "package_version": "5.1-S",
+  "files": {
+    "designs": "designs.csv",
+    "runs": "runs.csv",
+    "runs_reference": "runs_reference.csv",
+    "rejections": "rejections.csv",
+    "parts": "parts.csv",
+    "assemblies": "assemblies.csv",
+    "sessions": "sessions.csv",
+    "uncertainty": "uncertainty.csv",
+    "manifest": "case_manifest.jsonl",
+    "split": "split.json",
+    "spectra_nominal": "spectra_nominal_expected_Pa2.npy",
+    "spectra_actual": "spectra_actual_expected_Pa2.npy",
+    "spectra_virtual": "spectra_virtual_expected_Pa2.npy",
+    "spectra_measured": "spectra_virtual_instrument_dB.npy",
+    "spectra_measured_alias": "spectra_measured_dB.npy",
+    "fidelity_mask": "spectra_fidelity_mask.npy",
+    "sources": "sources.h5",
+    "operators": "operators.h5",
+    "geometry": "geometry.h5",
+    "frequency": "freq_Hz.npy",
+    "frozen_reference": "frozen_reference.json",
+    "prior_registry": "prior_registry.json",
+    "log": "run.log",
+    "config": "run_config.json"
+  },
+  "report_reference": "docs/22_v51_implementation_and_review.md",
+  "csd_model": {
+    "model": "Corcos cell-averaged homogeneous block",
+    "alpha_x": 0.1,
+    "alpha_z": 0.7,
+    "Uc": "0.8*w2",
+    "nx": 8,
+    "nz": 4,
+    "quadrature_order": 3,
+    "variable": "source sound-power PSD W/Hz distributed over TE wall-pressure patches",
+    "coordinates": "panel chord (x) x span (z), normal radiation direction theta=30 deg",
+    "normalization": "uniform in-phase coherent block radiates total |H|^2*S_W_total",
+    "total_power_conserved": true
+  },
+  "source_variables": {
+    "trailing_edge": "sound power PSD W/Hz (A1 reference scaling closure)",
+    "leading_edge": "sound power PSD W/Hz (A1 reference scaling closure)",
+    "vortex": "sound power PSD W/Hz (M2 local available power eta*0.5*rho*Ug^3*Agap)",
+    "core": "sound power PSD W/Hz (M2 local Q*dp_evap budget)",
+    "motor": "sound power PSD W/Hz (M2 electrical/brush/friction loss budget)"
+  }
+}

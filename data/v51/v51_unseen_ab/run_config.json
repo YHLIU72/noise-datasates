@@ -1,0 +1,81 @@
+{
+  "config": {
+    "out_dir": "data\\v51\\v51_unseen_ab",
+    "stage": "M5",
+    "seed": 20261213,
+    "scenario": "default",
+    "role": "ab",
+    "library": "ab",
+    "df": 4.0,
+    "f_min": 20.0,
+    "f_max": 20000.0,
+    "f_calc_min": 16.0,
+    "f_calc_max": 22500.0,
+    "limit": null,
+    "workers": 24,
+    "verbose": true,
+    "design_specs": [
+      {
+        "design_id": "HVAC-NEW-A",
+        "impeller_id": "I-NEW-A",
+        "base_id": "B-NEW-A",
+        "split": "unseen",
+        "b2_mm": 63.0,
+        "D1_D2": 0.78,
+        "beta2_deg": 155.0,
+        "tongue_gap_ratio": 0.05,
+        "evap_thk_mm": 42.0
+      },
+      {
+        "design_id": "HVAC-NEW-B",
+        "impeller_id": "I-NEW-B",
+        "base_id": "B-NEW-B",
+        "split": "unseen",
+        "b2_mm": 67.0,
+        "D1_D2": 0.81,
+        "beta2_deg": 160.0,
+        "tongue_gap_ratio": 0.07,
+        "evap_thk_mm": 55.0
+      }
+    ],
+    "design_ids": null,
+    "cond_ids": null,
+    "units": null,
+    "replicates": null,
+    "nominal_cache_dir": null,
+    "geometry_policy_override": null,
+    "flag_overrides": null,
+    "frozen_path": "F:\\lyh\\noise dataset\\src\\v51\\configs\\frozen_reference.json",
+    "registry_path": null,
+    "max_workers_cap": 48
+  },
+  "flags": {
+    "note": "M4 plus dynamic phase, virtual time-series synthesis, Welch realization, sensor observation and four spectral layers",
+    "geometry_policy": "fixed_platform_crossed",
+    "source_policy": "independent_budget",
+    "flow_state_policy": "blade_orders",
+    "tone_policy": "order_synchronous",
+    "transfer_policy": "modal_hybrid_v51",
+    "structure_policy": "rayleigh_modal_v51",
+    "csd_policy": "corcos_te_patches",
+    "latent_policy": "hierarchical_priors",
+    "measurement_policy": "time_series_welch",
+    "sensor_policy": "observation_model",
+    "stage": "M5"
+  },
+  "argv": [
+    "F:\\lyh\\noise dataset\\src\\v51\\dataset\\unseen.py",
+    "--stage",
+    "M5",
+    "--reference",
+    "data\\v51\\v51_main",
+    "--out",
+    "data\\v51\\v51_unseen_ab",
+    "--seed",
+    "20261213",
+    "--workers",
+    "24"
+  ],
+  "command": "F:\\lyh\\noise dataset\\src\\v51\\dataset\\unseen.py --stage M5 --reference data\\v51\\v51_main --out data\\v51\\v51_unseen_ab --seed 20261213 --workers 24",
+  "elapsed_s": 29.40078067779541
+}

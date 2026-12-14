@@ -1,0 +1,103 @@
+{
+  "generated_utc": "2026-12-14T09:26:23.504546+00:00",
+  "data_origin": "physics_hybrid_synthetic",
+  "model_version": "5.1-S",
+  "git_commit": "b2f6d0ad37b208e118b34d49828ddbd8f65a23db",
+  "dependency_versions": {
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "h5py": "3.16.0",
+    "sklearn": "1.9.1"
+  },
+  "checks": [
+    {
+      "check": "reference_utility_self_test",
+      "passed": true,
+      "elapsed_s": 0.042,
+      "detail": "PASS (source, orders, CSD, modes, RNG, Welch, PSD)"
+    },
+    {
+      "check": "frozen_reference_integrity",
+      "passed": true,
+      "elapsed_s": 0.001,
+      "detail": "f_calc_hash=d2dd3c455c7ba9df, W_ref_sum=6.8033e-05 W"
+    },
+    {
+      "check": "A1_reference_source_powers",
+      "passed": true,
+      "elapsed_s": 0.002,
+      "detail": "max relative error vs W_ref = 1.92e-16"
+    },
+    {
+      "check": "single_source_doubling_scale",
+      "passed": true,
+      "elapsed_s": 0.0,
+      "detail": "one raw doubled -> that power doubled, other unchanged"
+    },
+    {
+      "check": "leading_edge_continuous_normalization",
+      "passed": true,
+      "elapsed_s": 0.001,
+      "detail": "continuous analytic normalization independent of df"
+    },
+    {
+      "check": "csd_and_common_source_units",
+      "passed": true,
+      "elapsed_s": 0.015,
+      "detail": "in-phase 4, anti-phase 0, independent 2; CSD Hermitian/PSD"
+    },
+    {
+      "check": "modal_sdof_analytic",
+      "passed": true,
+      "elapsed_s": 0.01,
+      "detail": "SDOF resonance amplitude and damping scaling"
+    },
+    {
+      "check": "operator_passivity_and_energy",
+      "passed": true,
+      "elapsed_s": 0.433,
+      "detail": "Re(Z_cav)>0 all 5622 bins; power transfer nonnegative"
+    },
+    {
+      "check": "virtual_record_rms_reference",
+      "passed": true,
+      "elapsed_s": 0.18,
+      "detail": "1 Pa RMS sine -> 93.9794 dB re 20 uPa"
+    },
+    {
+      "check": "virtual_record_welch_statistics",
+      "passed": true,
+      "elapsed_s": 0.176,
+      "detail": "Welch single-bin std=0.350 dB; same key reproduces"
+    },
+    {
+      "check": "shared_geometry_and_fit",
+      "passed": true,
+      "elapsed_s": 0.002,
+      "detail": "70 mm fit clearance=14.5 mm; shared impeller hash across bases"
+    },
+    {
+      "check": "blade_order_cancellation_and_sidebands",
+      "passed": true,
+      "elapsed_s": 0.0,
+      "detail": "ideal 38-blade non-BPF cancellation; modulation sideband present"
+    },
+    {
+      "check": "labels_and_four_level_mask",
+      "passed": true,
+      "elapsed_s": 0.001,
+      "detail": "mask levels 0/1, 1 Pa^2 at 1 kHz -> 93.9794 dB"
+    },
+    {
+      "check": "aero_motor_balance",
+      "passed": true,
+      "elapsed_s": 0.0,
+      "detail": "pressure, voltage, torque and power balances close"
+    }
+  ],
+  "n_checks": 14,
+  "n_passed": 14,
+  "all_passed": true
+}

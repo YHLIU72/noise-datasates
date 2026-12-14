@@ -1,0 +1,245 @@
+{
+  "audited_dir": "data\\v51\\v51_unseen_ab",
+  "generated_utc": "2026-12-14T09:34:28.604380+00:00",
+  "data_origin": "physics_hybrid_synthetic",
+  "model_version": "5.1-S",
+  "git_commit": "b2f6d0ad37b208e118b34d49828ddbd8f65a23db",
+  "dependency_versions": {
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "h5py": "3.16.0",
+    "sklearn": "1.9.1"
+  },
+  "checks": [
+    {
+      "check": "required_files_exist",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "counts_match_metadata",
+      "passed": true,
+      "detail": "runs=60 meta=60 ref=60 manifest=60"
+    },
+    {
+      "check": "rejections_match_metadata",
+      "passed": true,
+      "detail": "rejections=0 meta=0"
+    },
+    {
+      "check": "run_ids_unique_sequential",
+      "passed": true,
+      "detail": "n=60"
+    },
+    {
+      "check": "record_keys_unique",
+      "passed": true,
+      "detail": "duplicates=0"
+    },
+    {
+      "check": "data_origin_and_version_labels",
+      "passed": true,
+      "detail": "bad={'data_origin': 0, 'model_version': 0, 'fidelity': 0, 'solver_status': 0}"
+    },
+    {
+      "check": "metadata_claims_honest",
+      "passed": true,
+      "detail": "synthetic/closure metadata and blocked items recorded"
+    },
+    {
+      "check": "calibration_status",
+      "passed": true,
+      "detail": "<StringArray>\n['uncalibrated_closure_priors']\nLength: 1, dtype: str"
+    },
+    {
+      "check": "no_audit_only_truth_in_runs_csv",
+      "passed": true,
+      "detail": "leaked=[]"
+    },
+    {
+      "check": "reference_truth_fields_present",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "observed_inputs_present",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "observed_vs_true_not_identical",
+      "passed": true,
+      "detail": "max_abs_diff=16.04"
+    },
+    {
+      "check": "time_series_welch_configuration",
+      "passed": true,
+      "detail": "fs=51200.0 dur=20.0 nperseg=12800 navg=159"
+    },
+    {
+      "check": "spectral_array_shapes",
+      "passed": true,
+      "detail": "freq=(4996,) layers=(60, 4996),(60, 4996),(60, 4996),(60, 4996) mask=(60, 4996)"
+    },
+    {
+      "check": "frequency_grid_20_20000_4hz",
+      "passed": true,
+      "detail": "f0=20.0 f1=20000.0 df=4.0 n=4996"
+    },
+    {
+      "check": "array_alias_identical",
+      "passed": true,
+      "detail": "spectra_measured_dB alias"
+    },
+    {
+      "check": "spectral_arrays_finite_nonnegative",
+      "passed": true,
+      "detail": "nominal min=3.42e-16 virtual_exp min=4.97e-12"
+    },
+    {
+      "check": "four_level_mask_definition",
+      "passed": true,
+      "detail": "values=[0, 1] <=10k=1 >10k=0"
+    },
+    {
+      "check": "labels_reconstruct_from_same_observed_spectrum",
+      "passed": true,
+      "detail": "max_errors_dB={'OASPL': np.float64(5e-05), 'OASPL_dBA': np.float64(5e-05), 'band': np.float64(5e-05), 'bpf_prom': 5e-05, 'bpf_spl': 5e-05, 'to': np.float64(5e-05)}"
+    },
+    {
+      "check": "bpf_order_matches_observed_rpm",
+      "passed": true,
+      "detail": "max|BPF-38*rpm/60|=3.333e-05 Hz"
+    },
+    {
+      "check": "third_octave_columns_present",
+      "passed": true,
+      "detail": "TO_full=31 TO=31"
+    },
+    {
+      "check": "oaspl_band_and_full_columns",
+      "passed": true,
+      "detail": "band-limited and full-closure OASPL separated"
+    },
+    {
+      "check": "source_power_nonnegative_and_bounded",
+      "passed": true,
+      "detail": "max W_source/P_shaft=8.86e-07"
+    },
+    {
+      "check": "core_uses_local_evap_budget",
+      "passed": true,
+      "detail": "eta_core=1.39e-06"
+    },
+    {
+      "check": "manifest_traceability_complete",
+      "passed": true,
+      "detail": "manifest_lines=60"
+    },
+    {
+      "check": "manifest_matches_runs",
+      "passed": true,
+      "detail": "run ordering matches"
+    },
+    {
+      "check": "dependency_versions_recorded",
+      "passed": true,
+      "detail": "git=b2f6d0ad37 python=3.14.5"
+    },
+    {
+      "check": "parts_and_assemblies_present",
+      "passed": true,
+      "detail": "parts=7 assemblies=2 sessions=2"
+    },
+    {
+      "check": "assemblies_sessions_in_runs",
+      "passed": true,
+      "detail": "run assemblies=2 sessions=2"
+    },
+    {
+      "check": "part_evidence_assumption",
+      "passed": true,
+      "detail": "uncertainty rows=41"
+    },
+    {
+      "check": "part_pool_shared",
+      "passed": true,
+      "detail": "unique impeller part designs=2 for 2 designs"
+    },
+    {
+      "check": "split_folds_disjoint",
+      "passed": true,
+      "detail": "no overlap"
+    },
+    {
+      "check": "ab_not_fitted_flag",
+      "passed": true,
+      "detail": "replicate_id_nunique=1"
+    },
+    {
+      "check": "uncertainty_assumption_labelled",
+      "passed": true,
+      "detail": "levels=['assumption', 'closure', 'unavailable']"
+    },
+    {
+      "check": "parameter_source_table_referenced",
+      "passed": true,
+      "detail": "docs/21_v51_parameter_sources.md"
+    },
+    {
+      "check": "hdf5_archives_consistent",
+      "passed": true,
+      "detail": "sources=(60, 5, 256) operators=(60, 512)"
+    }
+  ],
+  "n_checks": 36,
+  "n_passed": 36,
+  "all_passed": true,
+  "summary": {
+    "n_runs": 60,
+    "n_designs": 2,
+    "n_rejections": 0,
+    "n_parts": 7,
+    "n_assemblies": 2,
+    "n_sessions": 2,
+    "role": "ab",
+    "stage": "M5",
+    "measurement_mode": "virtual_time_series_welch",
+    "geometry_policy": "fixed_platform_crossed",
+    "source_policy": "independent_budget",
+    "OASPL_dB_range": [
+      44.3812,
+      70.4706
+    ],
+    "OASPL_dBA_range": [
+      38.136,
+      66.3093
+    ],
+    "OASPL_band_range": [
+      44.3628,
+      70.4629
+    ],
+    "BPF_detection_fraction": 0.9833333333333333,
+    "BPF_prominence_dB_median": 32.309650000000005,
+    "source_power_median_W": {
+      "trailing_edge": 4.468878705549179e-06,
+      "leading_edge": 1.2857296216469208e-06,
+      "vortex": 2.863803898955415e-06,
+      "core": 2.453327809182959e-06,
+      "motor": 8.068350902405747e-07
+    },
+    "mask_values": {
+      "0": 150000,
+      "1": 149760
+    },
+    "nominal_expected_total_energy_median": 0.00031182149541564286,
+    "actual_expected_total_energy_median": 0.00044682720908895135,
+    "virtual_instrument_dB_range": [
+      -20.275493621826172,
+      68.3377914428711
+    ],
+    "rejects_by_reason": {}
+  }
+}
