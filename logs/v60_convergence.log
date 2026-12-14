@@ -1,0 +1,5 @@
+grid: {'total_diff_dB': 0.0018914764704831555, 'max_iec26_band_diff_dB': 0.015635559575777336, 'peak_location_error_Hz': 4.0, 'pass_total': True, 'pass_band': True, 'pass_peak': True}
+modal: {'cavity_total_diff_dB': 0.14982741193758642, 'cavity_max_band_diff_dB': 1.7809566158186563, 'duct_total_diff_dB': 0.007104592632956042, 'duct_max_band_diff_dB': 0.17827274526959513, 'cavity_pass': np.True_, 'duct_pass': np.True_}
+dipole default err: 0.0006577780077133187 monotone: True
+csd: {'analytic_single_patch_rel_error': 2.5324944648162354e-16, 'pass_analytic': np.True_, 'pass_psd': True}
+all_passed: True elapsed_s: 42.82

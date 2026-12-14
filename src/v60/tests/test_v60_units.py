@@ -1,0 +1,190 @@
+"""Focused V6 numerical/analytic unit tests (no dataset required)."""
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from src.v60.configs import (
+    F_DETERMINISTIC_MAX_HZ, F_STATISTICAL_MAX_HZ, LAYOUT,
+    VALIDITY_DETERMINISTIC, VALIDITY_STATISTICAL, VALIDITY_UNRESOLVED_HF,
+)
+from src.v60.kernel import (
+    Room, duct_Y, mode_list, passive, differential_R, corcos_line_integral,
+    corcos_force_csd_integral, force_csd_to_q, herm, surface_radiation,
+    quad_rect, panel_modes, PREF, level,
+)
+from src.v60.acoustics.modal_duct import DuctNetworkTemplate, ScalarDuctNetwork
+from src.v60.measurement.metrics import (
+    VirtualInstrument, virtual_measurement, spectral_metrics_fast,
+    iec26_band_levels, validity_mask_for_run, bpf_local_score,
+)
+from src.v60.aero.passage import strip_loss_from_endwalls
+from src.v60.kernel import parallel_strips
+
+
+def test_passivity_and_parallel_strips_uniform():
+    good = np.array([[2.0, 0.3j], [-0.3j, 1.0]])
+    passive(good, "good")
+    with pytest.raises(ValueError):
+        passive(np.array([[1.0, 0.0], [0.0, -0.1]]), "bad")
+    Q = 0.25
+    A = np.array([0.02, 0.03, 0.05])
+    K = strip_loss_from_endwalls(0.1, 0.05, 3, Cwall=0.0)
+    assert np.allclose(K, 1.0)
+    u, dp = parallel_strips(Q, A, K, 1.2)
+    assert np.allclose(u, Q / A.sum())
+    assert np.isclose(dp, 0.6 * (Q / A.sum()) ** 2)
+
+
+def test_room_modes_reciprocity_and_projection():
+    room = Room((0.40, 0.30, 0.25), f_modes=F_DETERMINISTIC_MAX_HZ,
+                c=343.0, rho=1.2, zeta=LAYOUT.cavity_damping_zeta,
+                zeta0=LAYOUT.cavity_zero_zeta)
+    modes, fn = room._basis_cached()
+    fn_ref = 343.0 / 2.0 * np.linalg.norm(
+        modes / np.array([0.40, 0.30, 0.25])[None, :], axis=1)
+    assert np.max(np.abs(fn - fn_ref)) < 1e-10
+    pts = np.array([[0.05, 0.07, 0.09], [0.20, 0.10, 0.12], [0.33, 0.22, 0.20]])
+    phi = room.phi(pts).T
+    G = room.green(np.array([100.0, 800.0, 2000.0]), phi, phi)
+    assert np.max(np.abs(G - G.swapaxes(1, 2))) < 1e-12 * np.max(np.abs(G))
+    w0 = room.weights(np.array([10.0]))[0, 0]
+    V = 0.40 * 0.30 * 0.25
+    wref = -1j * 1.2 * 343.0 ** 2 / (V * 2 * np.pi * 10.0 *
+                                     (1 - 1j * LAYOUT.cavity_zero_zeta))
+    assert abs(w0 - wref) / abs(wref) < 1e-12
+    from src.v60.kernel import face
+    _, _, _, q = face(room, 0, False, (0.15, 0.10), np.array([[0, 0]]))
+    i0 = np.where((modes[:, 0] == 0) & (modes[:, 1] == 0) & (modes[:, 2] == 0))[0][0]
+    assert abs(q[i0, 0] - 1.0) < 1e-12
+
+
+def test_duct_plane_wave_and_template_vs_scalar():
+    wh = (0.15, 0.10)
+    L = 0.4
+    f0 = 800.0
+    rho, c, loss = 1.2, 343.0, 0.02
+    Y = duct_Y(np.array([f0]), wh, np.array([[0, 0]]), L, rho, c, loss=loss)[0]
+    w = 2 * np.pi * f0
+    K = rho * c * c / (1 - 1j * loss) ** 2
+    kz = np.sqrt(w * w * rho / K + 0j)
+    if kz.imag > 0:
+        kz = -kz
+    gamma = 1j * kz
+    yc = wh[0] * wh[1] * kz / (rho * w)
+    Yref = np.array([[yc / np.tanh(gamma * L), -yc / np.sinh(gamma * L)],
+                     [-yc / np.sinh(gamma * L), yc / np.tanh(gamma * L)]])
+    assert np.max(np.abs(Y - Yref)) < 1e-10 * np.max(np.abs(Yref))
+    # cutoff mode included & passive
+    whc = (0.60, 0.50)
+    mnc = mode_list(whc, 1200.0, c, 1.0)
+    assert len(mnc) > 1
+    Yc = duct_Y(np.array([100.0]), whc, np.array(mnc), 0.2, rho, c, loss=loss)[0]
+    assert np.all(np.isfinite(Yc)) and passive(Yc, "cutoff") >= 0
+    # template vs scalar reference on a small network with source vector
+    sections = {"r": (0.15, 0.10), "m": (0.15, 0.10), "n": (0.15, 0.10)}
+    fmax = 2000.0
+    t = DuctNetworkTemplate(sections, fmax, c, margin=1.0, loss=loss)
+    t.add_duct("r", "m", sections["r"], 0.30, rho, c, loss=loss)
+    t.add_resistance("m", "n", sections["n"], 5.0e5)
+    nm = len(t.mn["n"])
+    Z = np.diag([2e6 + 1e6j, 3e6 + 5e5j, 4e6 + 2e6j][:nm])
+    h = np.array([1.0, 0.2, 0.05][:nm], complex)
+    t.terminate("n", lambda f: (np.broadcast_to(Z[None], (len(f), nm, nm)),
+                                np.broadcast_to(h[None], (len(f), nm))))
+    B = np.zeros((t.n, 1), complex)
+    B[t.ix["m"][0], 0] = -0.7
+    B[t.ix["n"][0], 0] = 0.4
+    fi = 900.0
+    ot = t.evaluate(np.array([fi]), B=B, root="r")
+    s = ScalarDuctNetwork(sections, fmax, c)
+    s.duct("r", "m", sections["r"], 0.30, fi, rho, c, loss=loss)
+    s.resistance("m", "n", sections["n"], 5.0e5)
+    s.terminate("n", Z, h)
+    Ys, hs, Js, hss, Xs, Ws = s.reduce("r", B=B)
+    assert np.max(np.abs(ot["Y"][0] - Ys)) < 1e-8
+    assert np.max(np.abs(ot["h"][0] - hs)) < 1e-8
+    assert np.max(np.abs(ot["J"][0] - Js)) < 1e-8
+    assert np.max(np.abs(ot["hs"][0] - hss)) < 1e-8
+    assert np.max(np.abs(ot["X"][0] - Xs)) < 1e-8
+    assert np.max(np.abs(ot["W"][0] - Ws)) < 1e-8
+
+
+def test_differential_resistance_quadratic():
+    a, b, Q = 8000.0, 52000.0, 0.08
+    r = differential_R(lambda q: a * q + b * q * q, Q)
+    assert abs(r - (a + 2 * b * Q)) / (a + 2 * b * Q) < 1e-6
+    assert abs(differential_R(lambda q: 3.0 * q + 1.0 * q * q, 0.0) - 3.0) < 1e-3
+
+
+def test_corcos_csd_analytic_hermitian_psd():
+    f = 800.0
+    Uc = 20.0
+    k = 2 * np.pi * f / Uc
+    p = 0.1 * k
+    q = p + 1j * k
+    L = 0.1
+    exact = 2 * np.real((q * L - 1 + np.exp(-q * L)) / (q * q))
+    got = corcos_line_integral(np.array([0.0]), np.array([L]), k, 0.1, True)[0, 0]
+    assert abs(got - exact) / abs(exact) < 1e-10
+    centers = np.array([[0.2, 0.1, 0.10], [0.2, 0.1, 0.14], [0.2, 0.1, 0.18]])
+    sides = np.tile([0.2, 0.03], (3, 1))
+    C = corcos_force_csd_integral(2000.0, centers, sides, 2e-4 * np.ones(3), Uc)
+    assert np.max(np.abs(C - C.conj().T)) < 1e-12 * np.max(np.abs(C))
+    assert np.linalg.eigvalsh(herm(C))[0] >= -1e-9 * np.max(np.abs(C))
+    sq = force_csd_to_q(2000.0, C, 1.2, 1e-3)
+    assert np.linalg.eigvalsh(herm(sq))[0] >= -1e-8 * np.max(np.abs(sq))
+
+
+def test_panel_modes_and_radiation_limits():
+    mn, wn, mass, D = panel_modes((0.5, 0.4), 0.002, 2.5e9, 1150.0, 0.35, n_mode=3)
+    wr = np.sqrt(D / (1150.0 * 0.002)) * np.sum(
+        (np.pi * mn / np.array([0.5, 0.4])) ** 2, axis=1)
+    assert np.max(np.abs(wn - wr) / wr) < 1e-12
+    xy, wt = quad_rect(0.04, 0.04, 4)
+    pts = np.column_stack([xy, np.zeros(len(xy))])
+    shape = np.ones(len(xy))
+    f = np.array([30.0, 300.0])
+    _, h1 = surface_radiation(f, pts, wt, shape, np.array([0., 0., 0.5]), 1.2, 343.0)
+    _, h2 = surface_radiation(f, pts, wt, shape, np.array([0., 0., 1.0]), 1.2, 343.0)
+    w = 2 * np.pi * 30.0
+    k = w / 343.0
+    href = 1j * 1.2 * w / (2 * np.pi * 0.5) * np.exp(-1j * k * 0.5)
+    assert abs(h1[0, 0] - href) / abs(href) < 0.01
+    assert np.allclose(np.abs(h2[:, 0] / h1[:, 0]), 0.5, atol=0.01)
+
+
+def test_welch_metrics_iec26_and_mask():
+    f_calc = np.arange(16.0, 22500.0 + 1e-9, 4.0)
+    vi = VirtualInstrument(f_calc, 4.0, {"mic_incidence_deg": 0.0, "bg_dBA": -200.0})
+    vi.bg_psd[:] = 0.0
+    vi.self_psd[:] = 0.0
+    vi.mic_gain_db[:] = 0.0
+    p_tone = 0.02
+    rec = virtual_measurement(
+        f_calc, np.zeros_like(f_calc),
+        [dict(order_k=10, f_Hz=1000.0, p_rms=p_tone, labels=["T"])],
+        vi, 0.0, 1500.0, 11, "unit_tone", rpm_sd=0.0, fs=51200.0,
+        duration_s=20.0, df=4.0)
+    P = rec["P_obs_calc"]
+    assert abs(level(float(P.sum())) - level(p_tone ** 2)) < 0.3
+    f_out = f_calc[(f_calc >= 20.0) & (f_calc <= 20000.0)]
+    P_out = P[(f_calc >= 20.0) & (f_calc <= 20000.0)]
+    row = spectral_metrics_fast(f_out, P_out, f_calc, P, df=4.0,
+                                rpm_obs=1500.0, Z=38)
+    assert abs(row["OASPL_dB"] - level(float(P_out.sum()))) < 1e-3
+    assert len([k for k in row if k.startswith("TO_IEC_")]) == 26
+    # mask band bits
+    m = validity_mask_for_run(f_out, separation_unresolved=True,
+                              energy_ok=True, interpolated_det=True,
+                              model_form_unvalidated=True)
+    assert np.all((m[f_out <= F_DETERMINISTIC_MAX_HZ] & 7) == VALIDITY_DETERMINISTIC)
+    st = (f_out > F_DETERMINISTIC_MAX_HZ) & (f_out <= F_STATISTICAL_MAX_HZ)
+    assert np.all((m[st] & 7) == VALIDITY_STATISTICAL)
+    hf = f_out > F_STATISTICAL_MAX_HZ
+    assert np.all((m[hf] & 7) == VALIDITY_UNRESOLVED_HF)
+    assert np.all((m & 64) != 0)
+    # local score on a pure tone bin should be positive
+    fb = 38 * 1500.0 / 60.0
+    sc = bpf_local_score(f_out, P_out, fb, 25.0, 4.0)
+    assert np.isfinite(sc["local_score_dB"])

@@ -1,18 +1,22 @@
 # 项目地图（一页看懂）
 
-> 找不到东西时先看这一页。**V4.1 是冻结对照；当前新增主线是 V5.0-L（多物理场降阶，`physics_hybrid_synthetic`）**。V5-M/V5-H 需要 CAD、CFD/FEA 和独立锚点，尚未执行。
+> 找不到东西时先看这一页。**V4.1 是冻结对照；V5.1 是只读冻结基准；当前新增候选主线是 V6.0（`src/v60/` + `data/v60_candidate/v60.0_candidate/`，`L_rom_candidate`，未外部验证/未标定绝对声级）**。V5-M/V5-H 需要 CAD、CFD/FEA 和独立锚点，尚未执行。
 
 ## 1. 目录职责
 
 | 目录 | 放什么 | 是否维护 |
 |---|---|---|
-| `docs/` | 审查报告、方案文档（01–04、V5.0 实施说明/字段字典/数据审查 `14–16`、3D 打印叶轮方案） | ✅ 主线文档 |
+| `docs/` | 审查报告、方案文档（01–04、V5.0 `14–16`、V5.1 `21–24`、V6 `25`） | ✅ 主线文档 |
 | `docs/中间产物/` | docx 抽取文本、审查草稿（`*_text.txt`） | ⛔ 归档，勿引用 |
-| `src/v50/` | **V5.0-L 主线代码**：参数化几何、平均流/电机、尾迹/宽频、声学/结构、相干合成、虚拟仪器、数据驱动、审计 | ✅ 只改这里 |
+| `src/v60/` | **V6.0 候选主线代码**：耦合集流器/径向流/电机闭环、GeometryGraph、多端口模态腔体/模态风道、分布式源与 CSD、双向板反馈、测量/worker/四库编排、审计/收敛/检测器/消融 | ✅ 当前只改这里；V5.1 只读 |
+| `src/v51/` | V5.1 冻结基准：参数化几何/平均流/声学/测量/随机层级与 V51 数据生成 | 🧊 只读冻结 |
+| `data/v60_candidate/v60.0_candidate/` | V6.0 候选四库（`v60_main` 3510、`v60_unit` 2430、`v60_repeat` 270、`v60_unseen` 60）、`manifest.json`、`geometry/`、`audit/` | 🔁 可重建，非实测/非 CFD/FEA |
+| `results/v60_audit/` | V6 物理验证/收敛/数据审计/检测器/配对消融/MLP 诊断 | 🔁 可重建 |
+| `src/v50/` | V5.0-L 旧主线代码：参数化几何、平均流/电机、尾迹/宽频、声学/结构、相干合成、虚拟仪器、数据驱动、审计 | 🧊 保留对照 |
 | `src/v41/` | V4.1 冻结对照：物理降阶 + BBD 驱动 + 审计 | 🧊 冻结，仅回溯/对照 |
 | `src/v40/` | 上一代模型（v4.0 八分量前身） | 🧊 冻结，仅回溯 |
 | `src/legacy/` | v4.0/v4.2/v4.3 生成器、早期原型、LHS 实验、沙箱导出副本 | ⛔ 归档 |
-| `analysis/` | 作图与检查脚本（`audit_v3.py`、`check_v4.py`、`plot_*.py`、`digitize_grigg.py`…） | ✅ 只读数据、不改数据 |
+| `analysis/` | 作图与检查脚本（`audit_v3.py`、`check_v4.py`、`plot_*.py`、`digitize_grigg.py`、`mlp_probe_v60.py`…） | ✅ 只读数据、不改数据 |
 | `data/v50/` | V5.0-L 主数据 `v50_L_rom`（3510 条）与 `v50_L_rom_unseen_ab`（60 条） | ⚠️ 大文件，Git 忽略，可重建 |
 | `data/deliverable/dataset_v50_public/` | V5.0-L 对外交付包（小表入库，谱矩阵/HDF5 走 Release） | ✅ 对外数据集 |
 | `data/deliverable/dataset_v50_unseen_ab/` | V5.0-L 未见结构 HVAC-NEW-A/B 验证包（60 条，同一名义电机） | ✅ 验证数据集 |
@@ -35,7 +39,9 @@ v4.1  八分量 + 纹理   → src/legacy/hvac_generator_v42.py
 v4.3  麦克风链路      → src/legacy/hvac_generator_v43.py  data/legacy/v4_3_*
 V4.0  审查版 BBD      → src/v40/  data/v40/v40_bbd*
 V4.1  尾迹耦合        → src/v41/  data/v41/  🧊 冻结对照
-V5.0-L 多物理场降阶  → src/v50/  data/v50/  ★当前主线（L_rom）
+V5.0-L 多物理场降阶  → src/v50/  data/v50/  🧊 旧主线（L_rom）
+V5.1   层级随机/参数源 → src/v51/  data/v51/  🧊 只读冻结基准
+V6.0   耦合物理候选    → src/v60/  data/v60_candidate/  ★当前候选主线（L_rom_candidate，未外部验证/未标定）
 V5.0-M/H (计划)       → 需 CAD + CFD/FEA + 独立锚点，尚未执行
 ```
 
@@ -46,7 +52,20 @@ V5.0-M/H (计划)       → 需 CAD + CFD/FEA + 独立锚点，尚未执行
 ## 3. 常用命令（在仓库根目录执行）
 
 ```powershell
-# V5.0-L 主数据（117 × 30 = 3510 条，约 10–15 min）
+# V6.0 候选四库（3510+2430+270+60=6270 条；Windows 进程上限 61，建议 60）
+python -m src.v60.dataset.study all --workers 60
+
+# V6.0 物理自检/收敛/数据审计/检测器/配对消融/发布 manifest/MLP 诊断
+python -m src.v60.audit.verify --out results\v60_audit\physics_verify.json
+python -m src.v60.audit.convergence --out-dir results\v60_audit
+python -m src.v60.audit.audit_dataset --root data\v60_candidate\v60.0_candidate --expect-full --out results\v60_audit\dataset_audit.json
+python -m src.v60.audit.detector_v60 --library-dir data\v60_candidate\v60.0_candidate\v60_main --out results\v60_audit\detector
+python -m src.v60.audit.paired_ablation --out-dir results\v60_audit\paired_ablation --workers 60
+python -m src.v60.dataset.release --root data\v60_candidate\v60.0_candidate --copy-audit-from results\v60_audit
+python analysis\mlp_probe_v60.py --out-dir results\v60_audit\mlp
+python -m pytest src\v60\tests -q
+
+# V5.0-L 主数据（117 × 30 = 3510 条，约 10–15 min；冻结旧主线，仅重建用）
 python -m src.v50.dataset.bbd --out data\v50\v50_L_rom
 
 # V5.0-L 未见结构 A/B（60 条）

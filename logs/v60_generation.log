@@ -1,0 +1,91 @@
+V6 study role=main designs=117 tasks=3510 workers=60 seed=2026 scenario=default
+tasks 175/3510 35.8s
+tasks 350/3510 57.7s
+tasks 525/3510 80.3s
+tasks 700/3510 101.6s
+tasks 875/3510 123.9s
+tasks 1050/3510 144.2s
+tasks 1225/3510 166.5s
+tasks 1400/3510 189.0s
+tasks 1575/3510 211.1s
+tasks 1750/3510 233.1s
+tasks 1925/3510 255.4s
+tasks 2100/3510 278.0s
+tasks 2275/3510 297.6s
+tasks 2450/3510 320.1s
+tasks 2625/3510 340.7s
+tasks 2800/3510 362.4s
+tasks 2975/3510 384.4s
+tasks 3150/3510 406.6s
+tasks 3325/3510 427.1s
+tasks 3500/3510 448.3s
+tasks 3510/3510 449.8s
+done role=main accepted=3368 rejected=142 elapsed=456.9s -> data\v60_candidate\v60.0_candidate\v60_main
+V6 study role=unit designs=27 tasks=2430 workers=60 seed=2026 scenario=default
+tasks 121/2430 27.4s
+tasks 242/2430 43.8s
+tasks 363/2430 58.7s
+tasks 484/2430 73.8s
+tasks 605/2430 88.4s
+tasks 726/2430 103.3s
+tasks 847/2430 119.1s
+tasks 968/2430 135.0s
+tasks 1089/2430 151.5s
+tasks 1210/2430 167.1s
+tasks 1331/2430 184.5s
+tasks 1452/2430 201.2s
+tasks 1573/2430 217.2s
+tasks 1694/2430 233.8s
+tasks 1815/2430 249.6s
+tasks 1936/2430 264.8s
+tasks 2057/2430 280.9s
+tasks 2178/2430 297.6s
+tasks 2299/2430 312.5s
+tasks 2420/2430 328.4s
+tasks 2430/2430 329.7s
+done role=unit accepted=2400 rejected=30 elapsed=334.7s -> data\v60_candidate\v60.0_candidate\v60_unit
+V6 study role=repeat designs=9 tasks=270 workers=60 seed=2026 scenario=default
+tasks 13/270 14.3s
+tasks 26/270 14.9s
+tasks 39/270 15.1s
+tasks 52/270 16.2s
+tasks 65/270 21.1s
+tasks 78/270 22.4s
+tasks 91/270 22.7s
+tasks 104/270 23.4s
+tasks 117/270 24.4s
+tasks 130/270 29.3s
+tasks 143/270 30.3s
+tasks 156/270 31.0s
+tasks 169/270 31.5s
+tasks 182/270 36.3s
+tasks 195/270 37.1s
+tasks 208/270 38.2s
+tasks 221/270 38.9s
+tasks 234/270 39.7s
+tasks 247/270 44.2s
+tasks 260/270 44.6s
+tasks 270/270 45.6s
+done role=repeat accepted=270 rejected=0 elapsed=46.8s -> data\v60_candidate\v60.0_candidate\v60_repeat
+V6 study role=unseen designs=2 tasks=60 workers=60 seed=20261213 scenario=default
+tasks 3/60 14.0s
+tasks 6/60 14.1s
+tasks 9/60 14.7s
+tasks 12/60 15.0s
+tasks 15/60 15.2s
+tasks 18/60 15.3s
+tasks 21/60 15.4s
+tasks 24/60 15.5s
+tasks 27/60 15.6s
+tasks 30/60 15.6s
+tasks 33/60 15.7s
+tasks 36/60 16.2s
+tasks 39/60 16.4s
+tasks 42/60 16.8s
+tasks 45/60 17.0s
+tasks 48/60 17.0s
+tasks 51/60 17.2s
+tasks 54/60 17.4s
+tasks 57/60 17.6s
+tasks 60/60 17.7s
+done role=unseen accepted=60 rejected=0 elapsed=18.6s -> data\v60_candidate\v60.0_candidate\v60_unseen

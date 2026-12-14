@@ -1,0 +1,76 @@
+{
+  "release_id": "v60.0_candidate",
+  "generated_utc": "2026-12-14T15:15:02.928871+00:00",
+  "library_dir": "F:\\lyh\\noise dataset\\data\\v60_candidate\\v60.0_candidate\\v60_main",
+  "method": "Order-centred 5-bin local excess around BPF1 with sidebands +/-1X, +/-2X excluded; threshold=max(10log10(2), 99th percentile of training-fold paired no-aero control score). W1 is separate BPF +/-1.5% total energy; net tone excess is separate from W1.",
+  "n_runs": 3368,
+  "threshold_floor_dB": 3.010299956639812,
+  "primary_threshold_dB": 3.010299956639812,
+  "primary_metrics": {
+    "fold_type": "design_split",
+    "fold": "train->test",
+    "held_out": "split.test",
+    "n_train": 2245.0,
+    "n_test": 749.0,
+    "threshold_dB": 3.010299956639812,
+    "train_control_p99_dB": 2.0207533489974,
+    "train_control_fp_rate": 0.0,
+    "test_control_fp_rate": 0.0,
+    "test_observed_detect_rate": 0.7610146862483311,
+    "val_control_fp_rate": 0.00267379679144385,
+    "val_observed_detect_rate": 0.7941176470588235,
+    "train_observed_detect_rate": 0.7821826280623608,
+    "threshold_hit_floor": 1.0,
+    "note": "design-split threshold=99th percentile control score, floor 10log10(2); control spectra are paired V6 no-aero realizations"
+  },
+  "primary_injections": [
+    {
+      "fold_type": "design_split",
+      "fold": "train->test",
+      "snr_dB": 0.0,
+      "n": 749,
+      "hits": 373,
+      "hit_rate": 0.4979973297730307
+    },
+    {
+      "fold_type": "design_split",
+      "fold": "train->test",
+      "snr_dB": 6.0,
+      "n": 749,
+      "hits": 749,
+      "hit_rate": 1.0
+    },
+    {
+      "fold_type": "design_split",
+      "fold": "train->test",
+      "snr_dB": 12.0,
+      "n": 749,
+      "hits": 749,
+      "hit_rate": 1.0
+    },
+    {
+      "fold_type": "design_split",
+      "fold": "train->test",
+      "snr_dB": 20.0,
+      "n": 749,
+      "hits": 749,
+      "hit_rate": 1.0
+    }
+  ],
+  "n_fold_thresholds": 28,
+  "fold_threshold_summary": {
+    "min_dB": 3.010299956639812,
+    "max_dB": 3.010299956639812,
+    "median_dB": 3.010299956639812,
+    "test_control_fp_rate_min": 0.0,
+    "test_control_fp_rate_max": 0.003703703703703704,
+    "test_observed_detect_rate_min": 0.6338582677165354,
+    "test_observed_detect_rate_max": 0.8857566765578635
+  },
+  "note": "V6 thresholds are re-derived on V6 no-aero control spectra per fold; V5.1 fixed thresholds are not reused. Control false positives and injections are synthetic self-consistency diagnostics, not hardware detector validation. Observed spectra include V51 Lab instrument response/background and measurement variance.",
+  "limitations": [
+    "Paired control removes aerodynamic tones but retains mechanical rotor/motor tones and V6 broadband/measurement model.",
+    "This is a synthetic detector audit, not experimental success rate.",
+    "A/B/unseen libraries are not used to fit thresholds."
+  ]
+}

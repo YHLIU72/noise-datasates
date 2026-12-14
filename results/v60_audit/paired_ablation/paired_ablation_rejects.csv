@@ -1,0 +1,12 @@
+rejected,variant,design_id,cond_id,reason
+True,v6_workpoint_meanflow,I06_B2,4,exception:ValueError:wake deficit outside model range
+True,v6_full,I06_B2,5,exception:ValueError:wake deficit outside model range
+True,v6_source_centroid,I06_B2,5,exception:ValueError:wake deficit outside model range
+True,v6_path_decoupled_ports,I06_B2,5,exception:ValueError:wake deficit outside model range
+True,v6_workpoint_meanflow,I06_B2,5,exception:ValueError:wake deficit outside model range
+True,v6_no_panel_feedback,I06_B2,5,exception:ValueError:wake deficit outside model range
+True,v6_full,I06_B2,6,exception:ValueError:wake deficit outside model range
+True,v6_source_centroid,I06_B2,6,exception:ValueError:wake deficit outside model range
+True,v6_path_decoupled_ports,I06_B2,6,exception:ValueError:wake deficit outside model range
+True,v6_workpoint_meanflow,I06_B2,6,exception:ValueError:wake deficit outside model range
+True,v6_no_panel_feedback,I06_B2,6,exception:ValueError:wake deficit outside model range

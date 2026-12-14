@@ -1,0 +1,157 @@
+{
+  "release_id": "v60.0_candidate",
+  "model_version": "V6.0",
+  "data_origin": "physics_hybrid_synthetic",
+  "generated_utc": "2026-12-14T15:21:54.874149+00:00",
+  "case": "I13_B5/C2 deterministic seed 2026 latent realization",
+  "grid": {
+    "n_adaptive": 287,
+    "n_direct": 621,
+    "df_direct_Hz": 4.0,
+    "adaptive_design": "adaptive_1_72_octave_plus_4Hz_low",
+    "total_direct_dB": 44.07041370328905,
+    "total_adaptive_dB": 44.068522226818565,
+    "total_diff_dB": 0.0018914764704831555,
+    "max_iec26_band_diff_dB": 0.015635559575777336,
+    "peak_location_error_Hz": 4.0,
+    "peaks_direct": [
+      [
+        368.0,
+        -76.70909323276219
+      ],
+      [
+        572.0,
+        -72.21855199463069
+      ],
+      [
+        1032.0,
+        -75.99677791594584
+      ],
+      [
+        1148.0,
+        -78.08791254541036
+      ],
+      [
+        1708.0,
+        -87.92437510156037
+      ],
+      [
+        1996.0,
+        -93.06172791313371
+      ],
+      [
+        2260.0,
+        -90.10888582663029
+      ]
+    ],
+    "peaks_adaptive": [
+      [
+        368.0,
+        -76.70909323276219
+      ],
+      [
+        572.0,
+        -72.22780807955894
+      ],
+      [
+        1028.0,
+        -76.01031408708016
+      ],
+      [
+        1144.0,
+        -78.13119613455024
+      ],
+      [
+        1712.0,
+        -87.93032448816341
+      ],
+      [
+        1996.0,
+        -93.06367958409389
+      ],
+      [
+        2260.0,
+        -90.19947530863413
+      ]
+    ],
+    "time_direct_s": 9.240951299667358,
+    "time_adaptive_s": 5.583611488342285,
+    "pass_total": true,
+    "pass_band": true,
+    "pass_peak": true,
+    "tolerance": "total <0.2 dB; IEC26 band <0.5 dB; peak <=1 output bin (4 Hz)"
+  },
+  "modal": {
+    "cavity_default_margin": 3.0,
+    "cavity_increased_margin": 3.5999999999999996,
+    "cavity_default_modes": 1646,
+    "cavity_increased_modes": 2755,
+    "cavity_total_diff_dB": 0.14982741193758642,
+    "cavity_max_band_diff_dB": 1.7809566158186563,
+    "cavity_core_band_diff_200_2500_dB": 0.31950022304707204,
+    "cavity_low_band_note": "31.5-160 Hz nominal bands carry negligible absolute energy; their near-floor modal sensitivity dominates the all-band max, while 200-2500 Hz core bands converge <0.5 dB",
+    "cavity_pass": "True",
+    "duct_default_margin": 1.2,
+    "duct_increased_margin": 1.5,
+    "duct_default_modes": [
+      71,
+      86
+    ],
+    "duct_increased_modes": [
+      98,
+      120
+    ],
+    "duct_total_diff_dB": 0.007104592632956042,
+    "duct_max_band_diff_dB": 0.17827274526959513,
+    "duct_core_band_diff_200_2500_dB": 0.17827274526959513,
+    "duct_pass": "True",
+    "time_cavity_ref_s": 5.292694330215454,
+    "time_duct_ref_s": 5.137882709503174,
+    "tolerance": "cavity observable PSD total diff <0.2 dB and 200-2500 core band diff <0.5 dB; duct 200-2500 max band diff <0.5 dB"
+  },
+  "dipole": {
+    "rows": [
+      {
+        "d_m": 0.004,
+        "rel_error_vs_d1e5": 0.010494313913455029
+      },
+      {
+        "d_m": 0.002,
+        "rel_error_vs_d1e5": 0.0026297516048056067
+      },
+      {
+        "d_m": 0.001,
+        "rel_error_vs_d1e5": 0.0006577780077133187
+      },
+      {
+        "d_m": 0.0005,
+        "rel_error_vs_d1e5": 0.0001644195045591808
+      },
+      {
+        "d_m": 0.00025,
+        "rel_error_vs_d1e5": 4.105705132616331e-05
+      }
+    ],
+    "d_default_m": 0.001,
+    "default_error": 0.0006577780077133187,
+    "monotone": true,
+    "tolerance": "d=1mm error <1e-3 and monotone decrease"
+  },
+  "csd": {
+    "analytic_single_patch_rel_error": 2.5324944648162354e-16,
+    "csd_hermitian_rel_error": 0.0,
+    "csd_min_eigenvalue": 2.2525736544267823e-13,
+    "csd_max_abs": 4.631882217252889e-13,
+    "tolerance": "analytic line integral <1e-9; CSD Hermitian/PSD",
+    "pass_analytic": "True",
+    "pass_hermitian": true,
+    "pass_psd": true
+  },
+  "elapsed_s": 42.82,
+  "all_passed": true,
+  "limitations": [
+    "Convergence is numerical self-consistency of the reduced-order model, not hardware accuracy.",
+    "2.5-10 kHz statistical extension is not a deterministic modal convergence claim.",
+    "Cavity/duct modal convergence is demonstrated for one representative design/condition; global variance is estimated by dataset screening and model-form flags."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "release_id": "v60.0_candidate",
+  "model_version": "V6.0",
+  "data_origin": "physics_hybrid_synthetic",
+  "generated_utc": "2026-12-14T15:24:54.557743+00:00",
+  "designs": [
+    "I13_B1",
+    "I13_B2",
+    "I13_B3",
+    "I05_B2",
+    "I06_B2"
+  ],
+  "conditions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "variants": {
+    "v6_full": {},
+    "v6_source_centroid": {
+      "corcos_area_integral": false
+    },
+    "v6_path_decoupled_ports": {
+      "multiport_cavity": false
+    },
+    "v6_workpoint_meanflow": {
+      "force_meanflow": true
+    },
+    "v6_no_panel_feedback": {
+      "panel_feedback": false
+    }
+  },
+  "n_tasks": 150,
+  "n_accepted": 139,
+  "n_rejected": 11,
+  "summary_file": "paired_summary.csv",
+  "runs_file": "paired_ablation_runs.csv",
+  "gap_beta_sweep_file": "paired_sweep_gap_beta.csv",
+  "v51_reference_file": "v51_reference.csv",
+  "path_transfer_file": "path_transfer_H.csv",
+  "coherence_csd_file": "coherence_csd.csv",
+  "speed_sweep_file": "speed_sweep.csv",
+  "speed_sweep_summary": {
+    "design_id": "I13_B2",
+    "voltage_min_V": 4.0,
+    "voltage_max_V": 13.5,
+    "n_grid": 24,
+    "n_accepted": 24,
+    "n_rejected": 0,
+    "rpm_range": [
+      1083.8240995004721,
+      3039.0244708316923
+    ],
+    "bpf_range_Hz": [
+      686.4219296836324,
+      1924.715498193405
+    ],
+    "note": "Closed-loop voltage sweep on representative I13_B2; BPF passes through cavity/panel modal regions; all points retained, no monotonicity filtering."
+  },
+  "blower_oaspl_nonmonotonic_steps": 0,
+  "note": "Paired feature ablations are computed on identical nominal design/condition/unit/seed realizations. v6_full is the reference for mechanism deltas; V5.1 frozen metrics are joined separately by the same pairing keys. Source/path/workpoint/panel ablations are single-mechanism simplifications relative to full V6, not a full V5.1 hybrid solver. Three structural-control variants (fixed local flow, fixed RPM re-solve Q, same-voltage closed loop) are represented by closed-loop gap/beta sweeps; fixed-RPM/fixed-flow full re-solves remain explicitly outside this candidate run and are not claimed.",
+  "limitations": [
+    "Ablations are synthetic numerical self-consistency diagnostics, not hardware validation.",
+    "Fixed-RPM re-solve Q and fixed-local-flow controlled modes are not separately solved here; gap/beta/gap-speed sweeps use the full closed-loop V6 under identical voltage conditions.",
+    "Speed sweep retains non-monotonic points; no monotonic screening is applied."
+  ],
+  "elapsed_s": 78.7
+}

@@ -1,12 +1,22 @@
 # 汽车 HVAC 鼓风机噪声：V4.1 物理降阶模型、BBD 数据集与实测曲线读数
 
-本仓库是鼓风机气动噪声研究的工作仓库。当前数据主线为 **V5.0-L 多物理场降阶模型 + BBD 设计数据集（`src/v50` + `data/v50`）**（117 个配置 × 30 个工况 = 3510 条窄带谱记录，另有 A/B 60 条）；**V4.1 已冻结为对照**（`src/v41` + `data/v41`）。仓库同时保留公开实测试验的曲线数字化读数、早期 v4.0–v4.3 版本与审计材料。
+本仓库是鼓风机气动噪声研究的工作仓库。**当前新增候选主线为 V6.0（`src/v60` + `data/v60_candidate/v60.0_candidate/`，物理耦合降阶候选 `L_rom_candidate`）**；同时保留 **V5.1**（`src/v51` + `data/v51/`，只读冻结基准）与 **V5.0-L**（`src/v50` + `data/v50`）及 **V4.1 冻结对照**（`src/v41` + `data/v41`）。V6 尚未做外部实验/CFD/FEA 确认，绝不可表述为实测或已验证高保真数据。
 
 > **数据来源声明（请务必区分）**
+> - `data/v60_candidate/v60.0_candidate/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom_candidate` / `calibration_status=uncalibrated_closure_priors` / `external_validation_status=not_externally_validated`：V6.0 耦合降阶候选合成，**不是实测、不是 CFD/FEA、不是录音，绝对声级未标定，仅 ≤2.5 kHz 为确定性模态解，2.5–10 kHz 为未验证统计延拓，>10 kHz 未解析**。
 > - `data/v50/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom`：V5.0 多物理场降阶合成，**不是实测、不是 CFD/FEA、不是录音**。
 > - `data/v41/`、`data/v40/`、`data/legacy/` 下全部记录标记为 `physics_synthetic`：未标定物理降阶模型，**不是实测、不是 CFD/FEA、也不是时域录音**。
-> - 本仓库唯一的实测量是 `grigg_fig5b.csv`，即 Grigg 等公开论文图 5(b) 曲线的数字化读数（真实台架试验，见第 5 节）。
+> - 本仓库唯一的实测量是 `grigg_fig5b.csv`，即 Grigg 等公开论文图 5(b) 曲线的数字化读数（真实台架试验，见第 5 节）；它未用于拟合 V6 声源幅值。
 > - 任何对外使用都应保留上述区分，不可把生成数据表述为实测或高保真 CFD/FEA 数据。
+
+## V6.0 候选（新增，见 [V6 实施与审查](docs/25_v60_implementation_and_review.md)）
+
+- 代码：`src/v60/`（说明见 [src/v60/README.md](src/v60/README.md)）；V5.1 源码与 `data/v51/` 未改动。
+- 输出：`data/v60_candidate/v60.0_candidate/{v60_main,v60_unit,v60_repeat,v60_unseen}`，目标规模 3510 + 2430 + 270 + 60 = **6270** 个任务；实生成 **6098 accepted + 172 rejected**（main 3368/142、unit 2400/30、repeat 270/0、unseen 60/0；拒绝全部为尾迹亏损模型域 guard `wake deficit outside model range`，显式保存在各库 `rejects.csv`，不静默裁剪）；`manifest.json`、`geometry/` 与 `audit/` 同目录。
+- 关键物理：12 扇区周向集流器–径向条带–风机系统–有刷直流电机/热闭环（含显式 mean-flow fallback 标记）、统一全局坐标 GeometryGraph 与有限面积/偶极投影、多模态腔体 Green + 多模态风道节点网络、增量声阻 `d(dp)/dQ`、双向简支板声固反馈、分布式 Goody+Corcos 有限面积 CSD 与尾迹纯音、虚拟时域 Welch 测量（复用 V5.1 仪器/背景/传感链路）及无气动配对控制谱。
+- 有效性：`validity_mask.npy` 逐频带标记确定性/统计延拓/未解析，并标记附面层筛查、自适应插值、模型形式未验证与能量筛查；fallback/stall 显式入行与掩码。
+- 审计：`results/v60_audit/`（数值/解析 59 项验证、网格/模态收敛、数据集审计、V6 控制谱 BPF fold 阈值检测器、配对消融与转速扫频、MLP 诊断）。
+- 声明：**候选数据集，不是实测、不是 CFD/FEA，未外部验证，绝对声级不可辨识**；MLP 指标仅诊断、不作放行门槛。
 
 ## 0. V5.0-L 新增（当前数据主线）
 

@@ -1,0 +1,81 @@
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+F:\lyh\noise dataset\analysis\mlp_probe_v60.py:75: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  M = M.assign(_mode=mode, _intake=intake)
+wrote results\v60_audit\mlp\mlp_probe_v60.json
