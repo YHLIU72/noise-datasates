@@ -1,0 +1,135 @@
+{
+  "generated_utc": "2026-12-19T05:17:54.073019+00:00",
+  "P0_01_csd": {
+    "fix": "S_pp = H^T S_qq H* (einsum H, S, H.conj()); legacy H^H S H kept only behind flags.legacy_v60_csd=True for ablation",
+    "rank_one_test": "H=(1,i), q=(1,i): corrected=0, legacy=4 (verify.py check v7_csd_rank_one_counterexample_zero)",
+    "complex_random_test": "relative |corrected-legacy| differs from legacy (verify.py)",
+    "current_dataset_impact": "0 dB: all broadband source patches in the current horizontal layout share the same streamwise x, so S_qq is real symmetric and H^T S H* = H^H S H exactly; convective streamwise phase activates only for chordwise-separated patches",
+    "verify_checks": [
+      {
+        "check": "corcos_csd_hermitian",
+        "ok": true,
+        "metric": 0.0,
+        "tolerance": "<1e-12",
+        "detail": "signed convective phase gives Hermitian CSD"
+      },
+      {
+        "check": "corcos_csd_positive_semidefinite",
+        "ok": true,
+        "metric": 2.2525736544267823e-13,
+        "tolerance": ">=-1e-9*4.63e-13",
+        "detail": ""
+      },
+      {
+        "check": "force_csd_to_volume_injection_psd",
+        "ok": true,
+        "metric": 6.310889708197331e-15,
+        "tolerance": ">=-1e-8*scale",
+        "detail": "multipoles q=F/(i*omega*rho*d)"
+      },
+      {
+        "check": "broadband_source_csd_hermitian_psd",
+        "ok": true,
+        "metric": 0.0,
+        "tolerance": "Hermitian & PSD(tol 2e-5)",
+        "detail": "includes independently coherent TE blocks and diagonal local sources"
+      },
+      {
+        "check": "v7_csd_rank_one_counterexample_zero",
+        "ok": true,
+        "metric": 0.0,
+        "tolerance": "corrected=0; legacy=4",
+        "detail": "legacy=4"
+      },
+      {
+        "check": "v7_csd_complex_hermitian_differs_from_legacy",
+        "ok": true,
+        "metric": 0.5030320085242673,
+        "tolerance": ">1e-3 relative",
+        "detail": "corrected=16.8183; legacy=25.2784"
+      },
+      {
+        "check": "v7_current_patch_csd_real_symmetric_impact_zero",
+        "ok": true,
+        "metric": 0.0,
+        "tolerance": "<1e-10 relative (S real symmetric)",
+        "detail": "max |Im S|=0.000e+00; note: current patches vary only in z so convective x phase is inactive"
+      }
+    ]
+  },
+  "P0_02_wake": {
+    "fix": "momentum-conserving attached Gaussian wake with theta_w=2*theta_te, w0=4*theta_te, eddy viscosity nu_eff=nu+0.01*Ue*delta; attached branch guard raises instead of clipping",
+    "verification": [
+      {
+        "check": "v7_wake_momentum_residual_and_infeasible_guard",
+        "ok": true,
+        "metric": 2.3303134097399336e-16,
+        "tolerance": "<1e-8 relative; infeasible branch raises/no clip",
+        "detail": "feasible=True; a_max=0.2146; theta_w=0.25*delta two-sided"
+      }
+    ],
+    "v6_reject_designs": "see v6_v7_parent_status_crosstab.csv and v6_v7_design_comparison.csv; V6 rejected 172 tasks explicitly (all wake deficit outside model range)"
+  },
+  "P0_03_regime": {
+    "routing": "Goody used only for turbulent_zpg (Re_theta>=500, |beta|<0.5); APG-attached uses Goody shape tagged unvalidated; transitional/laminar/separated use pressure_shape proxy tagged unvalidated",
+    "dataset_result": "see v7_library_summary.json goody_domain_fraction_nonzero_n and separated_fraction quantiles; current V5.1 radial profiles yield mostly separated/APG strips, so Goody domain is rarely or never entered and mask bit 8 is set",
+    "verification": [
+      {
+        "check": "v7_bl_regime_routing_goody_only_zpg",
+        "ok": true,
+        "metric": 0.0,
+        "tolerance": "tags goody_zpg / APG-shape / separated proxy / legacy",
+        "detail": "dominant=separated_unresolved; tags=goody_zpg|goody_shape_apg_scenario_unvalidated|pressure_shape_proxy_separated_unresolved_unvalidated|goody_legacy_unrouted"
+      }
+    ]
+  },
+  "P0_04_energy": {
+    "scope": "explicit broadband 20-2500 Hz ledger; tones/mechanical/HF carried as explicit UNKNOWN/INCOMPLETE statuses",
+    "status_policy": {
+      "det_bb": "PASS_BALANCE_AND_PASSIVE_BOUNDS only when audit and passive bounds pass",
+      "tone": "INPUT_POWER_ACCOUNTED_RADIATION_UNKNOWN",
+      "mechanical": "INPUT_POWER_ACCOUNTED_AVAILABLE_WORK_UNKNOWN",
+      "hf": "UNKNOWN_HF",
+      "full": "INCOMPLETE_UNKNOWN_HF_TONE_RADIATION"
+    },
+    "verification": [
+      {
+        "check": "independent_sources_energy_additive",
+        "ok": true,
+        "metric": 0.0,
+        "tolerance": "==0",
+        "detail": ""
+      },
+      {
+        "check": "welch_offbin_tone_energy_conserved",
+        "ok": true,
+        "metric": 6.123479412613417e-14,
+        "tolerance": "<0.3 dB",
+        "detail": "Hann window leakage conserves total mean-square"
+      },
+      {
+        "check": "v7_energy_ledger_balanced_and_unknowns_explicit",
+        "ok": true,
+        "metric": 0.0,
+        "tolerance": "det BB PASS + tone/mech/HF UNKNOWN + full INCOMPLETE",
+        "detail": "det=PASS_BALANCE_AND_PASSIVE_BOUNDS; full=INCOMPLETE_UNKNOWN_HF_TONE_RADIATION; E_in=2.901e-05 W"
+      },
+      {
+        "check": "v7_power_audit_unknown_never_pass",
+        "ok": true,
+        "metric": "UNKNOWN/FAIL/PASS",
+        "tolerance": "semantics",
+        "detail": "missing component never PASS"
+      }
+    ]
+  },
+  "P0_05_ml": {
+    "status": "see results/v70_audit/mlp (benchmark_v70_grouped.py + pca_oracle_v70.py); diagnostic only, never used for physics tuning"
+  },
+  "E4_appendix_selftests": {
+    "v60_review_math": "PASS (tools/v60_review_math.py)",
+    "patch_v60_psd_dry_run": "matched 1+2 expected replacements in src/v60/coupling/solve.py; V6 frozen tree not modified",
+    "audit_v60_release": "ran on normalized hardlink shadow view; V6 rejects.csv lacked unit_id/replicate_id keys; V7 writes both plus parent_task_key/reason_class/traceback",
+    "geometry_contract": "SCHEMA_PASS_NOT_GEOMETRIC_VALIDATION"
+  }
+}

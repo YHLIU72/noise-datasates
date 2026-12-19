@@ -1,0 +1,24 @@
+paired ablation: 5 designs x 6 conds x 11 variants = 330 tasks
+  ablation tasks 25/330
+  ablation tasks 50/330
+  ablation tasks 75/330
+  ablation tasks 100/330
+  ablation tasks 125/330
+  ablation tasks 150/330
+  ablation tasks 175/330
+  ablation tasks 200/330
+  ablation tasks 225/330
+  ablation tasks 250/330
+  ablation tasks 275/330
+  ablation tasks 300/330
+  ablation tasks 325/330
+  ablation tasks 330/330
+  ablation tasks 24/24
+{
+  "n_tasks": 330,
+  "n_accepted": 328,
+  "n_rejected": 2,
+  "blower_oaspl_nonmonotonic_steps": 0,
+  "elapsed_s": 181.4
+}
+note: rejected paired runs are saved in paired_ablation_rejects.csv; wake-deficit domain guard is documented, not silently clipped.

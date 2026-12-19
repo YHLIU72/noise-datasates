@@ -1,0 +1,17 @@
+{
+  "design_id": "I13_B2",
+  "voltage_min_V": 4.0,
+  "voltage_max_V": 13.5,
+  "n_grid": 24,
+  "n_accepted": 24,
+  "n_rejected": 0,
+  "rpm_range": [
+    1083.8240995004721,
+    3039.0244708316923
+  ],
+  "bpf_range_Hz": [
+    686.4219296836324,
+    1924.715498193405
+  ],
+  "note": "Closed-loop voltage sweep on representative I13_B2; BPF passes through cavity/panel modal regions; all points retained, no monotonicity filtering."
+}

@@ -1,0 +1,3 @@
+rejected,variant,design_id,cond_id,reason
+True,v7_legacy_wake,I06_B2,5,exception:ValueError:wake deficit outside model range
+True,v7_legacy_wake,I06_B2,6,exception:ValueError:wake deficit outside model range

@@ -1,0 +1,353 @@
+{
+  "n_tasks": 24,
+  "n_accepted": 24,
+  "n_rejected": 0,
+  "coverage": {
+    "gap_levels": [
+      0.04,
+      0.06,
+      0.08
+    ],
+    "beta_levels": [
+      150.0,
+      157.0,
+      164.0
+    ],
+    "b2_levels": [
+      60.0,
+      65.0,
+      70.0
+    ],
+    "evap_levels": [
+      35.0,
+      47.5,
+      60.0
+    ],
+    "cond_groups": [
+      "C1_VENT_REC_COLD",
+      "C2_VENT_FRE_COLD",
+      "C3_FOOT_REC_COLD",
+      "C4_DEF_FRE_HOT",
+      "C5_VENT_REC_HOT"
+    ],
+    "blower_levels": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8
+    ],
+    "n_fallback": 1
+  },
+  "max_grid_total_diff_dB": 0.002219130111576817,
+  "max_grid_band_diff_dB": 0.05811833304701963,
+  "max_grid_peak_main_error_Hz": 4.0,
+  "max_grid_peak_top10_error_Hz": 160.0,
+  "n_grid_peak_main_pass": 24,
+  "max_cavity_total_diff_dB": 0.4587188376139295,
+  "max_cavity_core_band_diff_dB": 1.0194053666985212,
+  "max_duct_total_diff_dB": 0.1202939294311065,
+  "max_duct_core_band_diff_dB": 0.6541831446496325,
+  "n_grid_pass": 24,
+  "n_cavity_pass": 16,
+  "n_duct_pass": 23,
+  "per_band_summary": {
+    "25": {
+      "max_abs_grid_diff_dB": 4.618527782440651e-14,
+      "max_abs_cavity_margin_diff_dB": 5.429198527502621,
+      "max_abs_duct_margin_diff_dB": 0.4057094777405439,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "31.5": {
+      "max_abs_grid_diff_dB": 3.197442310920451e-14,
+      "max_abs_cavity_margin_diff_dB": 6.435672371138388,
+      "max_abs_duct_margin_diff_dB": 0.3963701509357449,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "40": {
+      "max_abs_grid_diff_dB": 4.263256414560601e-14,
+      "max_abs_cavity_margin_diff_dB": 6.468552539753794,
+      "max_abs_duct_margin_diff_dB": 0.6172362232988036,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": false
+    },
+    "50": {
+      "max_abs_grid_diff_dB": 2.842170943040401e-14,
+      "max_abs_cavity_margin_diff_dB": 5.172073350479103,
+      "max_abs_duct_margin_diff_dB": 0.46540055351509935,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "63": {
+      "max_abs_grid_diff_dB": 7.105427357601002e-15,
+      "max_abs_cavity_margin_diff_dB": 3.519276002156076,
+      "max_abs_duct_margin_diff_dB": 0.38544820776168365,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "80": {
+      "max_abs_grid_diff_dB": 2.1316282072803006e-14,
+      "max_abs_cavity_margin_diff_dB": 2.331862024794468,
+      "max_abs_duct_margin_diff_dB": 0.18502434891673403,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "100": {
+      "max_abs_grid_diff_dB": 2.1316282072803006e-14,
+      "max_abs_cavity_margin_diff_dB": 4.014935884413397,
+      "max_abs_duct_margin_diff_dB": 0.21939270556682544,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "125": {
+      "max_abs_grid_diff_dB": 1.7763568394002505e-14,
+      "max_abs_cavity_margin_diff_dB": 4.160613046760808,
+      "max_abs_duct_margin_diff_dB": 0.5533121072840714,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": false
+    },
+    "160": {
+      "max_abs_grid_diff_dB": 2.1316282072803006e-14,
+      "max_abs_cavity_margin_diff_dB": 1.4293901296004563,
+      "max_abs_duct_margin_diff_dB": 0.6655132078022064,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": false
+    },
+    "200": {
+      "max_abs_grid_diff_dB": 2.1316282072803006e-14,
+      "max_abs_cavity_margin_diff_dB": 0.829494387496652,
+      "max_abs_duct_margin_diff_dB": 0.4205812277428933,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "250": {
+      "max_abs_grid_diff_dB": 1.4210854715202004e-14,
+      "max_abs_cavity_margin_diff_dB": 0.6978607311221836,
+      "max_abs_duct_margin_diff_dB": 0.21396102061604694,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "315": {
+      "max_abs_grid_diff_dB": 7.105427357601002e-15,
+      "max_abs_cavity_margin_diff_dB": 0.7919208865214529,
+      "max_abs_duct_margin_diff_dB": 0.23999149718896007,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "400": {
+      "max_abs_grid_diff_dB": 0.0006531547129711157,
+      "max_abs_cavity_margin_diff_dB": 1.0194053666985212,
+      "max_abs_duct_margin_diff_dB": 0.04202824930965221,
+      "grid_pass": true,
+      "cavity_margin_pass": false,
+      "duct_margin_pass": true
+    },
+    "500": {
+      "max_abs_grid_diff_dB": 0.008161701034481439,
+      "max_abs_cavity_margin_diff_dB": 0.39512707130910485,
+      "max_abs_duct_margin_diff_dB": 0.057850682940397746,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "630": {
+      "max_abs_grid_diff_dB": 0.010075039094367355,
+      "max_abs_cavity_margin_diff_dB": 0.2239516704528448,
+      "max_abs_duct_margin_diff_dB": 0.1169260839006192,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "800": {
+      "max_abs_grid_diff_dB": 0.0025268356408574277,
+      "max_abs_cavity_margin_diff_dB": 0.14976937186834505,
+      "max_abs_duct_margin_diff_dB": 0.20754312347425596,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "1000": {
+      "max_abs_grid_diff_dB": 0.01696553368286402,
+      "max_abs_cavity_margin_diff_dB": 0.04097471767865102,
+      "max_abs_duct_margin_diff_dB": 0.06395832134979429,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "1250": {
+      "max_abs_grid_diff_dB": 0.017695529162722323,
+      "max_abs_cavity_margin_diff_dB": 0.04532869290871133,
+      "max_abs_duct_margin_diff_dB": 0.187329677396594,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "1600": {
+      "max_abs_grid_diff_dB": 0.028006663510367957,
+      "max_abs_cavity_margin_diff_dB": 0.053974609398487416,
+      "max_abs_duct_margin_diff_dB": 0.060055908144647674,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "2000": {
+      "max_abs_grid_diff_dB": 0.05811833304701963,
+      "max_abs_cavity_margin_diff_dB": 0.07951181170745514,
+      "max_abs_duct_margin_diff_dB": 0.30848070569156505,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "2500": {
+      "max_abs_grid_diff_dB": 0.04419996644906732,
+      "max_abs_cavity_margin_diff_dB": 0.20232319999756498,
+      "max_abs_duct_margin_diff_dB": 0.6541831446496325,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": false
+    }
+  },
+  "bands_with_all_three_pass": [
+    "500",
+    "630",
+    "800",
+    "1000",
+    "1250",
+    "1600",
+    "2000"
+  ],
+  "failing_tasks": [
+    {
+      "design_id": "I05_B1",
+      "cond_id": 1,
+      "grid_pass": true,
+      "cavity_pass": true,
+      "duct_pass": false,
+      "cavity_total_diff_dB": 0.02402223523412772,
+      "cavity_core_band_diff_dB": 0.4265252126797918,
+      "duct_core_band_diff_dB": 0.6541831446496325,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 12.0
+    },
+    {
+      "design_id": "I05_B1",
+      "cond_id": 6,
+      "grid_pass": true,
+      "cavity_pass": false,
+      "duct_pass": true,
+      "cavity_total_diff_dB": 0.4587188376139295,
+      "cavity_core_band_diff_dB": 1.0194053666985212,
+      "duct_core_band_diff_dB": 0.39006407535335086,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 8.0
+    },
+    {
+      "design_id": "I08_B7",
+      "cond_id": 13,
+      "grid_pass": true,
+      "cavity_pass": false,
+      "duct_pass": true,
+      "cavity_total_diff_dB": 0.20535880967161546,
+      "cavity_core_band_diff_dB": 0.2554168770165326,
+      "duct_core_band_diff_dB": 0.19696455239146715,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 112.0
+    },
+    {
+      "design_id": "I01_B8",
+      "cond_id": 30,
+      "grid_pass": true,
+      "cavity_pass": false,
+      "duct_pass": true,
+      "cavity_total_diff_dB": 0.20251482307661206,
+      "cavity_core_band_diff_dB": 0.6048713696810637,
+      "duct_core_band_diff_dB": 0.19959324524355537,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 8.0
+    },
+    {
+      "design_id": "I10_B2",
+      "cond_id": 2,
+      "grid_pass": true,
+      "cavity_pass": false,
+      "duct_pass": true,
+      "cavity_total_diff_dB": 0.23366837850375077,
+      "cavity_core_band_diff_dB": 0.4164108145271399,
+      "duct_core_band_diff_dB": 0.4630717515069982,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 160.0
+    },
+    {
+      "design_id": "I10_B2",
+      "cond_id": 5,
+      "grid_pass": true,
+      "cavity_pass": false,
+      "duct_pass": true,
+      "cavity_total_diff_dB": 0.21241246135400615,
+      "cavity_core_band_diff_dB": 0.6075641121150142,
+      "duct_core_band_diff_dB": 0.30585421273197255,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 8.0
+    },
+    {
+      "design_id": "I06_B5",
+      "cond_id": 20,
+      "grid_pass": true,
+      "cavity_pass": false,
+      "duct_pass": true,
+      "cavity_total_diff_dB": 0.17398729080496622,
+      "cavity_core_band_diff_dB": 0.7919208865214529,
+      "duct_core_band_diff_dB": 0.330062419681056,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 8.0
+    },
+    {
+      "design_id": "I06_B5",
+      "cond_id": 23,
+      "grid_pass": true,
+      "cavity_pass": false,
+      "duct_pass": true,
+      "cavity_total_diff_dB": 0.13675819266848777,
+      "cavity_core_band_diff_dB": 0.829494387496652,
+      "duct_core_band_diff_dB": 0.4205812277428933,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 8.0
+    },
+    {
+      "design_id": "I08_B9",
+      "cond_id": 18,
+      "grid_pass": true,
+      "cavity_pass": false,
+      "duct_pass": true,
+      "cavity_total_diff_dB": 0.22152699669632625,
+      "cavity_core_band_diff_dB": 0.31758736266851884,
+      "duct_core_band_diff_dB": 0.16833734303515513,
+      "grid_peak_main_error_Hz": 0.0,
+      "grid_peak_top10_error_Hz": 104.0
+    }
+  ],
+  "all_passed": false,
+  "tolerance": "grid total <0.2 dB, 26-band <0.5 dB, peak <=1 output bin; cavity margin +20% total <0.2 dB and core 200-2500 band <0.5 dB; duct margin 1.2->1.5 total <0.5 dB and core band <0.5 dB",
+  "not_covered_here": [
+    "12->24->48 circumferential sector refinement is not available because the collector closure is fixed at 12 sectors; sector-resolved vs single-sector is tested separately.",
+    "The cavity modal-truncation comparison uses default margin 3.6 vs +20% (4.32). Failures are reported honestly, not hidden; the slow-converging term is the boundary/self block of the modal cavity Green function (port/panel diagonal and dipole source self-impedance), which is the known singularity of a truncated Neumann-box modal sum. Static/Ewald singularity subtraction was diagnosed but not implemented in V7; see CHANGELOG_V70.md P2-02 remaining defect.",
+    "6->12->24 strip and chordwise patch refinements are not part of this 24-task grid; kernel patch-refinement invariance is in verify.py.",
+    "Dipole distance and time-record duration/seed convergence are reported separately in convergence.json and tests."
+  ],
+  "elapsed_s": 145.29
+}

@@ -1,0 +1,17 @@
+parameter,value,unit,status,source_id,note
+cavity_dims_m,0.4;0.3129904996781145;0.26,m,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),rectangular box air-domain hypothesis; CAD fluid domain unresolved
+cavity_air_volume_m3,0.03255101196652391,m3,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),box volume = product dims; volume_definition=fluid_domain hypothesis
+cavity_wetted_area_m2,0.6211474595751112,m2,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),box surface area
+inlet_duct_area_m2,0.02,m2,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),inlet_wh product
+inlet_duct_perimeter_m,0.5773502691896257,m,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),rectangle perimeter
+outlet_duct_area_m2,0.0204,m2,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),outlet_wh product
+outlet_duct_perimeter_m,0.5830951894845301,m,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),rectangle perimeter
+inlet_reduced_length_m,0.19999999999999998,m,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),inlet_len+filter.length+inlet_mouth_len from network path
+outlet_reduced_length_m,0.3891363636363636,m,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),outlet_len+evap.length+outlet_mouth_len; branches lumped
+filter_gross_area_m2,0.045000000000000005,m2,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),core_filter.area_m2
+evaporator_gross_area_m2,0.05,m2,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),core_evap.area_m2
+panel_plate_a_b_m,0.2782137774916573;0.208660333118743,m,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),equivalent simply-supported panel; not a flow port
+microphone_position_xy_m,"0.0;0.0;1.0 (spherical baffled reference r=1 m, theta=0)",m,reference_prior,V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform),exterior single baffled microphone (see platform manifest)
+cad_closed_air_domain,UNKNOWN,n/a,unresolved,geometry_structure/README.md + geometry_structure.json @ git 4e2f0a9 (CAD solids/structure report; no closed air domain extracted),CAD solids only; no fluid domain extraction
+cad_wetted_area_real,UNKNOWN,n/a,unresolved,geometry_structure/README.md + geometry_structure.json @ git 4e2f0a9 (CAD solids/structure report; no closed air domain extracted),requires CAD defeaturing/fluid volume extraction not available
+cad_duct_3d_sections,UNKNOWN,n/a,unresolved,geometry_structure/README.md + geometry_structure.json @ git 4e2f0a9 (CAD solids/structure report; no closed air domain extracted),3D bends/y-junction unresolved

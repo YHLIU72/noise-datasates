@@ -1,15 +1,25 @@
 # 汽车 HVAC 鼓风机噪声：V4.1 物理降阶模型、BBD 数据集与实测曲线读数
 
-本仓库是鼓风机气动噪声研究的工作仓库。**当前新增候选主线为 V6.0（`src/v60` + `data/v60_candidate/v60.0_candidate/`，物理耦合降阶候选 `L_rom_candidate`）**；同时保留 **V5.1**（`src/v51` + `data/v51/`，只读冻结基准）与 **V5.0-L**（`src/v50` + `data/v50`）及 **V4.1 冻结对照**（`src/v41` + `data/v41`）。V6 尚未做外部实验/CFD/FEA 确认，绝不可表述为实测或已验证高保真数据。
+本仓库是鼓风机气动噪声研究的工作仓库。**当前新增候选主线为 V7.0（`src/v70` + `data/v70_candidate/v70.0_candidate/`，按 V6 独立审查修正的耦合降阶候选 `L_rom_candidate`；见 [V7 实施与验收](docs/27_v60_review_and_v70_implementation.md) 与 [CHANGELOG_V70](CHANGELOG_V70.md)）**；**V6.0**（`src/v60` + `data/v60_candidate/v60.0_candidate/`，tag `dataset-v6.0-candidate`）已冻结保留；同时保留 **V5.1**（`src/v51` + `data/v51/`，只读冻结基准）与 **V5.0-L**（`src/v50` + `data/v50`）及 **V4.1 冻结对照**（`src/v41` + `data/v41`）。V7/V6 均未做外部实验/CFD/FEA 确认，绝不可表述为实测或已验证高保真数据。
 
 > **数据来源声明（请务必区分）**
+> - `data/v70_candidate/v70.0_candidate/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom_candidate` / `calibration_status=uncalibrated_closure_priors` / `external_validation_status=not_externally_validated`：V7.0 为按 V6 独立审查修正的耦合降阶候选合成（**不是实测、不是 CFD/FEA、不是录音，绝对声级未标定**）。V7 的确定性模态频带（≤2.5 kHz）**未通过全部分层模态截断收敛认证**（24 任务：网格 24/24、腔体 16/24、风道 23/24；失败逐任务/逐频带公开，见 `results/v70_audit/convergence.json`）；仅 500–2000 Hz 的 7 个标称带在 24 任务上同时通过三项容差（仍非外部精度认证）；2.5–10 kHz 为未验证统计延拓，>10 kHz 未解析；V5.1 径向条带在 V7 判据下全部为分离/未解 regime，Goody 几乎不进域，TE 宽带为带 `unvalidated` 标签的代理；几何为先验（CAD 流体域 `unresolved`）。
 > - `data/v60_candidate/v60.0_candidate/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom_candidate` / `calibration_status=uncalibrated_closure_priors` / `external_validation_status=not_externally_validated`：V6.0 耦合降阶候选合成，**不是实测、不是 CFD/FEA、不是录音，绝对声级未标定，仅 ≤2.5 kHz 为确定性模态解，2.5–10 kHz 为未验证统计延拓，>10 kHz 未解析**。
 > - `data/v50/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom`：V5.0 多物理场降阶合成，**不是实测、不是 CFD/FEA、不是录音**。
 > - `data/v41/`、`data/v40/`、`data/legacy/` 下全部记录标记为 `physics_synthetic`：未标定物理降阶模型，**不是实测、不是 CFD/FEA、也不是时域录音**。
 > - 本仓库唯一的实测量是 `grigg_fig5b.csv`，即 Grigg 等公开论文图 5(b) 曲线的数字化读数（真实台架试验，见第 5 节）；它未用于拟合 V6 声源幅值。
 > - 任何对外使用都应保留上述区分，不可把生成数据表述为实测或高保真 CFD/FEA 数据。
 
-## V6.0 候选（新增，见 [V6 实施与审查](docs/25_v60_implementation_and_review.md)）
+## V7.0 审查修正候选（当前候选主线；见 [V7 实施与验收](docs/27_v60_review_and_v70_implementation.md) 与 [CHANGELOG_V70](CHANGELOG_V70.md)）
+
+- 代码：`src/v70/`（[src/v70/README.md](src/v70/README.md)）；V5.1 与 V6.0 源码/数据/发布资产未改动。
+- 输出：`data/v70_candidate/v70.0_candidate/{v70_main,v70_unit,v70_repeat,v70_unseen}`，**6270 accepted + 0 rejected**（main 3510、unit 2430、repeat 270、unseen 60；fallback 101、stall 309 显式标记）；`manifest.json`、`checksums_sha256.txt`、`audit/`、`geometry_v70/` 同目录（约 0.5 GB，`.gitignore` 排除，不入 git）。
+- 核心修正：P0-01 `S_pp=H^T S_qq H*`（legacy 仅消融）；P0-02 动量守恒附着高斯尾迹（V6 的 172 个 `wake deficit` 拒绝全部恢复为 accepted，无填充）；P0-03 BL regime 路由（Goody 只路由给 `turbulent_zpg`，其余用带 `unvalidated` 标签的代理并置掩码 bit8）；P0-04 显式宽带 20–2500 Hz 能量账本（全部 6270 accepted 的宽带确定性账本 PASS；纯音/机械/HF/全谱保持 `UNKNOWN`/`INCOMPLETE`）；P1-02 12 扇区局部流；P1-03 相干有限面积 patch + 有限面积偶极传递；P1-01 `geometry_v70` 参考先验合同（CAD 仅固体，`cad_fluid_domain=unresolved`）；P2-03 独立测量随机子流、三层测量谱与不确定性/外部声明；P0-05 公平基线（`tools/benchmark_v70_grouped.py`、`analysis/pca_oracle_v70.py`）。
+- 审计：`results/v70_audit/`（物理验证 73/73；收敛详细+24 任务分层：网格 24/24、腔体 16/24、风道 23/24，**`all_passed=false` 已写入声明限定**；数据审计 PASS 0 error/0 warning；检测器；11 变体配对消融 328/330 accepted；P0 复核；V6→V7 配对 6098 对；ML/PCA-oracle；测量层/不确定性/外部）。
+- 关键诚实结论：确定性模态频带为候选降阶结果而非收敛认证解；当前布局下 P0-01 数值影响 0 dB（S 实对称）；Goody 几乎不进域（`goody_domain_fraction=0`，全部 `separated_unresolved`）；TE 绝对源强在 Goody 与分离代理之间差 ~48 dB（源功率），总 OASPL 仅差 ~0.02 dB；无外部验证。
+- 复现命令见 [src/v70/README.md](src/v70/README.md) 与 [docs/27](docs/27_v60_review_and_v70_implementation.md)。
+
+## V6.0 候选（已冻结，见 [V6 实施与审查](docs/25_v60_implementation_and_review.md)）
 
 - 代码：`src/v60/`（说明见 [src/v60/README.md](src/v60/README.md)）；V5.1 源码与 `data/v51/` 未改动。
 - 输出：`data/v60_candidate/v60.0_candidate/{v60_main,v60_unit,v60_repeat,v60_unseen}`，目标规模 3510 + 2430 + 270 + 60 = **6270** 个任务；实生成 **6098 accepted + 172 rejected**（main 3368/142、unit 2400/30、repeat 270/0、unseen 60/0；拒绝全部为尾迹亏损模型域 guard `wake deficit outside model range`，显式保存在各库 `rejects.csv`，不静默裁剪）；`manifest.json`、`geometry/` 与 `audit/` 同目录。

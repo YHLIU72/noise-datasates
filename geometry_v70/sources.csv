@@ -1,0 +1,5 @@
+source_id,path,commit,type,extracted,status
+V60-LAYOUT-H1,src/v51/geometry/factory.py; src/v51/configs/platform.py; docs/25_v60_implementation_and_review.md,1962a08/7d605f9,reference_prior_layout_hypothesis,"rectangular cavity box, duct lengths/areas, panel plate, mic position",reference_prior
+geometry_structure/README.md,geometry_structure/README.md; geometry_structure.json; *.csv,4e2f0a9,CAD_solid_structure_report,part/solid inventory only; no closed air domain or fluid volume,unresolved_for_fluid_domain
+open_ambient_assumption,src/v70/configs.py LAYOUT,working-tree,boundary_assumption,anechoic ambient inlet/outlet terminations,reference_prior
+V70-APX-E-CONTRACT,tools/v70_geometry_contract.py,working-tree,schema_validator,JSON contract validation only (not geometric validation),schema_check

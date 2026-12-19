@@ -1,17 +1,21 @@
 # 项目地图（一页看懂）
 
-> 找不到东西时先看这一页。**V4.1 是冻结对照；V5.1 是只读冻结基准；当前新增候选主线是 V6.0（`src/v60/` + `data/v60_candidate/v60.0_candidate/`，`L_rom_candidate`，未外部验证/未标定绝对声级）**。V5-M/V5-H 需要 CAD、CFD/FEA 和独立锚点，尚未执行。
+> 找不到东西时先看这一页。**V4.1 是冻结对照；V5.1 是只读冻结基准；V6.0（`src/v60/` + `data/v60_candidate/`，tag `dataset-v6.0-candidate`）已冻结保留；当前新增候选主线是 V7.0（`src/v70/` + `data/v70_candidate/v70.0_candidate/`，按 V6 独立审查修正的 `L_rom_candidate`，未外部验证/未标定绝对声级；确定性模态频带未通过全部分层截断收敛认证，见 CHANGELOG_V70）**。V5-M/V5-H 需要 CAD、CFD/FEA 和独立锚点，尚未执行。
 
 ## 1. 目录职责
 
 | 目录 | 放什么 | 是否维护 |
 |---|---|---|
-| `docs/` | 审查报告、方案文档（01–04、V5.0 `14–16`、V5.1 `21–24`、V6 `25`） | ✅ 主线文档 |
+| `docs/` | 审查报告、方案文档（01–04、V5.0 `14–16`、V5.1 `21–24`、V6 `25–26`、V7 `27`）；根目录 `CHANGELOG_V70.md` | ✅ 主线文档 |
 | `docs/中间产物/` | docx 抽取文本、审查草稿（`*_text.txt`） | ⛔ 归档，勿引用 |
-| `src/v60/` | **V6.0 候选主线代码**：耦合集流器/径向流/电机闭环、GeometryGraph、多端口模态腔体/模态风道、分布式源与 CSD、双向板反馈、测量/worker/四库编排、审计/收敛/检测器/消融 | ✅ 当前只改这里；V5.1 只读 |
+| `src/v70/` | **V7.0 当前候选主线代码**：按审查修正的 CSD 共轭、动量尾迹、BL regime 路由、12 扇区局部流、相干有限面积 patch/偶极、显式能量账本、SEA/模态重叠筛查、V7 worker/study/release/审计 | ✅ 当前只改这里；V5.1/V6 只读 |
+| `src/v60/` | V6.0 冻结候选代码（`dataset-v6.0-candidate`） | 🧊 冻结，对照 |
 | `src/v51/` | V5.1 冻结基准：参数化几何/平均流/声学/测量/随机层级与 V51 数据生成 | 🧊 只读冻结 |
-| `data/v60_candidate/v60.0_candidate/` | V6.0 候选四库（`v60_main` 3510、`v60_unit` 2430、`v60_repeat` 270、`v60_unseen` 60）、`manifest.json`、`geometry/`、`audit/` | 🔁 可重建，非实测/非 CFD/FEA |
-| `results/v60_audit/` | V6 物理验证/收敛/数据审计/检测器/配对消融/MLP 诊断 | 🔁 可重建 |
+| `geometry_v70/` | V7 参考先验几何合同图（`platform_graph.json`、来源/参数/schema 验证；CAD 仅固体，`cad_fluid_domain=unresolved`） | ✅ 证据/先验登记 |
+| `data/v70_candidate/v70.0_candidate/` | V7.0 四库（`v70_main` 3510、`v70_unit` 2430、`v70_repeat` 270、`v70_unseen` 60；全部 accepted）、`manifest.json`、`checksums_sha256.txt`、`audit/`、`geometry_v70/` | 🔁 可重建（约 0.5 GB，Git 忽略），非实测/非 CFD/FEA |
+| `results/v70_audit/` | V7 物理验证/收敛/数据审计/检测器/配对消融/P0 复核/V6↔V7 配对/ML/PCA-oracle/测量层/不确定性外部报告 | ✅ 入库（小文件） |
+| `data/v60_candidate/v60.0_candidate/` | V6.0 冻结四库（`v60_main` 3368/142、`v60_unit` 2400/30、`v60_repeat` 270/0、`v60_unseen` 60/0）、`manifest.json`、`geometry/`、`audit/` | 🧊 冻结，非实测/非 CFD/FEA |
+| `results/v60_audit/` | V6 物理验证/收敛/数据审计/检测器/配对消融/MLP 诊断 | 🧊 冻结对照（可重建） |
 | `src/v50/` | V5.0-L 旧主线代码：参数化几何、平均流/电机、尾迹/宽频、声学/结构、相干合成、虚拟仪器、数据驱动、审计 | 🧊 保留对照 |
 | `src/v41/` | V4.1 冻结对照：物理降阶 + BBD 驱动 + 审计 | 🧊 冻结，仅回溯/对照 |
 | `src/v40/` | 上一代模型（v4.0 八分量前身） | 🧊 冻结，仅回溯 |
@@ -41,7 +45,8 @@ V4.0  审查版 BBD      → src/v40/  data/v40/v40_bbd*
 V4.1  尾迹耦合        → src/v41/  data/v41/  🧊 冻结对照
 V5.0-L 多物理场降阶  → src/v50/  data/v50/  🧊 旧主线（L_rom）
 V5.1   层级随机/参数源 → src/v51/  data/v51/  🧊 只读冻结基准
-V6.0   耦合物理候选    → src/v60/  data/v60_candidate/  ★当前候选主线（L_rom_candidate，未外部验证/未标定）
+V6.0   耦合物理候选    → src/v60/  data/v60_candidate/  🧊 冻结（tag dataset-v6.0-candidate；L_rom_candidate，未外部验证/未标定）
+V7.0   审查修正候选    → src/v70/  data/v70_candidate/  ★当前候选主线（L_rom_candidate；6270 accepted + 0 rejected；确定性模态频带未通过全部分层截断收敛认证，见 CHANGELOG_V70.md）
 V5.0-M/H (计划)       → 需 CAD + CFD/FEA + 独立锚点，尚未执行
 ```
 
@@ -52,10 +57,25 @@ V5.0-M/H (计划)       → 需 CAD + CFD/FEA + 独立锚点，尚未执行
 ## 3. 常用命令（在仓库根目录执行）
 
 ```powershell
-# V6.0 候选四库（3510+2430+270+60=6270 条；Windows 进程上限 61，建议 60）
-python -m src.v60.dataset.study all --workers 60
+# V7.0 候选四库（3510+2430+270+60=6270 条；Windows 进程上限 61，建议 60；约 20+ min）
+python -m src.v70.dataset.study all --workers 60
 
-# V6.0 物理自检/收敛/数据审计/检测器/配对消融/发布 manifest/MLP 诊断
+# V7.0 物理自检/收敛/数据审计/检测器/配对消融/报告/测量层/不确定性/发布 manifest/测试
+python -m src.v70.audit.verify --out results\v70_audit\physics_verify.json
+python -m src.v70.audit.convergence --out-dir results\v70_audit --workers 10
+python -m src.v70.audit.audit_dataset --root data\v70_candidate\v70.0_candidate --expect-full --out results\v70_audit\dataset_audit.json
+python -m src.v70.audit.detector_v60 --library-dir data\v70_candidate\v70.0_candidate\v70_main --out results\v70_audit\detector
+python -m src.v70.audit.paired_ablation --out-dir results\v70_audit\paired_ablation --workers 60
+python -m src.v70.audit.measurement_layers --out results\v70_audit\measurement_layers.json
+python -m src.v70.audit.v7_reports --out results\v70_audit
+python -m src.v70.audit.uncertainty_external_report --out-dir results\v70_audit
+python -m src.v70.dataset.release --root data\v70_candidate\v70.0_candidate --copy-audit-from results\v70_audit
+python tools\benchmark_v70_grouped.py --lib data\v70_candidate\v70.0_candidate\v70_main --task T2 --target det_level --policy fixed --out results\v70_audit\mlp\T2_det_level_fixed.json
+python analysis\pca_oracle_v70.py --lib data\v70_candidate\v70.0_candidate\v70_main --task T2 --policy fixed --out results\v70_audit\mlp\pca_oracle_T2_fixed.json
+python -m pytest src\v70\tests -q
+
+# V6.0 冻结候选（勿修改；重建/审计命令保留作对照）
+python -m src.v60.dataset.study all --workers 60
 python -m src.v60.audit.verify --out results\v60_audit\physics_verify.json
 python -m src.v60.audit.convergence --out-dir results\v60_audit
 python -m src.v60.audit.audit_dataset --root data\v60_candidate\v60.0_candidate --expect-full --out results\v60_audit\dataset_audit.json

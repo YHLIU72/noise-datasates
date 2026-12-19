@@ -1,0 +1,193 @@
+{
+  "schema": "hv_geometry_graph_v70",
+  "units": "SI",
+  "coordinate_frame": "right-handed metres; cavity box x in [0,Lx], y in [0,Ly], z in [0,Lz]; +x mean outlet direction; platform V51 frame",
+  "status": "reference_prior",
+  "geometry_evidence": "reference_prior_no_cad_fluid_domain",
+  "cad_fluid_domain": "unresolved",
+  "source_id": "V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform)",
+  "provenance_note": "All dimensions are reference-prior hypotheses from the frozen V6/V51 platform layout. geometry_structure/README.md + geometry_structure.json @ git 4e2f0a9 (CAD solids/structure report; no closed air domain extracted). No closed CAD air volume, wetted area or duct section was extracted; CAD files are solids only.",
+  "nodes": [
+    {
+      "id": "cavity_main",
+      "kind": "cavity",
+      "air_volume_m3": 0.03255101196652391,
+      "wetted_area_m2": 0.6211474595751112,
+      "volume_definition": "fluid_domain",
+      "status": "reference_prior",
+      "source_id": "V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform)",
+      "note": "Hypothesized rectangular air box from V51 platform cavity_dims_m; volume is the box air volume (fluid domain hypothesis), not a CAD solid volume or bounding box."
+    },
+    {
+      "id": "ambient_inlet",
+      "kind": "external",
+      "status": "reference_prior",
+      "source_id": "open_ambient_assumption",
+      "note": "Unbounded ambient inlet termination assumed anechoic at duct mouth."
+    },
+    {
+      "id": "ambient_outlet",
+      "kind": "external",
+      "status": "reference_prior",
+      "source_id": "open_ambient_assumption",
+      "note": "Unbounded ambient outlet termination assumed anechoic at duct mouth; microphone is exterior baffled reference."
+    }
+  ],
+  "ports": [
+    {
+      "id": "port_inlet_ambient",
+      "node_id": "ambient_inlet",
+      "area_m2": 0.02,
+      "perimeter_m": 0.5773502691896257,
+      "center_m": [
+        -0.19999999999999998,
+        0.15649524983905724,
+        0.13
+      ],
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "status": "reference_prior",
+      "source_id": "V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform)",
+      "note": "Inlet duct mouth face; assumed rectangular, area = inlet_wh product."
+    },
+    {
+      "id": "port_inlet_cavity",
+      "node_id": "cavity_main",
+      "area_m2": 0.02,
+      "perimeter_m": 0.5773502691896257,
+      "center_m": [
+        0.0,
+        0.15649524983905724,
+        0.13
+      ],
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "status": "reference_prior",
+      "source_id": "V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform)",
+      "note": "Inlet duct-to-cavity face; same area as inlet duct."
+    },
+    {
+      "id": "port_outlet_cavity",
+      "node_id": "cavity_main",
+      "area_m2": 0.0204,
+      "perimeter_m": 0.5830951894845301,
+      "center_m": [
+        0.4,
+        0.15649524983905724,
+        0.13
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "status": "reference_prior",
+      "source_id": "V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform)",
+      "note": "Outlet duct-to-cavity face; assumed rectangular, area = outlet_wh product."
+    },
+    {
+      "id": "port_outlet_ambient",
+      "node_id": "ambient_outlet",
+      "area_m2": 0.0204,
+      "perimeter_m": 0.5830951894845301,
+      "center_m": [
+        0.7891363636363636,
+        0.15649524983905724,
+        0.13
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "status": "reference_prior",
+      "source_id": "V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform)",
+      "note": "Outlet duct mouth face; assumed rectangular, area = outlet_wh product."
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_inlet_duct",
+      "from_port": "port_inlet_ambient",
+      "to_port": "port_inlet_cavity",
+      "length_m": 0.19999999999999998,
+      "section_s_m": [
+        0.0,
+        0.0975,
+        0.11750000000000001,
+        0.16999999999999998,
+        0.19999999999999998
+      ],
+      "section_A_m2": [
+        0.02,
+        0.02,
+        0.045000000000000005,
+        0.02,
+        0.02
+      ],
+      "section_P_m": [
+        0.5773502691896257,
+        0.5773502691896257,
+        0.8660254037844387,
+        0.5773502691896257,
+        0.5773502691896257
+      ],
+      "status": "reference_prior",
+      "source_id": "V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform) / case inlet network path",
+      "note": "Reduced straight inlet path: 0.65*L + filter length + 0.35*L + mouth length; filter segment area inserted as gross area; no bend geometry."
+    },
+    {
+      "id": "edge_outlet_duct",
+      "from_port": "port_outlet_ambient",
+      "to_port": "port_outlet_cavity",
+      "length_m": 0.3891363636363636,
+      "section_s_m": [
+        0.0,
+        0.04,
+        0.3114727272727273,
+        0.3589727272727273,
+        0.3891363636363636
+      ],
+      "section_A_m2": [
+        0.0204,
+        0.0204,
+        0.0204,
+        0.05,
+        0.0204
+      ],
+      "section_P_m": [
+        0.5830951894845301,
+        0.5830951894845301,
+        0.5830951894845301,
+        0.9128709291752769,
+        0.5830951894845301
+      ],
+      "status": "reference_prior",
+      "source_id": "V60-LAYOUT-H1 (docs/25_v60_implementation_and_review.md; src/v51/geometry/factory.py platform) / case outlet network path",
+      "note": "Reduced straight outlet path with evaporator gross area inserted; hot/bypass branch is lumped into main path length; branch topology unresolved in 1D graph."
+    }
+  ],
+  "unresolved_objects": [
+    {
+      "id": "cad_closed_air_domain",
+      "status": "unresolved",
+      "note": "geometry_structure/ contains CAD solid/structure reports only; no closed fluid volume or wetted area extracted."
+    },
+    {
+      "id": "panel_boundary",
+      "status": "unresolved",
+      "note": "Panel is modelled as a separate equivalent simply-supported structural subsystem; not represented as a flow port in this mean-flow graph."
+    },
+    {
+      "id": "outlet_branch_3d",
+      "status": "unresolved",
+      "note": "Hot/bypass Y-junction and 3D bends not resolved in reduced graph."
+    }
+  ]
+}

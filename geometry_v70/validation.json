@@ -1,0 +1,17 @@
+{
+  "nodes": 3,
+  "ports": 4,
+  "edges": 2,
+  "prior_objects": [
+    "cavity_main",
+    "ambient_inlet",
+    "ambient_outlet",
+    "port_inlet_ambient",
+    "port_inlet_cavity",
+    "port_outlet_cavity",
+    "port_outlet_ambient",
+    "edge_inlet_duct",
+    "edge_outlet_duct"
+  ],
+  "status": "SCHEMA_PASS_NOT_GEOMETRIC_VALIDATION"
+}
