@@ -16,6 +16,7 @@
 - 输出：`data/v70_candidate/v70.0_candidate/{v70_main,v70_unit,v70_repeat,v70_unseen}`，**6270 accepted + 0 rejected**（main 3510、unit 2430、repeat 270、unseen 60；fallback 101、stall 309 显式标记）；`manifest.json`、`checksums_sha256.txt`、`audit/`、`geometry_v70/` 同目录（约 0.5 GB，`.gitignore` 排除，不入 git）。
 - 核心修正：P0-01 `S_pp=H^T S_qq H*`（legacy 仅消融）；P0-02 动量守恒附着高斯尾迹（V6 的 172 个 `wake deficit` 拒绝全部恢复为 accepted，无填充）；P0-03 BL regime 路由（Goody 只路由给 `turbulent_zpg`，其余用带 `unvalidated` 标签的代理并置掩码 bit8）；P0-04 显式宽带 20–2500 Hz 能量账本（全部 6270 accepted 的宽带确定性账本 PASS；纯音/机械/HF/全谱保持 `UNKNOWN`/`INCOMPLETE`）；P1-02 12 扇区局部流；P1-03 相干有限面积 patch + 有限面积偶极传递；P1-01 `geometry_v70` 参考先验合同（CAD 仅固体，`cad_fluid_domain=unresolved`）；P2-03 独立测量随机子流、三层测量谱与不确定性/外部声明；P0-05 公平基线（`tools/benchmark_v70_grouped.py`、`analysis/pca_oracle_v70.py`）。
 - 审计：`results/v70_audit/`（物理验证 73/73；收敛详细+24 任务分层：网格 24/24、腔体 16/24、风道 23/24，**`all_passed=false` 已写入声明限定**；数据审计 PASS 0 error/0 warning；检测器；11 变体配对消融 328/330 accepted；P0 复核；V6→V7 配对 6098 对；ML/PCA-oracle；测量层/不确定性/外部）。
+- GitHub Release：`dataset-v7.0-candidate`（Pre-release），资产 `dataset_v70_candidate_v1.zip`（433,348,279 B，SHA256 `bd3a0925d8ffef88d7654d02f4df1668a4c6fbb74575d5287aba4a93bac5771a`）与 `checksums_v70_release.txt`；说明见 [docs/28](docs/28_v70_release_notes.md)。
 - 关键诚实结论：确定性模态频带为候选降阶结果而非收敛认证解；当前布局下 P0-01 数值影响 0 dB（S 实对称）；Goody 几乎不进域（`goody_domain_fraction=0`，全部 `separated_unresolved`）；TE 绝对源强在 Goody 与分离代理之间差 ~48 dB（源功率），总 OASPL 仅差 ~0.02 dB；无外部验证。
 - 复现命令见 [src/v70/README.md](src/v70/README.md) 与 [docs/27](docs/27_v60_review_and_v70_implementation.md)。
 

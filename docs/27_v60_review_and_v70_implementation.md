@@ -41,6 +41,7 @@ V7 在独立 `src/v70` 中落实了审查的核心 P0/P1 修正：修正复 CSD 
 | 独立 V6 原始审计 | `results/independent_v60_raw_audit/independent_audit.json` | 附录 C 脚本对规范化硬链接视图运行成功 |
 | 日志 | `logs/v70_*.log` | 生成、验证、收敛、数据审计、检测器、配对消融、ML pilot |
 | 文档 | 本文件、`src/v70/README.md`、`README.md`、`PROJECT_MAP.md` | 已更新 V7 入口 |
+| GitHub Release | `docs/28_v70_release_notes.md`、`docs/checksums_v70_release.txt`；tag `dataset-v7.0-candidate`（Pre-release），资产 `dataset_v70_candidate_v1.zip`（433,348,279 B，SHA256 `bd3a0925d8ffef88d7654d02f4df1668a4c6fbb74575d5287aba4a93bac5771a`）与 `checksums_v70_release.txt` | 已打包上传（zip 顶层 `v70.0_candidate/`，179 文件，`testzip` 通过） |
 
 ## 3. 数据快照（E2，`results/v70_audit/v7_library_summary.json` / `dataset_audit.json`）
 
@@ -109,7 +110,7 @@ V7 在独立 `src/v70` 中落实了审查的核心 P0/P1 修正：修正复 CSD 
 **详细代表 I13_B5/C2（seed 2026）**
 - 自适应（287 点）vs 全 4 Hz 直接（621 点）：总级差 0.0019 dB、IEC26 最大带差 0.016 dB、
   主峰误差 0 Hz（top-10 次级峰匹配 4 Hz）。
-- 腔体 margin 3.6→4.32（2770→4687 模态）：总级差 0.091 dB、200–2500 Hz 核心带最大差 0.257 dB；
+- 腔体 margin 3.6→4.32（2755→4664 模态）：总级差 0.091 dB、200–2500 Hz 核心带最大差 0.257 dB；
   全 26 带最大差 3.209 dB（位于 25–160 Hz 近底噪带，单独报告）。
 - 风道 margin 1.2→1.5：总级差 0.001 dB、核心带最大差 0.306 dB。
 - 偶极 d=4→0.25 mm：单调收敛，d=1 mm 误差 1.03e-3；CSD 解析线积分误差 2.5e-16。

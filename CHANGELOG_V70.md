@@ -707,7 +707,11 @@ scikit-learn 1.9.1，h5py 3.16.0，pyarrow 26.0.1；96 逻辑处理器，生成�
   0.712/0.565/0.428；condition 1.783/1.596/1.627。
 - **发布**：`data/v70_candidate/v70.0_candidate/manifest.json`（release_id `v70.0_candidate`、
   父提交/父 tag、claims 限定、库 checksums、`checksums_sha256.txt`、`audit/` 与 `geometry_v70/` 拷贝）；
-  数据目录约 0.5 GB，已加入 `.gitignore`（不入 git；按需打包 Release）。
+  数据目录约 0.5 GB，已加入 `.gitignore`（不入 git）。
+- **GitHub Release**：tag `dataset-v7.0-candidate`（Pre-release）；资产 `dataset_v70_candidate_v1.zip`
+  （433,348,279 B；SHA256 `bd3a0925d8ffef88d7654d02f4df1668a4c6fbb74575d5287aba4a93bac5771a`；
+  顶层 `v70.0_candidate/` 共 179 文件，`testzip` 通过）与 `checksums_v70_release.txt`；
+  发布说明 `docs/28_v70_release_notes.md`。
 - 上述细节与数值见 `results/v70_audit/` 与 `docs/27_v60_review_and_v70_implementation.md`。
 
 ## 18. 论文使用建议
