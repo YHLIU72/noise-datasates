@@ -1,0 +1,78 @@
+PASS geometry_graph_all_checks: metric=0.0 tol=0
+PASS true_adjacent_contour_passage_positive: metric=0.004003791052776578 tol=>0 m
+PASS inlet_outlet_ports_match_mouth_area_positive: metric=0.017 tol=>0 m2
+PASS source_support_statuses_declared: metric=7.0 tol=>=3 supports
+PASS microphone_global_coordinates: metric=0.5 tol=0.5 m hypothesis
+PASS mass_conservation_collector: metric=0.0 tol=<1e-6
+PASS mass_residual_solver: metric=0.0 tol=<1e-6
+PASS collector_equation_residual: metric=8.526512829121202e-16 tol=<1e-6
+PASS system_balance_residual: metric=5.684341886080802e-16 tol=<1e-5
+PASS voltage_residual: metric=0.0 tol=<1e-5
+PASS shaft_power_torque_identity: metric=0.0 tol=<1e-8
+PASS power_balance_rel: metric=0.0 tol=<1e-6
+PASS thermal_converged_and_residual: metric=8.263008055564569e-10 tol=<1e-5
+PASS stable_fan_system_intersection: metric=-2275.5457258234087 tol=<0 Pa/(m3/s)
+PASS stable_motor_voltage_branch: metric=0.0027374230917153147 tol=>0 Nm s
+PASS fan_total_equals_system_total: metric=4.781392660627296e-16 tol=<1e-6
+PASS meanflow_fallback_explicit_mode: metric=mean_flow_fallback tol=mean_flow_fallback
+PASS meanflow_fallback_flagged_in_row_and_mask: metric=248.0 tol=bit32 set
+PASS uniform_strip_velocity_recovers_mean: metric=0.0 tol=<1e-12
+PASS uniform_strip_mass_conservation: metric=0.0 tol=<1e-10
+PASS uniform_strip_pressure_drop: metric=0.0 tol=<1e-12
+PASS bpf_order_factor_equals_one: metric=0.0 tol=<1e-12
+PASS uniform_blade_load_non_bpf_orders_vanish: metric=1.5794172638104437e-15 tol=<1e-12
+PASS tone_order_frequency_relation: metric=9.094947017729282e-13 tol=<1e-6 Hz
+PASS tone_order_index_definition: metric=0.0 tol===0
+PASS dipole_separation_convergence_to_derivative: metric=0.00012592291468810297 tol=<1e-3 at d=1mm
+PASS cavity_rigid_mode_frequencies_analytic: metric=0.0 tol=<1e-9 Hz
+PASS cavity_green_function_reciprocity: metric=0.0 tol=<1e-10
+PASS cavity_zero_mode_low_frequency_compliance: metric=2.641669149457163e-17 tol=<1e-10
+PASS cavity_finite_area_projection_uniform_mode: metric=0.0 tol=<1e-10
+PASS multimodal_template_vs_scalar_reference: metric=0.0 tol=<1e-8
+PASS uniform_duct_plane_wave_analytic_admittance: metric=3.164175239443039e-16 tol=<1e-10
+PASS duct_network_passivity_and_cutoff_mode_valid: metric=17.0 tol=>1 modes finite/passive
+PASS cross_section_modal_projection_identity: metric=1.4432899320127035e-15 tol=<1e-10
+PASS core_differential_resistance_quadratic_analytic: metric=1.1569307603435042e-13 tol=<1e-6
+PASS core_actual_incremental_resistance_positive_and_schemes: metric=9.613450913580001 tol=>0 Pa s/m3
+PASS corcos_csd_hermitian: metric=0.0 tol=<1e-12
+PASS corcos_csd_positive_semidefinite: metric=2.2525736544267823e-13 tol=>=-1e-9*4.63e-13
+PASS corcos_coherence_bounded: metric=1.0 tol=<=1
+PASS corcos_area_double_integral_exact_and_converged: metric=5.620455589489056e-15 tol=<1e-9
+PASS force_csd_to_volume_injection_psd: metric=6.310889708197331e-15 tol=>=-1e-8*scale
+PASS broadband_source_csd_hermitian_psd: metric=0.0 tol=Hermitian & PSD(tol 2e-5)
+PASS independent_sources_energy_additive: metric=0.0 tol===0
+PASS panel_simply_supported_analytic_modes: metric=0.0 tol=<1e-12
+PASS panel_coupling_tends_to_zero_when_stiffer: metric=0.4336050670034779 tol=<0.5 for 2x thickness
+PASS panel_admittance_passive: metric=4.2856828030325145e-08 tol=>= -1e-8*scale
+PASS baffled_radiation_low_frequency_monopole_limit: metric=0.0022027792572917523 tol=<5% at ka<<1
+PASS radiation_distance_scaling_and_phase: metric=0.0029189575907524606 tol=<1e-2 (near-field small aperture)
+PASS coupled_source_impedance_complex_power_balance: metric=3.469446951953625e-18 tol=passive tol 2e-5; 0<=loss<=src
+PASS welch_exact_bin_sine_rms: metric=3.539213366821059e-11 tol=<0.3 dB
+PASS welch_offbin_tone_energy_conserved: metric=6.123479412613417e-14 tol=<0.3 dB
+PASS welch_white_noise_flat_psd: metric=0.01803476245728728 tol=<1.5 dB
+PASS line_bins_hann_leakage_matches_welch_total: metric=3.539213366821059e-11 tol=<1.0 dB
+PASS same_order_tones_coherent_sum: metric=3.54489770870714e-11 tol=<0.3 dB
+PASS metrics_oaspl_and_iec26_reconstruction: metric=4.699959438525525e-05 tol=<1e-3 dB
+PASS adaptive_grid_vs_full_4hz_total_level: metric=0.002205103599628444 tol=<0.2 dB
+PASS adaptive_grid_vs_full_4hz_iec26_bands: metric=0.006759139385074775 tol=<0.5 dB
+PASS adaptive_grid_peak_location_error: metric=0.0 tol=<=1 output bin (4 Hz) main peak; top-8 diagnostic only
+PASS cavity_modal_truncation_margin_convergence: metric=0.00016237885574810207 tol=<0.2 dB on 20-2500 Hz expected PSD
+PASS v7_csd_rank_one_counterexample_zero: metric=0.0 tol=corrected=0; legacy=4
+PASS v7_csd_complex_hermitian_differs_from_legacy: metric=0.5030320085242673 tol=>1e-3 relative
+PASS v7_real_acoustic_model_scalar_vs_batch: metric=3.9641655820341624e-16 tol=<1e-10 relative
+PASS v7_current_patch_csd_real_symmetric_impact_zero: metric=0.0 tol=<1e-10 relative (S real symmetric)
+PASS v7_source_reorder_microphone_psd_invariance: metric=6.7373665784804335e-16 tol=<1e-10 relative
+PASS v7_finite_area_dipole_projection_limits: metric=3.948823752242963e-06 tol=<1e-4 tiny-patch vs point dipole; d=1mm error <2e-3; finite patch differs
+PASS v7_wake_momentum_residual_and_infeasible_guard: metric=2.3303134097399336e-16 tol=<1e-8 relative; infeasible branch raises/no clip
+PASS v7_bl_regime_routing_goody_only_zpg: metric=0.0 tol=tags goody_zpg / APG-shape / separated proxy / legacy
+PASS v7_coherent_patch_refinement_invariance: metric=5.765539614171214e-16 tol=<1e-9 relative total force power
+PASS v7_energy_ledger_balanced_and_unknowns_explicit: metric=4.235164736271502e-22 tol=det BB PASS + tone/mech/HF UNKNOWN + full INCOMPLETE
+PASS v7_power_audit_unknown_never_pass: metric=UNKNOWN/FAIL/PASS tol=semantics
+PASS v7_sea_kernel_reciprocity_and_modal_overlap_kernel: metric=24.615296367689922 tol=reciprocity enforced; low-band false; screening only (never upgrades HF status)
+PASS v7_geometry_contract_schema_and_prior_labels: metric=nodes=3; ports=4; edges=2; cad_fluid_domain=unresolved tol=Appendix E contract; no CAD fluid claim
+PASS v7_measurement_substreams_independent_of_tones: metric=2.7755575615628914e-17 tol=<1e-12 absolute waveform difference
+PASS v71_room_eigenfunction_normalization_not_cubed: metric=0.0 tol=<1e-13
+PASS v71_analytic_modal_projections_vs_high_order_quadrature: metric=1.1972836791890566e-14 tol=<1e-10 relative
+PASS v71_ewald_static_alpha_independence_and_symmetry: metric=5.702446908792292e-06 tol=<5e-5 alpha20 vs alpha24; Spp symmetric
+PASS v71_ewald_green_correction_pure_reactance_and_reciprocity: metric=1.8288002897723983e-16 tol=<1e-12 relative
+77/77 checks passed; elapsed=57.32s; out=results\v71_audit\physics_verify.json

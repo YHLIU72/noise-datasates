@@ -1,0 +1,564 @@
+{
+  "release_id": "v71.0_candidate",
+  "model_version": "V7.1",
+  "data_origin": "physics_hybrid_synthetic",
+  "generated_utc": "2026-12-19T08:11:15.754367+00:00",
+  "verification_kind": "numerical_and_analytical_self_consistency",
+  "external_validation_status": "not_externally_validated",
+  "n_checks": 77,
+  "n_passed": 77,
+  "n_failed": 0,
+  "all_passed": true,
+  "elapsed_s": 57.32,
+  "representative_cases": {
+    "stable": "I13_B5/C2",
+    "fallback": "I13_B5/C6",
+    "note": "deterministic seed=2026 latent realization"
+  },
+  "checks": [
+    {
+      "check": "geometry_graph_all_checks",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": 0,
+      "detail": "failed="
+    },
+    {
+      "check": "true_adjacent_contour_passage_positive",
+      "ok": true,
+      "metric": 0.004003791052776578,
+      "tolerance": ">0 m",
+      "detail": "actual upper/lower contour KDTree minimum distance"
+    },
+    {
+      "check": "inlet_outlet_ports_match_mouth_area_positive",
+      "ok": true,
+      "metric": 0.017,
+      "tolerance": ">0 m2",
+      "detail": ""
+    },
+    {
+      "check": "source_support_statuses_declared",
+      "ok": true,
+      "metric": 7.0,
+      "tolerance": ">=3 supports",
+      "detail": "layout/equivalent support labels present"
+    },
+    {
+      "check": "microphone_global_coordinates",
+      "ok": true,
+      "metric": 0.5,
+      "tolerance": "0.5 m hypothesis",
+      "detail": "common global coordinates"
+    },
+    {
+      "check": "mass_conservation_collector",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-6",
+      "detail": "sum of sector flows equals Q"
+    },
+    {
+      "check": "mass_residual_solver",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-6",
+      "detail": ""
+    },
+    {
+      "check": "collector_equation_residual",
+      "ok": true,
+      "metric": 8.526512829121202e-16,
+      "tolerance": "<1e-6",
+      "detail": ""
+    },
+    {
+      "check": "system_balance_residual",
+      "ok": true,
+      "metric": 5.684341886080802e-16,
+      "tolerance": "<1e-5",
+      "detail": "fan total head equals system total loss"
+    },
+    {
+      "check": "voltage_residual",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-5",
+      "detail": ""
+    },
+    {
+      "check": "shaft_power_torque_identity",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-8",
+      "detail": "P_shaft = T_load * omega"
+    },
+    {
+      "check": "power_balance_rel",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-6",
+      "detail": ""
+    },
+    {
+      "check": "thermal_converged_and_residual",
+      "ok": true,
+      "metric": 8.263008055564569e-10,
+      "tolerance": "<1e-5",
+      "detail": ""
+    },
+    {
+      "check": "stable_fan_system_intersection",
+      "ok": true,
+      "metric": -2275.5457258234087,
+      "tolerance": "<0 Pa/(m3/s)",
+      "detail": "representative stable sector-equilibrium case I13_B5/C2"
+    },
+    {
+      "check": "stable_motor_voltage_branch",
+      "ok": true,
+      "metric": 0.0027374230917153147,
+      "tolerance": ">0 Nm s",
+      "detail": ""
+    },
+    {
+      "check": "fan_total_equals_system_total",
+      "ok": true,
+      "metric": 4.781392660627296e-16,
+      "tolerance": "<1e-6",
+      "detail": ""
+    },
+    {
+      "check": "meanflow_fallback_explicit_mode",
+      "ok": true,
+      "metric": "mean_flow_fallback",
+      "tolerance": "mean_flow_fallback",
+      "detail": "reason=unstable V6 operating point (fan_slope_ok=False, motor_slope_ok=True, margin=0.000491, thermal_conv=True)"
+    },
+    {
+      "check": "meanflow_fallback_flagged_in_row_and_mask",
+      "ok": true,
+      "metric": 248.0,
+      "tolerance": "bit32 set",
+      "detail": "fallback is never silently mixed without a validity flag"
+    },
+    {
+      "check": "uniform_strip_velocity_recovers_mean",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-12",
+      "detail": ""
+    },
+    {
+      "check": "uniform_strip_mass_conservation",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-10",
+      "detail": ""
+    },
+    {
+      "check": "uniform_strip_pressure_drop",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-12",
+      "detail": "K=1 endwall factor removed"
+    },
+    {
+      "check": "bpf_order_factor_equals_one",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-12",
+      "detail": "Z=38"
+    },
+    {
+      "check": "uniform_blade_load_non_bpf_orders_vanish",
+      "ok": true,
+      "metric": 1.5794172638104437e-15,
+      "tolerance": "<1e-12",
+      "detail": "equal spacing and load; non-BPF wake sideband suppressed"
+    },
+    {
+      "check": "tone_order_frequency_relation",
+      "ok": true,
+      "metric": 9.094947017729282e-13,
+      "tolerance": "<1e-6 Hz",
+      "detail": "f_k = k*N/60"
+    },
+    {
+      "check": "tone_order_index_definition",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "==0",
+      "detail": "k = m*Z + s"
+    },
+    {
+      "check": "dipole_separation_convergence_to_derivative",
+      "ok": true,
+      "metric": 0.00012592291468810297,
+      "tolerance": "<1e-3 at d=1mm",
+      "detail": "errors={0.004: 0.0020138138936748604, 0.002: 0.0005036723440415983, 0.001: 0.00012592291468810297, 0.0005: 3.147217595331999e-05}"
+    },
+    {
+      "check": "cavity_rigid_mode_frequencies_analytic",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-9 Hz",
+      "detail": "219 modes <= 3.6*2500 Hz"
+    },
+    {
+      "check": "cavity_green_function_reciprocity",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-10",
+      "detail": "no-flow G is symmetric"
+    },
+    {
+      "check": "cavity_zero_mode_low_frequency_compliance",
+      "ok": true,
+      "metric": 2.641669149457163e-17,
+      "tolerance": "<1e-10",
+      "detail": "uniform rigid-wall compliance rho*c^2/(V*omega)"
+    },
+    {
+      "check": "cavity_finite_area_projection_uniform_mode",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-10",
+      "detail": "constant pressure port averages to mode (0,0,0)"
+    },
+    {
+      "check": "multimodal_template_vs_scalar_reference",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-8",
+      "detail": "Y/h/J/hs/X/W max abs diffs={'Y': 0.0, 'h': 0.0, 'J': 0.0, 'hs': 0.0, 'X': 0.0, 'W': 0.0}; modes_n=3"
+    },
+    {
+      "check": "uniform_duct_plane_wave_analytic_admittance",
+      "ok": true,
+      "metric": 3.164175239443039e-16,
+      "tolerance": "<1e-10",
+      "detail": "modal duct Y matches cosh/sinh two-port"
+    },
+    {
+      "check": "duct_network_passivity_and_cutoff_mode_valid",
+      "ok": true,
+      "metric": 17.0,
+      "tolerance": ">1 modes finite/passive",
+      "detail": "modes=[(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 1), (2, 2), (2, 3), (3, 0), (3, 1), (3, 2), (4, 0), (4, 1)]"
+    },
+    {
+      "check": "cross_section_modal_projection_identity",
+      "ok": true,
+      "metric": 1.4432899320127035e-15,
+      "tolerance": "<1e-10",
+      "detail": "centered_overlap orthonormal overlap"
+    },
+    {
+      "check": "core_differential_resistance_quadratic_analytic",
+      "ok": true,
+      "metric": 1.1569307603435042e-13,
+      "tolerance": "<1e-6",
+      "detail": "Rac=16320 Pa s/m3 vs analytic 16320"
+    },
+    {
+      "check": "core_actual_incremental_resistance_positive_and_schemes",
+      "ok": true,
+      "metric": 9.613450913580001,
+      "tolerance": ">0 Pa s/m3",
+      "detail": "R_steady=5.47; Scheme B min eig=6.12e-07"
+    },
+    {
+      "check": "corcos_csd_hermitian",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-12",
+      "detail": "signed convective phase gives Hermitian CSD"
+    },
+    {
+      "check": "corcos_csd_positive_semidefinite",
+      "ok": true,
+      "metric": 2.2525736544267823e-13,
+      "tolerance": ">=-1e-9*4.63e-13",
+      "detail": ""
+    },
+    {
+      "check": "corcos_coherence_bounded",
+      "ok": true,
+      "metric": 1.0,
+      "tolerance": "<=1",
+      "detail": ""
+    },
+    {
+      "check": "corcos_area_double_integral_exact_and_converged",
+      "ok": true,
+      "metric": 5.620455589489056e-15,
+      "tolerance": "<1e-9",
+      "detail": "analytic smooth single-patch/closed-form error=2.532e-16; disjoint-pair dense Gauss error=5.620e-15; analytic exponential kernel replaces nq quadrature"
+    },
+    {
+      "check": "force_csd_to_volume_injection_psd",
+      "ok": true,
+      "metric": 6.310889708197331e-15,
+      "tolerance": ">=-1e-8*scale",
+      "detail": "multipoles q=F/(i*omega*rho*d)"
+    },
+    {
+      "check": "broadband_source_csd_hermitian_psd",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "Hermitian & PSD(tol 2e-5)",
+      "detail": "includes independently coherent TE blocks and diagonal local sources"
+    },
+    {
+      "check": "independent_sources_energy_additive",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "==0",
+      "detail": ""
+    },
+    {
+      "check": "panel_simply_supported_analytic_modes",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-12",
+      "detail": "Rayleigh plate omega_mn formula"
+    },
+    {
+      "check": "panel_coupling_tends_to_zero_when_stiffer",
+      "ok": true,
+      "metric": 0.4336050670034779,
+      "tolerance": "<0.5 for 2x thickness",
+      "detail": "thicker/stiffer panel mobility decreases"
+    },
+    {
+      "check": "panel_admittance_passive",
+      "ok": true,
+      "metric": 4.2856828030325145e-08,
+      "tolerance": ">= -1e-8*scale",
+      "detail": ""
+    },
+    {
+      "check": "baffled_radiation_low_frequency_monopole_limit",
+      "ok": true,
+      "metric": 0.0022027792572917523,
+      "tolerance": "<5% at ka<<1",
+      "detail": "far-field 1/r phase retained once"
+    },
+    {
+      "check": "radiation_distance_scaling_and_phase",
+      "ok": true,
+      "metric": 0.0029189575907524606,
+      "tolerance": "<1e-2 (near-field small aperture)",
+      "detail": "one-way e^{-ikr}/r, no duplicate phase"
+    },
+    {
+      "check": "coupled_source_impedance_complex_power_balance",
+      "ok": true,
+      "metric": 3.469446951953625e-18,
+      "tolerance": "passive tol 2e-5; 0<=loss<=src",
+      "detail": "min eig Zs=0, cavity_loss=-3.47e-18; src/loss finite for unit diagonal PSD"
+    },
+    {
+      "check": "welch_exact_bin_sine_rms",
+      "ok": true,
+      "metric": 3.539213366821059e-11,
+      "tolerance": "<0.3 dB",
+      "detail": "observed=60.000 dB, expected=60.000 dB"
+    },
+    {
+      "check": "welch_offbin_tone_energy_conserved",
+      "ok": true,
+      "metric": 6.123479412613417e-14,
+      "tolerance": "<0.3 dB",
+      "detail": "Hann window leakage conserves total mean-square"
+    },
+    {
+      "check": "welch_white_noise_flat_psd",
+      "ok": true,
+      "metric": 0.01803476245728728,
+      "tolerance": "<1.5 dB",
+      "detail": "100-4000 Hz observed/expected=1.004"
+    },
+    {
+      "check": "line_bins_hann_leakage_matches_welch_total",
+      "ok": true,
+      "metric": 3.539213366821059e-11,
+      "tolerance": "<1.0 dB",
+      "detail": "expected-bin analytic Hann approximation vs recorded Welch"
+    },
+    {
+      "check": "same_order_tones_coherent_sum",
+      "ok": true,
+      "metric": 3.54489770870714e-11,
+      "tolerance": "<0.3 dB",
+      "detail": "duplicate order summed coherently before synthesis"
+    },
+    {
+      "check": "metrics_oaspl_and_iec26_reconstruction",
+      "ok": true,
+      "metric": 4.699959438525525e-05,
+      "tolerance": "<1e-3 dB",
+      "detail": "OASPL and exact IEC26 band columns recomputed from observed bins"
+    },
+    {
+      "check": "adaptive_grid_vs_full_4hz_total_level",
+      "ok": true,
+      "metric": 0.002205103599628444,
+      "tolerance": "<0.2 dB",
+      "detail": "n_adaptive=287 vs n_direct=621"
+    },
+    {
+      "check": "adaptive_grid_vs_full_4hz_iec26_bands",
+      "ok": true,
+      "metric": 0.006759139385074775,
+      "tolerance": "<0.5 dB",
+      "detail": "26 complete IEC base-10 bands 25-8000 Hz"
+    },
+    {
+      "check": "adaptive_grid_peak_location_error",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<=1 output bin (4 Hz) main peak; top-8 diagnostic only",
+      "detail": "main direct=316.0 Hz adaptive=316.0 Hz; top-8 direct=[316.0, 568.0, 656.0, 888.0, 1104.0, 1524.0, 1708.0, 2024.0]; adaptive=[316.0, 568.0, 656.0, 888.0, 1100.0, 1524.0, 2032.0, 2328.0]; top8_diag_err=184.0 Hz"
+    },
+    {
+      "check": "cavity_modal_truncation_margin_convergence",
+      "ok": true,
+      "metric": 0.00016237885574810207,
+      "tolerance": "<0.2 dB on 20-2500 Hz expected PSD",
+      "detail": "default margin=3.6 vs 4.32; deterministic grid n=287"
+    },
+    {
+      "check": "v7_csd_rank_one_counterexample_zero",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "corrected=0; legacy=4",
+      "detail": "legacy=4"
+    },
+    {
+      "check": "v7_csd_complex_hermitian_differs_from_legacy",
+      "ok": true,
+      "metric": 0.5030320085242673,
+      "tolerance": ">1e-3 relative",
+      "detail": "corrected=16.8183; legacy=25.2784"
+    },
+    {
+      "check": "v7_real_acoustic_model_scalar_vs_batch",
+      "ok": true,
+      "metric": 3.9641655820341624e-16,
+      "tolerance": "<1e-10 relative",
+      "detail": "H scalar vs batch[0]; T_rad shapes ok=True"
+    },
+    {
+      "check": "v7_current_patch_csd_real_symmetric_impact_zero",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-10 relative (S real symmetric)",
+      "detail": "max |Im S|=0.000e+00; note: current patches vary only in z so convective x phase is inactive"
+    },
+    {
+      "check": "v7_source_reorder_microphone_psd_invariance",
+      "ok": true,
+      "metric": 6.7373665784804335e-16,
+      "tolerance": "<1e-10 relative",
+      "detail": "ns=20"
+    },
+    {
+      "check": "v7_finite_area_dipole_projection_limits",
+      "ok": true,
+      "metric": 3.948823752242963e-06,
+      "tolerance": "<1e-4 tiny-patch vs point dipole; d=1mm error <2e-3; finite patch differs",
+      "detail": "tiny_patch_err=3.95e-06; d1mm_err=5.61e-04; finite_vs_point=0.148"
+    },
+    {
+      "check": "v7_wake_momentum_residual_and_infeasible_guard",
+      "ok": true,
+      "metric": 2.3303134097399336e-16,
+      "tolerance": "<1e-8 relative; infeasible branch raises/no clip",
+      "detail": "feasible=True; a_max=0.2146; theta_w=0.25*delta two-sided"
+    },
+    {
+      "check": "v7_bl_regime_routing_goody_only_zpg",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "tags goody_zpg / APG-shape / separated proxy / legacy",
+      "detail": "dominant=separated_unresolved; tags=goody_zpg|goody_shape_apg_scenario_unvalidated|pressure_shape_proxy_separated_unresolved_unvalidated|goody_legacy_unrouted"
+    },
+    {
+      "check": "v7_coherent_patch_refinement_invariance",
+      "ok": true,
+      "metric": 5.765539614171214e-16,
+      "tolerance": "<1e-9 relative total force power",
+      "detail": "1 vs 16 patches; non-convective and convective"
+    },
+    {
+      "check": "v7_energy_ledger_balanced_and_unknowns_explicit",
+      "ok": true,
+      "metric": 4.235164736271502e-22,
+      "tolerance": "det BB PASS + tone/mech/HF UNKNOWN + full INCOMPLETE",
+      "detail": "det=PASS_BALANCE_AND_PASSIVE_BOUNDS; full=INCOMPLETE_UNKNOWN_HF_TONE_RADIATION; E_in=2.659e-06 W"
+    },
+    {
+      "check": "v7_power_audit_unknown_never_pass",
+      "ok": true,
+      "metric": "UNKNOWN/FAIL/PASS",
+      "tolerance": "semantics",
+      "detail": "missing component never PASS"
+    },
+    {
+      "check": "v7_sea_kernel_reciprocity_and_modal_overlap_kernel",
+      "ok": true,
+      "metric": 24.615296367689922,
+      "tolerance": "reciprocity enforced; low-band false; screening only (never upgrades HF status)",
+      "detail": "E=[0.0013641852265019597, 0.00045472840883398663]; M(3150)=24.62; sea_candidate(3150)=True (screening indicator only; energy_hf_status=UNKNOWN_HF)"
+    },
+    {
+      "check": "v7_geometry_contract_schema_and_prior_labels",
+      "ok": true,
+      "metric": "nodes=3; ports=4; edges=2; cad_fluid_domain=unresolved",
+      "tolerance": "Appendix E contract; no CAD fluid claim",
+      "detail": "nodes=3; ports=4; edges=2; cad_fluid_domain=unresolved"
+    },
+    {
+      "check": "v7_measurement_substreams_independent_of_tones",
+      "ok": true,
+      "metric": 2.7755575615628914e-17,
+      "tolerance": "<1e-12 absolute waveform difference",
+      "detail": "rpm/broadband/phase substreams independent"
+    },
+    {
+      "check": "v71_room_eigenfunction_normalization_not_cubed",
+      "ok": true,
+      "metric": 0.0,
+      "tolerance": "<1e-13",
+      "detail": "phi_m = prod_i sqrt(1+delta_mi0) prod_i cos(m_i pi x_i/L_i); no per-axis triple scaling"
+    },
+    {
+      "check": "v71_analytic_modal_projections_vs_high_order_quadrature",
+      "ok": true,
+      "metric": 1.1972836791890566e-14,
+      "tolerance": "<1e-10 relative",
+      "detail": "face_err=1.20e-14; panel_err=8.43e-15; n_q=48 reference"
+    },
+    {
+      "check": "v71_ewald_static_alpha_independence_and_symmetry",
+      "ok": true,
+      "metric": 5.702446908792292e-06,
+      "tolerance": "<5e-5 alpha20 vs alpha24; Spp symmetric",
+      "detail": "Spp_rel=5.70e-06; Sps_rel=1.07e-06; Spp_sym=1.68e-17; alpha=20 vs 24"
+    },
+    {
+      "check": "v71_ewald_green_correction_pure_reactance_and_reciprocity",
+      "ok": true,
+      "metric": 1.8288002897723983e-16,
+      "tolerance": "<1e-12 relative",
+      "detail": "static correction i*w*rho*(S-tail) is anti-Hermitian; corrected Gpp symmetric"
+    }
+  ],
+  "limitations": [
+    "Passing numerical/analytical checks does not calibrate absolute source amplitudes.",
+    "No experimental, CFD or FEA validation is claimed.",
+    "Layout, source supports, panel damping and flow closures remain uncalibrated hypotheses."
+  ]
+}

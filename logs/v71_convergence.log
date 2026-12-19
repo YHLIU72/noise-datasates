@@ -1,0 +1,13 @@
+stratified convergence: 24 tasks, workers=10
+  strata 4/24
+  strata 8/24
+  strata 12/24
+  strata 16/24
+  strata 20/24
+  strata 24/24
+grid: {'total_diff_dB': 0.002205103599628444, 'max_iec26_band_diff_dB': 0.006759139385074775, 'peak_location_error_Hz': 0.0, 'pass_total': True, 'pass_band': True, 'pass_peak': True}
+modal: {'cavity_total_diff_dB': 0.00016237885574810207, 'cavity_max_band_diff_dB': 0.0027648509314310843, 'duct_total_diff_dB': 0.01322208527761859, 'duct_max_band_diff_dB': 0.1390363720123169, 'cavity_pass': np.True_, 'duct_pass': np.True_}
+dipole default err: 0.001027664050326241 monotone: True
+csd: {'analytic_single_patch_rel_error': 2.5324944648162354e-16, 'pass_analytic': np.True_, 'pass_psd': True}
+stratified: {'n_tasks': 24, 'n_accepted': 24, 'n_rejected': 0, 'max_grid_total_diff_dB': 0.0033702134353390534, 'max_grid_band_diff_dB': 0.028530460649143663, 'max_cavity_total_diff_dB': 0.00030551274835488584, 'max_cavity_core_band_diff_dB': 0.0310864756643916, 'max_duct_core_band_diff_dB': 0.3897939525893541, 'all_passed': True}
+all_passed: True elapsed_s: 188.41

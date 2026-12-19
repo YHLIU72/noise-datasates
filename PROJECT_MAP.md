@@ -1,14 +1,16 @@
 # 项目地图（一页看懂）
 
-> 找不到东西时先看这一页。**V4.1 是冻结对照；V5.1 是只读冻结基准；V6.0（`src/v60/` + `data/v60_candidate/`，tag `dataset-v6.0-candidate`）已冻结保留；当前新增候选主线是 V7.0（`src/v70/` + `data/v70_candidate/v70.0_candidate/`，按 V6 独立审查修正的 `L_rom_candidate`，未外部验证/未标定绝对声级；确定性模态频带未通过全部分层截断收敛认证，见 CHANGELOG_V70）**。V5-M/V5-H 需要 CAD、CFD/FEA 和独立锚点，尚未执行。
+> 找不到东西时先看这一页。**V4.1 是冻结对照；V5.1 是只读冻结基准；V6.0（`src/v60/` + `data/v60_candidate/`，tag `dataset-v6.0-candidate`）已冻结保留；V7.0（`src/v70/` + `data/v70_candidate/v70.0_candidate/`，tag `dataset-v7.0-candidate`）已冻结保留（其模态截断收敛 `all_passed=false`）；当前代码候选主线是 V7.1（`src/v71/` + `results/v71_audit/`，P2-02 static/Ewald 奇异项扣除 + 本征函数归一化修正 + 解析模态投影；24/24 任务与 21/21 标称带通过；V7.1 四库数据/Release 尚未重新生成；未外部验证/未标定绝对声级）**。V5-M/V5-H 需要 CAD、CFD/FEA 和独立锚点，尚未执行。
 
 ## 1. 目录职责
 
 | 目录 | 放什么 | 是否维护 |
 |---|---|---|
-| `docs/` | 审查报告、方案文档（01–04、V5.0 `14–16`、V5.1 `21–24`、V6 `25–26`、V7 `27`）；根目录 `CHANGELOG_V70.md` | ✅ 主线文档 |
+| `docs/` | 审查报告、方案文档（01–04、V5.0 `14–16`、V5.1 `21–24`、V6 `25–26`、V7 `27–29`）；根目录 `CHANGELOG_V70.md`、`CHANGELOG_V71.md` | ✅ 主线文档 |
 | `docs/中间产物/` | docx 抽取文本、审查草稿（`*_text.txt`） | ⛔ 归档，勿引用 |
-| `src/v70/` | **V7.0 当前候选主线代码**：按审查修正的 CSD 共轭、动量尾迹、BL regime 路由、12 扇区局部流、相干有限面积 patch/偶极、显式能量账本、SEA/模态重叠筛查、V7 worker/study/release/审计 | ✅ 当前只改这里；V5.1/V6 只读 |
+| `src/v71/` | **V7.1 当前代码候选主线**：`kernel.py` 归一化修正 + `Room.green(..., static_matrix)` 静态尾替换 + 解析投影；`acoustics/cavity_ewald.py` Ewald/static 奇异项扣除；`coupling/solve.py` 对 Gpp/Gps 应用；审计/测试/版本/claims 已更新 | ✅ 当前只改这里；V7.0/V6/V5.1 只读 |
+| `src/v70/` | V7.0 冻结候选代码（`dataset-v7.0-candidate`；P0/P1 审查修正；其 P2-02 收敛 `all_passed=false`） | 🧊 冻结，对照 |
+| `results/v71_audit/` | V7.1 physics_verify（77/77）与 24 任务收敛审计/逐频带表（`all_passed=true`） | ✅ 入库（本轮） |
 | `src/v60/` | V6.0 冻结候选代码（`dataset-v6.0-candidate`） | 🧊 冻结，对照 |
 | `src/v51/` | V5.1 冻结基准：参数化几何/平均流/声学/测量/随机层级与 V51 数据生成 | 🧊 只读冻结 |
 | `geometry_v70/` | V7 参考先验几何合同图（`platform_graph.json`、来源/参数/schema 验证；CAD 仅固体，`cad_fluid_domain=unresolved`） | ✅ 证据/先验登记 |
@@ -46,7 +48,8 @@ V4.1  尾迹耦合        → src/v41/  data/v41/  🧊 冻结对照
 V5.0-L 多物理场降阶  → src/v50/  data/v50/  🧊 旧主线（L_rom）
 V5.1   层级随机/参数源 → src/v51/  data/v51/  🧊 只读冻结基准
 V6.0   耦合物理候选    → src/v60/  data/v60_candidate/  🧊 冻结（tag dataset-v6.0-candidate；L_rom_candidate，未外部验证/未标定）
-V7.0   审查修正候选    → src/v70/  data/v70_candidate/  ★当前候选主线（L_rom_candidate；6270 accepted + 0 rejected；确定性模态频带未通过全部分层截断收敛认证，见 CHANGELOG_V70.md）
+V7.0   审查修正候选    → src/v70/  data/v70_candidate/  🧊 冻结 Release（L_rom_candidate；6270 accepted + 0 rejected；模态截断收敛 all_passed=false，见 CHANGELOG_V70.md）
+V7.1   static/Ewald 修正 → src/v71/  results/v71_audit/  ★当前代码候选主线（P2-02 修复；24/24 任务与 21/21 标称带通过；四库数据/Release 尚未重新生成；见 CHANGELOG_V71.md、docs/29）
 V5.0-M/H (计划)       → 需 CAD + CFD/FEA + 独立锚点，尚未执行
 ```
 
@@ -57,6 +60,14 @@ V5.0-M/H (计划)       → 需 CAD + CFD/FEA + 独立锚点，尚未执行
 ## 3. 常用命令（在仓库根目录执行）
 
 ```powershell
+# V7.1 P2-02 收敛修复审计与测试（本轮已完成；多 worker 时设 OMP/OPENBLAS/MKL_NUM_THREADS=1）
+python -m src.v71.audit.verify --out results\v71_audit\physics_verify.json
+python -m src.v71.audit.convergence --out-dir results\v71_audit --workers 10
+python -m pytest src\v71\tests -q
+
+# V7.1 四库数据（尚未在本轮生成；约 20+ min，60 workers）
+python -m src.v71.dataset.study all --workers 60
+
 # V7.0 候选四库（3510+2430+270+60=6270 条；Windows 进程上限 61，建议 60；约 20+ min）
 python -m src.v70.dataset.study all --workers 60
 

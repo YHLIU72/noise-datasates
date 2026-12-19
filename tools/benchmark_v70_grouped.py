@@ -5,9 +5,13 @@ tone/wideband/order-aligned diagnostics for line targets.  Diagnostic only:
 ML results must never be used to tune physical closure coefficients.
 """
 from pathlib import Path
-import argparse, json, warnings
+import argparse, json, sys, warnings
 import numpy as np
 import pandas as pd
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from src.v51.configs.platform import CONDITIONS
 from sklearn.compose import TransformedTargetRegressor
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
@@ -24,12 +28,25 @@ BANDS=['25','31.5','40','50','63','80','100','125','160','200','250','315','400'
 BANDS_DET=BANDS[:20]  # nominal 25..2000 Hz; upper edge 2244.9 Hz < 2500 Hz
 
 
-def features(R,D,task):
+def nominal_voltage_by_cond():
+    """Public nominal control voltage by cond_id (V51 DOE), rounded as the command."""
+    out = {int(c['cond_id']): round(float(c['V_set']), 3) for c in CONDITIONS}
+    if len(out) != 30:
+        raise ValueError('expected 30 nominal conditions')
+    return out
+
+
+def features(R,D,task,nominal_command_voltage=False):
     if D.design_id.duplicated().any(): raise ValueError('duplicate design IDs')
     M=R.join(D.set_index('design_id')[DESIGN],on='design_id',validate='m:1')
     if not M['mode'].isin(['VENT','FOOT','DEF']).all() or not M['intake'].isin(['REC','FRE']).all(): raise ValueError('unknown condition category')
     # reference one-hot, no arbitrary ordering of categorical mode
     M=M.assign(FOOT=(M['mode']=='FOOT').astype(float),DEF=(M['mode']=='DEF').astype(float),FRE=(M['intake']=='FRE').astype(float))
+    if nominal_command_voltage:
+        nom = nominal_voltage_by_cond()
+        v = M['cond_id'].astype(int).map(nom).astype(float)
+        if v.isna().any(): raise ValueError('unmapped cond_id for nominal command voltage')
+        M = M.assign(V_supply_command_V=v)
     cols=DESIGN+['blend_door','blower_level','V_supply_command_V','FOOT','DEF','FRE']+(OBS if task=='T1' else [])
     X=M[cols].to_numpy(float)
     if not np.isfinite(X).all(): raise ValueError('nonfinite feature')
@@ -226,9 +243,9 @@ def run(R,X,Y,policy,seeds,f=None,models_include=None):
 
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--lib',type=Path,required=True); p.add_argument('--out',type=Path,required=True); p.add_argument('--task',choices=['T1','T2'],default='T2'); p.add_argument('--target',choices=['det_level','full_level','bands','bands_det','line'],default='det_level'); p.add_argument('--policy',choices=['fixed','impeller','base','joint','condition'],default='fixed'); p.add_argument('--seeds',type=int,nargs='+',default=[2026,2027,2028]); p.add_argument('--models',nargs='+',default=None,help='optional subset of model names (e.g. for 621-output line pilots without tree models)'); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--lib',type=Path,required=True); p.add_argument('--out',type=Path,required=True); p.add_argument('--task',choices=['T1','T2'],default='T2'); p.add_argument('--target',choices=['det_level','full_level','bands','bands_det','line'],default='det_level'); p.add_argument('--policy',choices=['fixed','impeller','base','joint','condition'],default='fixed'); p.add_argument('--seeds',type=int,nargs='+',default=[2026,2027,2028]); p.add_argument('--models',nargs='+',default=None,help='optional subset of model names (e.g. for 621-output line pilots without tree models)'); p.add_argument('--nominal-command-voltage',action='store_true',dest='nominal_command_voltage',help='replace per-run jittered V_supply_command_V with nominal V_set by cond_id (public V51 CONDITIONS); use for leakage-free T2 audit'); a=p.parse_args()
     if a.out.exists(): raise FileExistsError(a.out)
-    R=pd.read_csv(a.lib/'runs.csv'); D=pd.read_csv(a.lib/'designs.csv'); X,cols=features(R,D,a.task); f=None
+    R=pd.read_csv(a.lib/'runs.csv'); D=pd.read_csv(a.lib/'designs.csv'); X,cols=features(R,D,a.task,a.nominal_command_voltage); f=None
     if a.target=='line':
         fr=np.load(a.lib/'freq_Hz.npy'); S=np.load(a.lib/'spectra_observed_dB.npy',mmap_mode='r'); mask=np.load(a.lib/'validity_mask.npy',mmap_mode='r'); sel=(fr>=20)&(fr<=2500)
         if S.shape!=(len(R),len(fr)) or mask.shape!=S.shape or not np.all((mask[:,sel]&7)==1): raise ValueError('spectrum/mask mismatch')
@@ -238,6 +255,6 @@ def main():
     else: Y=R[['OASPL_deterministic_dBA' if a.target=='det_level' else 'OASPL_dBA']].to_numpy(float)
     result=run(R,X,Y,a.policy,a.seeds,f,models_include=(set(a.models) if a.models else None))
     a.out.parent.mkdir(parents=True,exist_ok=True)
-    a.out.write_text(json.dumps({'task':a.task,'target':a.target,'policy':a.policy,'features':cols,'models_included':(a.models if a.models else 'ALL_APPLICABLE'),'note':'synthetic candidate diagnostic only; bands/bands_det are observed IEC band levels; line is observed 20-2500 Hz 4 Hz levels; conditional peak/W1 metrics use observed rpm; no physics tuning','rows':result},ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+    a.out.write_text(json.dumps({'task':a.task,'target':a.target,'policy':a.policy,'features':cols,'command_voltage_policy':('nominal_by_cond_id' if a.nominal_command_voltage else 'v_supply_command_as_written_legacy'),'command_voltage_source':('src.v51.configs.platform.CONDITIONS[cond_id].V_set rounded to 3 decimals' if a.nominal_command_voltage else 'runs.csv V_supply_command_V (V7.0 legacy: includes per-run latent voltage jitter)'),'models_included':(a.models if a.models else 'ALL_APPLICABLE'),'seeds':a.seeds,'note':'synthetic candidate diagnostic only; bands/bands_det are observed IEC band levels; line is observed 20-2500 Hz 4 Hz levels; conditional peak/W1 metrics use observed rpm; no physics tuning','rows':result},ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
 
 if __name__=='__main__': main()

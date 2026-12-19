@@ -1,0 +1,258 @@
+{
+  "n_tasks": 24,
+  "n_accepted": 24,
+  "n_rejected": 0,
+  "coverage": {
+    "gap_levels": [
+      0.04,
+      0.06,
+      0.08
+    ],
+    "beta_levels": [
+      150.0,
+      157.0,
+      164.0
+    ],
+    "b2_levels": [
+      60.0,
+      65.0,
+      70.0
+    ],
+    "evap_levels": [
+      35.0,
+      47.5,
+      60.0
+    ],
+    "cond_groups": [
+      "C1_VENT_REC_COLD",
+      "C2_VENT_FRE_COLD",
+      "C3_FOOT_REC_COLD",
+      "C4_DEF_FRE_HOT",
+      "C5_VENT_REC_HOT"
+    ],
+    "blower_levels": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8
+    ],
+    "n_fallback": 1
+  },
+  "max_grid_total_diff_dB": 0.0033702134353390534,
+  "max_grid_band_diff_dB": 0.028530460649143663,
+  "max_grid_peak_main_error_Hz": 4.0,
+  "max_grid_peak_top10_error_Hz": 136.0,
+  "n_grid_peak_main_pass": 24,
+  "max_cavity_total_diff_dB": 0.00030551274835488584,
+  "max_cavity_core_band_diff_dB": 0.0310864756643916,
+  "max_duct_total_diff_dB": 0.06774508882777042,
+  "max_duct_core_band_diff_dB": 0.3897939525893541,
+  "n_grid_pass": 24,
+  "n_cavity_pass": 24,
+  "n_duct_pass": 24,
+  "per_band_summary": {
+    "25": {
+      "max_abs_grid_diff_dB": 4.263256414560601e-14,
+      "max_abs_cavity_margin_diff_dB": 1.2072358244186177e-06,
+      "max_abs_duct_margin_diff_dB": 0.19665853263436617,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "31.5": {
+      "max_abs_grid_diff_dB": 5.861977570020827e-14,
+      "max_abs_cavity_margin_diff_dB": 4.3586467555201125e-06,
+      "max_abs_duct_margin_diff_dB": 0.2692101706090355,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "40": {
+      "max_abs_grid_diff_dB": 2.1316282072803006e-14,
+      "max_abs_cavity_margin_diff_dB": 1.2540046697040452e-05,
+      "max_abs_duct_margin_diff_dB": 0.32910383626375506,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "50": {
+      "max_abs_grid_diff_dB": 1.4210854715202004e-14,
+      "max_abs_cavity_margin_diff_dB": 2.2412914791658523e-05,
+      "max_abs_duct_margin_diff_dB": 0.1872943254017727,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "63": {
+      "max_abs_grid_diff_dB": 3.552713678800501e-14,
+      "max_abs_cavity_margin_diff_dB": 2.732114645809247e-05,
+      "max_abs_duct_margin_diff_dB": 0.25592712513964955,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "80": {
+      "max_abs_grid_diff_dB": 2.842170943040401e-14,
+      "max_abs_cavity_margin_diff_dB": 2.723619627431617e-05,
+      "max_abs_duct_margin_diff_dB": 0.05834083767972231,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "100": {
+      "max_abs_grid_diff_dB": 7.105427357601002e-15,
+      "max_abs_cavity_margin_diff_dB": 3.4962136677307853e-05,
+      "max_abs_duct_margin_diff_dB": 0.06220108881372255,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "125": {
+      "max_abs_grid_diff_dB": 1.2434497875801753e-14,
+      "max_abs_cavity_margin_diff_dB": 2.6747111178337946e-05,
+      "max_abs_duct_margin_diff_dB": 0.043414921725300815,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "160": {
+      "max_abs_grid_diff_dB": 7.105427357601002e-15,
+      "max_abs_cavity_margin_diff_dB": 8.343587687420495e-06,
+      "max_abs_duct_margin_diff_dB": 0.028740136537187766,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "200": {
+      "max_abs_grid_diff_dB": 1.4210854715202004e-14,
+      "max_abs_cavity_margin_diff_dB": 9.95547048958656e-05,
+      "max_abs_duct_margin_diff_dB": 0.03239260105572228,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "250": {
+      "max_abs_grid_diff_dB": 7.105427357601002e-15,
+      "max_abs_cavity_margin_diff_dB": 0.00033145256152522506,
+      "max_abs_duct_margin_diff_dB": 0.035857592349554324,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "315": {
+      "max_abs_grid_diff_dB": 0.0,
+      "max_abs_cavity_margin_diff_dB": 0.00029176484734705355,
+      "max_abs_duct_margin_diff_dB": 0.06435692067025656,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "400": {
+      "max_abs_grid_diff_dB": 0.0005905782662267711,
+      "max_abs_cavity_margin_diff_dB": 0.0019897790117582304,
+      "max_abs_duct_margin_diff_dB": 0.02933414248841615,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "500": {
+      "max_abs_grid_diff_dB": 0.0023458375867662085,
+      "max_abs_cavity_margin_diff_dB": 0.0027846096097299267,
+      "max_abs_duct_margin_diff_dB": 0.05539475043520525,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "630": {
+      "max_abs_grid_diff_dB": 0.021412775252827032,
+      "max_abs_cavity_margin_diff_dB": 0.02023486233037275,
+      "max_abs_duct_margin_diff_dB": 0.10179935081525571,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "800": {
+      "max_abs_grid_diff_dB": 0.0059703239845489975,
+      "max_abs_cavity_margin_diff_dB": 0.008567499235230258,
+      "max_abs_duct_margin_diff_dB": 0.18530321962706786,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "1000": {
+      "max_abs_grid_diff_dB": 0.009087921345575012,
+      "max_abs_cavity_margin_diff_dB": 0.0067381501250238784,
+      "max_abs_duct_margin_diff_dB": 0.1611722142191141,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "1250": {
+      "max_abs_grid_diff_dB": 0.0038153074675548737,
+      "max_abs_cavity_margin_diff_dB": 0.004466571208659786,
+      "max_abs_duct_margin_diff_dB": 0.15138939844853283,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "1600": {
+      "max_abs_grid_diff_dB": 0.00617041815603514,
+      "max_abs_cavity_margin_diff_dB": 0.0061851897195523975,
+      "max_abs_duct_margin_diff_dB": 0.06905588625677694,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "2000": {
+      "max_abs_grid_diff_dB": 0.01878042731829055,
+      "max_abs_cavity_margin_diff_dB": 0.02130944035522475,
+      "max_abs_duct_margin_diff_dB": 0.27840804432879906,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    },
+    "2500": {
+      "max_abs_grid_diff_dB": 0.028530460649143663,
+      "max_abs_cavity_margin_diff_dB": 0.0310864756643916,
+      "max_abs_duct_margin_diff_dB": 0.3897939525893541,
+      "grid_pass": true,
+      "cavity_margin_pass": true,
+      "duct_margin_pass": true
+    }
+  },
+  "bands_with_all_three_pass": [
+    "25",
+    "31.5",
+    "40",
+    "50",
+    "63",
+    "80",
+    "100",
+    "125",
+    "160",
+    "200",
+    "250",
+    "315",
+    "400",
+    "500",
+    "630",
+    "800",
+    "1000",
+    "1250",
+    "1600",
+    "2000",
+    "2500"
+  ],
+  "failing_tasks": [],
+  "all_passed": true,
+  "tolerance": "grid total <0.2 dB, 26-band <0.5 dB, peak <=1 output bin; cavity margin +20% total <0.2 dB and core 200-2500 band <0.5 dB; duct margin 1.2->1.5 total <0.5 dB and core band <0.5 dB",
+  "not_covered_here": [
+    "12->24->48 circumferential sector refinement is not available because the collector closure is fixed at 12 sectors; sector-resolved vs single-sector is tested separately.",
+    "The cavity modal-truncation comparison uses default margin 3.6 vs +20% (4.32) with the V7.1 static/Ewald singularity subtraction, corrected eigenfunction normalization and analytic port/panel/source projections; Gpp and Gps carry the exact static Neumann-box Green matrix from cavity_ewald.py and the truncated 1/k^2 tail is replaced. Source-source Gss enters the ledger only through its Hermitian part, where the anti-Hermitian static term cancels. Failures, if any, are still reported honestly.",
+    "6->12->24 strip and chordwise patch refinements are not part of this 24-task grid; kernel patch-refinement invariance is in verify.py.",
+    "Dipole distance and time-record duration/seed convergence are reported separately in convergence.json and tests."
+  ],
+  "elapsed_s": 137.05
+}

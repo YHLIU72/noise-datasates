@@ -1,0 +1,572 @@
+{
+  "generated_utc": "2026-12-19T12:09:31.479798+00:00",
+  "library": "data/v70_candidate/v70.0_candidate/v70_main",
+  "issue": "V7.0 runs.csv V_supply_command_V is nominal V_set + per-run hidden latent voltage jitter (worker.py cond_eff passed to observe_run_inputs). T2 has no operating-point observations, so this column exposed a hidden simulation input unavailable at prediction time. It is hidden-input/feature leakage, not target leakage.",
+  "correction": "For the audit rerun only, V_supply_command_V is replaced by the public nominal V_set mapped by cond_id from V51 CONDITIONS rounded to 3 decimals; labels, split columns, seeds, folds, feature dims and model/training grids are unchanged. No data were regenerated. Only models mlp and extra were rerun (line pilot: mlp was the only MLP/Extra-family model in the original budget).",
+  "jitter_stats": {
+    "n_runs": 3510,
+    "nominal_conditions": 30,
+    "jitter_sd_V": 0.0432688430427535,
+    "jitter_min_V": -0.09986309343233664,
+    "jitter_max_V": 0.09987311735372467,
+    "n_runs_command_equals_nominal": 26,
+    "max_abs_command_minus_nominal_V": 0.10000000000000053,
+    "within_cond_unique_command_min": 77,
+    "within_cond_unique_command_max": 91,
+    "formula": "V_supply_command_V = round(V_set_nominal + V_supply_jitter_V, 3)"
+  },
+  "tasks": [
+    {
+      "file": "T2_det_level_fixed.json",
+      "task": "T2",
+      "target": "det_level",
+      "policy": "fixed",
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "command_voltage_policy": "nominal_by_cond_id",
+      "old_file": "results\\v70_audit\\mlp\\T2_det_level_fixed.json",
+      "new_file": "results\\v70_audit\\mlp_nominal_voltage\\T2_det_level_fixed.json",
+      "models": {
+        "extra": {
+          "old": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.27964014575638446,
+            "sd_mae_dB": 8.613901524586036e-05,
+            "min_mae_dB": 0.2795312850522738,
+            "max_mae_dB": 0.2797419248702683,
+            "mean_val_mae_dB": 0.22569966164084718,
+            "params": [
+              "3"
+            ],
+            "per_seed": {
+              "2026": 0.279742,
+              "2027": 0.279531,
+              "2028": 0.279647
+            }
+          },
+          "new": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.30744533786396794,
+            "sd_mae_dB": 0.0001927825598564413,
+            "min_mae_dB": 0.3072162618786878,
+            "max_mae_dB": 0.30768790248588157,
+            "mean_val_mae_dB": 0.23216094530507966,
+            "params": [
+              "5"
+            ],
+            "per_seed": {
+              "2026": 0.307688,
+              "2027": 0.307432,
+              "2028": 0.307216
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.027805192107583476,
+          "split_identical": true
+        },
+        "mlp": {
+          "old": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.42780242725326006,
+            "sd_mae_dB": 0.003323203981352136,
+            "min_mae_dB": 0.4235671795405761,
+            "max_mae_dB": 0.4316842888094787,
+            "mean_val_mae_dB": 0.42990093271612756,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.428156,
+              "2027": 0.423567,
+              "2028": 0.431684
+            }
+          },
+          "new": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.4466317759654567,
+            "sd_mae_dB": 0.0034093152900242997,
+            "min_mae_dB": 0.44342877318851,
+            "max_mae_dB": 0.4513542909758715,
+            "mean_val_mae_dB": 0.45091476538737574,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.443429,
+              "2027": 0.445112,
+              "2028": 0.451354
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.01882934871219666,
+          "split_identical": true
+        }
+      }
+    },
+    {
+      "file": "T2_full_level_fixed.json",
+      "task": "T2",
+      "target": "full_level",
+      "policy": "fixed",
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "command_voltage_policy": "nominal_by_cond_id",
+      "old_file": "results\\v70_audit\\mlp\\T2_full_level_fixed.json",
+      "new_file": "results\\v70_audit\\mlp_nominal_voltage\\T2_full_level_fixed.json",
+      "models": {
+        "extra": {
+          "old": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.28366644471153823,
+            "sd_mae_dB": 0.00044921054541797854,
+            "min_mae_dB": 0.28306037419871766,
+            "max_mae_dB": 0.2841343862179487,
+            "mean_val_mae_dB": 0.2729729946581199,
+            "params": [
+              "1"
+            ],
+            "per_seed": {
+              "2026": 0.28306,
+              "2027": 0.283805,
+              "2028": 0.284134
+            }
+          },
+          "new": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.33755439359228717,
+            "sd_mae_dB": 0.0005523074457852227,
+            "min_mae_dB": 0.3369658368818679,
+            "max_mae_dB": 0.3382933808646213,
+            "mean_val_mae_dB": 0.2924995925747859,
+            "params": [
+              "3"
+            ],
+            "per_seed": {
+              "2026": 0.336966,
+              "2027": 0.338293,
+              "2028": 0.337404
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.05388794888074894,
+          "split_identical": true
+        },
+        "mlp": {
+          "old": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.43748892493450336,
+            "sd_mae_dB": 0.006377937141085637,
+            "min_mae_dB": 0.42877096986267754,
+            "max_mae_dB": 0.44385166587652963,
+            "mean_val_mae_dB": 0.48298863743020853,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.439844,
+              "2027": 0.443852,
+              "2028": 0.428771
+            }
+          },
+          "new": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.46373649837631553,
+            "sd_mae_dB": 0.006201034126683516,
+            "min_mae_dB": 0.45531893084634917,
+            "max_mae_dB": 0.47007545913377663,
+            "mean_val_mae_dB": 0.5101911222145298,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.465815,
+              "2027": 0.470075,
+              "2028": 0.455319
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.026247573441812166,
+          "split_identical": true
+        }
+      }
+    },
+    {
+      "file": "T2_bands_det_fixed.json",
+      "task": "T2",
+      "target": "bands_det",
+      "policy": "fixed",
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "command_voltage_policy": "nominal_by_cond_id",
+      "old_file": "results\\v70_audit\\mlp\\T2_bands_det_fixed.json",
+      "new_file": "results\\v70_audit\\mlp_nominal_voltage\\T2_bands_det_fixed.json",
+      "models": {
+        "extra": {
+          "old": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.6848664530627365,
+            "sd_mae_dB": 0.0006127753383401811,
+            "min_mae_dB": 0.6843273318531373,
+            "max_mae_dB": 0.6857235948652758,
+            "mean_val_mae_dB": 0.6816234433549093,
+            "params": [
+              "5"
+            ],
+            "per_seed": {
+              "2026": 0.684327,
+              "2027": 0.684548,
+              "2028": 0.685724
+            }
+          },
+          "new": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.6873645752790285,
+            "sd_mae_dB": 0.00039714334196599944,
+            "min_mae_dB": 0.6869239957052872,
+            "max_mae_dB": 0.6878865295823795,
+            "mean_val_mae_dB": 0.6849937842677173,
+            "params": [
+              "5"
+            ],
+            "per_seed": {
+              "2026": 0.687887,
+              "2027": 0.686924,
+              "2028": 0.687283
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.002498122216291976,
+          "split_identical": true
+        },
+        "mlp": {
+          "old": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.6809604295295997,
+            "sd_mae_dB": 0.012310570924496339,
+            "min_mae_dB": 0.6645553943708942,
+            "max_mae_dB": 0.69421085269561,
+            "mean_val_mae_dB": 0.7497198930684789,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.664555,
+              "2027": 0.684115,
+              "2028": 0.694211
+            }
+          },
+          "new": {
+            "n_rows": 3,
+            "mean_mae_dB": 0.687424816342522,
+            "sd_mae_dB": 0.008619444359633336,
+            "min_mae_dB": 0.6798845305052132,
+            "max_mae_dB": 0.6994895538095545,
+            "mean_val_mae_dB": 0.7660278823718367,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.6829,
+              "2027": 0.69949,
+              "2028": 0.679885
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.006464386812922274,
+          "split_identical": true
+        }
+      }
+    },
+    {
+      "file": "T2_det_level_base_pilot.json",
+      "task": "T2",
+      "target": "det_level",
+      "policy": "base",
+      "seeds": [
+        2026
+      ],
+      "command_voltage_policy": "nominal_by_cond_id",
+      "old_file": "results\\v70_audit\\mlp\\T2_det_level_base_pilot.json",
+      "new_file": "results\\v70_audit\\mlp_nominal_voltage\\T2_det_level_base_pilot.json",
+      "models": {
+        "extra": {
+          "old": {
+            "n_rows": 9,
+            "mean_mae_dB": 0.25729901938021477,
+            "sd_mae_dB": 0.026004101410793068,
+            "min_mae_dB": 0.22363952724358885,
+            "max_mae_dB": 0.29465244744543706,
+            "mean_val_mae_dB": 0.24904313191964272,
+            "params": [
+              "1",
+              "3"
+            ],
+            "per_seed": {
+              "2026": 0.257299
+            }
+          },
+          "new": {
+            "n_rows": 9,
+            "mean_mae_dB": 0.2782644499500438,
+            "sd_mae_dB": 0.020617717906897964,
+            "min_mae_dB": 0.2433789731303425,
+            "max_mae_dB": 0.30776832369123946,
+            "mean_val_mae_dB": 0.2675209497027344,
+            "params": [
+              "3",
+              "5"
+            ],
+            "per_seed": {
+              "2026": 0.278264
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.020965430569829024,
+          "split_identical": true
+        },
+        "mlp": {
+          "old": {
+            "n_rows": 9,
+            "mean_mae_dB": 0.44244599009050006,
+            "sd_mae_dB": 0.06002128720411681,
+            "min_mae_dB": 0.36104971990617585,
+            "max_mae_dB": 0.5296013239010745,
+            "mean_val_mae_dB": 0.4423667271434762,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.442446
+            }
+          },
+          "new": {
+            "n_rows": 9,
+            "mean_mae_dB": 0.45174769121808084,
+            "sd_mae_dB": 0.05782883926475327,
+            "min_mae_dB": 0.3661639266405462,
+            "max_mae_dB": 0.5393254935826527,
+            "mean_val_mae_dB": 0.4614406888945881,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.451748
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.009301701127580775,
+          "split_identical": true
+        }
+      }
+    },
+    {
+      "file": "T2_det_level_impeller_pilot.json",
+      "task": "T2",
+      "target": "det_level",
+      "policy": "impeller",
+      "seeds": [
+        2026
+      ],
+      "command_voltage_policy": "nominal_by_cond_id",
+      "old_file": "results\\v70_audit\\mlp\\T2_det_level_impeller_pilot.json",
+      "new_file": "results\\v70_audit\\mlp_nominal_voltage\\T2_det_level_impeller_pilot.json",
+      "models": {
+        "extra": {
+          "old": {
+            "n_rows": 13,
+            "mean_mae_dB": 0.4280470936772907,
+            "sd_mae_dB": 0.14587295539509165,
+            "min_mae_dB": 0.25261046759259304,
+            "max_mae_dB": 0.7002621967592573,
+            "mean_val_mae_dB": 0.4313125643387798,
+            "params": [
+              "1",
+              "3"
+            ],
+            "per_seed": {
+              "2026": 0.428047
+            }
+          },
+          "new": {
+            "n_rows": 13,
+            "mean_mae_dB": 0.43497181716573646,
+            "sd_mae_dB": 0.14275545454492428,
+            "min_mae_dB": 0.2355483746720685,
+            "max_mae_dB": 0.7118329778935168,
+            "mean_val_mae_dB": 0.43658362253317257,
+            "params": [
+              "3",
+              "5"
+            ],
+            "per_seed": {
+              "2026": 0.434972
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.00692472348844575,
+          "split_identical": true
+        },
+        "mlp": {
+          "old": {
+            "n_rows": 13,
+            "mean_mae_dB": 0.7118814351690875,
+            "sd_mae_dB": 0.2259145967467386,
+            "min_mae_dB": 0.3364928500067134,
+            "max_mae_dB": 1.033905225084606,
+            "mean_val_mae_dB": 0.73921653443357,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.711881
+            }
+          },
+          "new": {
+            "n_rows": 13,
+            "mean_mae_dB": 0.7449772915418668,
+            "sd_mae_dB": 0.2442554390746152,
+            "min_mae_dB": 0.32819981614175314,
+            "max_mae_dB": 1.103673609502688,
+            "mean_val_mae_dB": 0.7513203061022153,
+            "params": [
+              "[256, 256]",
+              "[64, 64]"
+            ],
+            "per_seed": {
+              "2026": 0.744977
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.03309585637277923,
+          "split_identical": true
+        }
+      }
+    },
+    {
+      "file": "T2_det_level_condition_pilot.json",
+      "task": "T2",
+      "target": "det_level",
+      "policy": "condition",
+      "seeds": [
+        2026
+      ],
+      "command_voltage_policy": "nominal_by_cond_id",
+      "old_file": "results\\v70_audit\\mlp\\T2_det_level_condition_pilot.json",
+      "new_file": "results\\v70_audit\\mlp_nominal_voltage\\T2_det_level_condition_pilot.json",
+      "models": {
+        "extra": {
+          "old": {
+            "n_rows": 5,
+            "mean_mae_dB": 1.627494696206771,
+            "sd_mae_dB": 0.8258217736638329,
+            "min_mae_dB": 0.7202652433449077,
+            "max_mae_dB": 3.0414165589387476,
+            "mean_val_mae_dB": 1.7515029253395908,
+            "params": [
+              "1",
+              "3"
+            ],
+            "per_seed": {
+              "2026": 1.627495
+            }
+          },
+          "new": {
+            "n_rows": 5,
+            "mean_mae_dB": 1.5962264307692313,
+            "sd_mae_dB": 0.8327193899880674,
+            "min_mae_dB": 0.7226299443554133,
+            "max_mae_dB": 3.053931279380343,
+            "mean_val_mae_dB": 1.7734324547424027,
+            "params": [
+              "3"
+            ],
+            "per_seed": {
+              "2026": 1.596226
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": -0.03126826543753958,
+          "split_identical": true
+        },
+        "mlp": {
+          "old": {
+            "n_rows": 5,
+            "mean_mae_dB": 1.7828709604874047,
+            "sd_mae_dB": 0.3998384313170248,
+            "min_mae_dB": 1.3302691609475377,
+            "max_mae_dB": 2.435128980821006,
+            "mean_val_mae_dB": 1.96502406333448,
+            "params": [
+              "[128, 128, 128]",
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 1.782871
+            }
+          },
+          "new": {
+            "n_rows": 5,
+            "mean_mae_dB": 2.1866939521473334,
+            "sd_mae_dB": 1.4555681281182649,
+            "min_mae_dB": 1.036247392469979,
+            "max_mae_dB": 5.042463973107816,
+            "mean_val_mae_dB": 1.9918135881023478,
+            "params": [
+              "[256, 256]",
+              "[64, 64]"
+            ],
+            "per_seed": {
+              "2026": 2.186694
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.40382299165992874,
+          "split_identical": true
+        }
+      }
+    },
+    {
+      "file": "T2_line_fixed_pilot.json",
+      "task": "T2",
+      "target": "line",
+      "policy": "fixed",
+      "seeds": [
+        2026
+      ],
+      "command_voltage_policy": "nominal_by_cond_id",
+      "old_file": "results\\v70_audit\\mlp\\T2_line_fixed_pilot.json",
+      "new_file": "results\\v70_audit\\mlp_nominal_voltage\\T2_line_fixed_pilot.json",
+      "models": {
+        "mlp": {
+          "old": {
+            "n_rows": 1,
+            "mean_mae_dB": 0.6487022748714288,
+            "sd_mae_dB": 0.0,
+            "min_mae_dB": 0.6487022748714288,
+            "max_mae_dB": 0.6487022748714288,
+            "mean_val_mae_dB": 0.7431042865005901,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.648702
+            }
+          },
+          "new": {
+            "n_rows": 1,
+            "mean_mae_dB": 0.6628742380556196,
+            "sd_mae_dB": 0.0,
+            "min_mae_dB": 0.6628742380556196,
+            "max_mae_dB": 0.6628742380556196,
+            "mean_val_mae_dB": 0.7471430173843776,
+            "params": [
+              "[256, 256]"
+            ],
+            "per_seed": {
+              "2026": 0.662874
+            }
+          },
+          "delta_new_minus_old_mean_mae_dB": 0.014171963184190783,
+          "split_identical": true
+        }
+      }
+    }
+  ]
+}

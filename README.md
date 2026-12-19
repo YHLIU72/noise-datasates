@@ -1,16 +1,27 @@
 # 汽车 HVAC 鼓风机噪声：V4.1 物理降阶模型、BBD 数据集与实测曲线读数
 
-本仓库是鼓风机气动噪声研究的工作仓库。**当前新增候选主线为 V7.0（`src/v70` + `data/v70_candidate/v70.0_candidate/`，按 V6 独立审查修正的耦合降阶候选 `L_rom_candidate`；见 [V7 实施与验收](docs/27_v60_review_and_v70_implementation.md) 与 [CHANGELOG_V70](CHANGELOG_V70.md)）**；**V6.0**（`src/v60` + `data/v60_candidate/v60.0_candidate/`，tag `dataset-v6.0-candidate`）已冻结保留；同时保留 **V5.1**（`src/v51` + `data/v51/`，只读冻结基准）与 **V5.0-L**（`src/v50` + `data/v50`）及 **V4.1 冻结对照**（`src/v41` + `data/v41`）。V7/V6 均未做外部实验/CFD/FEA 确认，绝不可表述为实测或已验证高保真数据。
+本仓库是鼓风机气动噪声研究的工作仓库。**当前代码候选主线为 V7.1（`src/v71`，V7.0 的 P2-02 收敛修复：腔体模态 Green 的 static/Ewald 奇异项扣除、本征函数归一化修正与解析模态投影；见 [V7.1 收敛复核](docs/29_v71_static_ewald_convergence.md) 与 [CHANGELOG_V71](CHANGELOG_V71.md)）**；**V7.0 数据/Release**（`src/v70` + `data/v70_candidate/v70.0_candidate/`，tag `dataset-v7.0-candidate`）已冻结保留（其收敛限定为 `all_passed=false`，V7.1 不改写冻结发布）；**V6.0**（`src/v60` + `data/v60_candidate/v60.0_candidate/`，tag `dataset-v6.0-candidate`）已冻结保留；同时保留 **V5.1**（`src/v51` + `data/v51/`，只读冻结基准）与 **V5.0-L**（`src/v50` + `data/v50`）及 **V4.1 冻结对照**（`src/v41` + `data/v41`）。V7/V6 均未做外部实验/CFD/FEA 确认，绝不可表述为实测或已验证高保真数据。
 
 > **数据来源声明（请务必区分）**
-> - `data/v70_candidate/v70.0_candidate/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom_candidate` / `calibration_status=uncalibrated_closure_priors` / `external_validation_status=not_externally_validated`：V7.0 为按 V6 独立审查修正的耦合降阶候选合成（**不是实测、不是 CFD/FEA、不是录音，绝对声级未标定**）。V7 的确定性模态频带（≤2.5 kHz）**未通过全部分层模态截断收敛认证**（24 任务：网格 24/24、腔体 16/24、风道 23/24；失败逐任务/逐频带公开，见 `results/v70_audit/convergence.json`）；仅 500–2000 Hz 的 7 个标称带在 24 任务上同时通过三项容差（仍非外部精度认证）；2.5–10 kHz 为未验证统计延拓，>10 kHz 未解析；V5.1 径向条带在 V7 判据下全部为分离/未解 regime，Goody 几乎不进域，TE 宽带为带 `unvalidated` 标签的代理；几何为先验（CAD 流体域 `unresolved`）。
+> - **V7.1（代码/审计，尚未重新生成四库）**：`src/v71` 仍是候选合成降阶模型（`physics_hybrid_synthetic` / `L_rom_candidate` / 未标定 / 无外部验证）；本轮只完成代码、`results/v71_audit/` 收敛与数值自检（24/24 任务、25–2500 Hz 21 个标称带全部通过；`physics_verify` 77/77）。V7.1 尚未生成 `data/v71_candidate/` 四库或 Release；不要把 `results/v71_audit/` 的数值收敛当作外部精度认证。
+> - `data/v70_candidate/v70.0_candidate/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom_candidate` / `calibration_status=uncalibrated_closure_priors` / `external_validation_status=not_externally_validated`：V7.0 为按 V6 独立审查修正的耦合降阶候选合成（**不是实测、不是 CFD/FEA、不是录音，绝对声级未标定**）。V7.0 的确定性模态频带（≤2.5 kHz）**未通过全部分层模态截断收敛认证**（24 任务：网格 24/24、腔体 16/24、风道 23/24；失败逐任务/逐频带公开，见 `results/v70_audit/convergence.json`）；仅 500–2000 Hz 的 7 个标称带在 24 任务上同时通过三项容差（仍非外部精度认证）；2.5–10 kHz 为未验证统计延拓，>10 kHz 未解析；V5.1 径向条带在 V7 判据下全部为分离/未解 regime，Goody 几乎不进域，TE 宽带为带 `unvalidated` 标签的代理；几何为先验（CAD 流体域 `unresolved`）。
 > - `data/v60_candidate/v60.0_candidate/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom_candidate` / `calibration_status=uncalibrated_closure_priors` / `external_validation_status=not_externally_validated`：V6.0 耦合降阶候选合成，**不是实测、不是 CFD/FEA、不是录音，绝对声级未标定，仅 ≤2.5 kHz 为确定性模态解，2.5–10 kHz 为未验证统计延拓，>10 kHz 未解析**。
 > - `data/v50/` 的记录标记为 `physics_hybrid_synthetic` / `fidelity=L_rom`：V5.0 多物理场降阶合成，**不是实测、不是 CFD/FEA、不是录音**。
 > - `data/v41/`、`data/v40/`、`data/legacy/` 下全部记录标记为 `physics_synthetic`：未标定物理降阶模型，**不是实测、不是 CFD/FEA、也不是时域录音**。
 > - 本仓库唯一的实测量是 `grigg_fig5b.csv`，即 Grigg 等公开论文图 5(b) 曲线的数字化读数（真实台架试验，见第 5 节）；它未用于拟合 V6 声源幅值。
 > - 任何对外使用都应保留上述区分，不可把生成数据表述为实测或高保真 CFD/FEA 数据。
 
-## V7.0 审查修正候选（当前候选主线；见 [V7 实施与验收](docs/27_v60_review_and_v70_implementation.md) 与 [CHANGELOG_V70](CHANGELOG_V70.md)）
+## V7.1 static/Ewald 收敛修复（当前代码候选主线；见 [V7.1 收敛复核](docs/29_v71_static_ewald_convergence.md) 与 [CHANGELOG_V71](CHANGELOG_V71.md)）
+
+- 代码：`src/v71/`（[src/v71/README.md](src/v71/README.md)）；V7.0/V6.0/V5.1 冻结源码、数据与 Release 资产未改动。
+- 修复 P2-02：`acoustics/cavity_ewald.py` 计算静态 Neumann 盒 Green 投影矩阵（Ewald 反空间 + 周期镜像实空间 + 左奇异项扣除），`Room.green(..., static_matrix=S)` 用 `iωρS` 替换截断静态尾；同时修正 `Room.phi` 归一化 broadcasting（原 `c_m^3∏cos` → 正确 `c_m∏cos`）与端口/面板/偶极投影的高斯混叠（改解析面积平均）。
+- 收敛（`results/v71_audit/convergence.json`）：24/24 分层任务通过；网格 24/24（最大总级差 0.00337 dB）、腔体 24/24（最大总级差 0.000306 dB、核心带差 0.0311 dB）、风道 24/24（核心带最大差 0.3898 dB）；**25–2500 Hz 全部 21 个标称带三域全通过**；`detailed_all_passed=true`、`stratified.all_passed=true`、总 `all_passed=true`。V7.0 原为网格 24/24、腔体 16/24、风道 23/24、7 个带通过。
+- 自检：`results/v71_audit/physics_verify.json` 77/77 PASS（新增 4 项 V7.1 归一化/解析投影/Ewald α 无关/纯虚互易检查）；`pytest src/v71/tests -q` 15 passed。
+- T2 输入审计（V7.0 冻结数据）：确认旧 `V_supply_command_V = 名义电压 + 隐藏逐 run 电压 jitter`（`v70_main` SD 0.0433 V，仅 26/3510 行等于名义值），T2 基线把它当名义指令使用；已按 `cond_id` 换回 V51 名义电压重跑 MLP/ExtraTrees（不重生成数据、标签/划分/预算不变），固定协议 MAE 影响约 0.002–0.054 dB（MLP det_level 0.4278→0.4466 dB；ExtraTrees 0.2796→0.3074 dB；条件外推 pilot 的 MLP 均值变化受单折选参影响，详见 [docs/30](docs/30_v70_t2_nominal_voltage_audit.md) 与 `results/v70_audit/mlp_nominal_voltage/`）；`src/v71` 生成器已修复未来写入名义电压。
+- claims 已仅在收敛通过后更新（`src/v71/dataset/{study,release}.py`）：`modal_truncation_convergence_verified=true`、状态 `PASS_V71_EWALD_STATIC...`、新增 `cavity_static_ewald_subtraction`/`cavity_green_version`/`cavity_eigenfunction_normalization_fixed`/`analytic_modal_projection`；限定仍保留“数值自洽非外部精度认证、2.5–10 kHz 未验证统计延拓、>10 kHz 未解”。V7.1 四库数据/manifest/Release 尚未重新生成。
+- 仍在的限定：Goody 当前数据不进入域（`separated_unresolved`）、CAD 流体域 `unresolved`、纯音/机械/HF 能量 UNKNOWN、CSD 当前实对称布局影响 0 dB；修正归一化/解析投影使 V7.1 绝对模态传递相对 V7.0 改变（代表工况总级约 −3.4 dB），V7.0 冻结数据不回溯修改。
+
+## V7.0 审查修正候选（冻结发布 `dataset-v7.0-candidate`；见 [V7 实施与验收](docs/27_v60_review_and_v70_implementation.md) 与 [CHANGELOG_V70](CHANGELOG_V70.md)）
 
 - 代码：`src/v70/`（[src/v70/README.md](src/v70/README.md)）；V5.1 与 V6.0 源码/数据/发布资产未改动。
 - 输出：`data/v70_candidate/v70.0_candidate/{v70_main,v70_unit,v70_repeat,v70_unseen}`，**6270 accepted + 0 rejected**（main 3510、unit 2430、repeat 270、unseen 60；fallback 101、stall 309 显式标记）；`manifest.json`、`checksums_sha256.txt`、`audit/`、`geometry_v70/` 同目录（约 0.5 GB，`.gitignore` 排除，不入 git）。

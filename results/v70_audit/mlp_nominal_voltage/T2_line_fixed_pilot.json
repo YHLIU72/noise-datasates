@@ -1,0 +1,154 @@
+{
+  "task": "T2",
+  "target": "line",
+  "policy": "fixed",
+  "features": [
+    "b2_mm",
+    "D1_D2",
+    "beta2_deg",
+    "tongue_gap_ratio",
+    "evap_thk_mm",
+    "blend_door",
+    "blower_level",
+    "V_supply_command_V",
+    "FOOT",
+    "DEF",
+    "FRE"
+  ],
+  "command_voltage_policy": "nominal_by_cond_id",
+  "command_voltage_source": "src.v51.configs.platform.CONDITIONS[cond_id].V_set rounded to 3 decimals",
+  "models_included": [
+    "mlp"
+  ],
+  "seeds": [
+    2026
+  ],
+  "note": "synthetic candidate diagnostic only; bands/bands_det are observed IEC band levels; line is observed 20-2500 Hz 4 Hz levels; conditional peak/W1 metrics use observed rpm; no physics tuning",
+  "rows": [
+    {
+      "fold": "fixed",
+      "model": "mlp",
+      "seed": 2026,
+      "param": [
+        256,
+        256
+      ],
+      "pca_dim": null,
+      "val_mae_dB": 0.7471430173843776,
+      "n_train": 2340,
+      "n_val": 390,
+      "n_test": 780,
+      "test_metrics": {
+        "mae_dB": 0.6628742380556196,
+        "rmse_dB": 1.2059434204039912,
+        "design_macro_mae_dB": 0.6628742380556196,
+        "reconstructed_oaspl_mae_dB": 0.48485698681457645,
+        "off_tone_mae_dB": 0.6137722074829465,
+        "tone_window_mae_dB": 2.4134501677511904,
+        "wideband_nontone_mae_dB": 0.6139349055991197,
+        "order_aligned_mae_dB": {
+          "1": 2.679933669154285,
+          "2": 1.7785069472897008,
+          "3": 1.2710662393139511,
+          "4": 1.1665809474870141,
+          "5": null,
+          "6": null
+        },
+        "w1_conditional_mae_dB": 5.203974308866473,
+        "w1_count": 767,
+        "peak_conditional_median_Hz": 48.0,
+        "peak_within_one_bin_fraction": 0.09072978303747535,
+        "peak_detected_count": 507
+      },
+      "fit_diagnostic": {
+        "convergence_warnings": 0,
+        "n_iter": 39
+      },
+      "target_rank_diagnostics": {
+        "n_targets": 621,
+        "r_eff": 1.2452826699784405,
+        "r_PR": 1.2452826699784405,
+        "pca_cumvar": {
+          "8": 0.9844548299312648,
+          "16": 0.9894050734071334,
+          "32": 0.992377494785933,
+          "64": 0.9952181273025964,
+          "90": 0.9965939198303666,
+          "99": 0.9969598404944574
+        }
+      },
+      "pca_oracle_test": {
+        "8": {
+          "effective_k": 8,
+          "explained_variance_train": 0.9844548299310751,
+          "oracle_test_mae_dB": 0.6151016712524168
+        },
+        "16": {
+          "effective_k": 16,
+          "explained_variance_train": 0.9894050611501144,
+          "oracle_test_mae_dB": 0.47314037068148274
+        },
+        "32": {
+          "effective_k": 32,
+          "explained_variance_train": 0.992375101680221,
+          "oracle_test_mae_dB": 0.4179562847905175
+        },
+        "64": {
+          "effective_k": 64,
+          "explained_variance_train": 0.9951930059743505,
+          "oracle_test_mae_dB": 0.37594147386778565
+        },
+        "128": {
+          "effective_k": 128,
+          "explained_variance_train": 0.9978506698099728,
+          "oracle_test_mae_dB": 0.30232686805911985
+        }
+      },
+      "selection_diagnostics": [
+        {
+          "val_mae_dB": 0.8921151769376957,
+          "param": [
+            64,
+            64
+          ],
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 58
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.7804110541407325,
+          "param": [
+            128,
+            128,
+            128
+          ],
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 52
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.7471430173843776,
+          "param": [
+            256,
+            256
+          ],
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 40
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
