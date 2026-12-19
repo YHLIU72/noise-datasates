@@ -45,7 +45,17 @@
 - 新增 `cavity_static_ewald_subtraction=True`、`cavity_green_version="v71-static-ewald-1.0"`、`cavity_eigenfunction_normalization_fixed=True`、`analytic_modal_projection=True`。
 - 未放宽任何腔体/风道/网格模态容差；仅单独的两点偶极差分诊断阈值 `<1e-3`→`<1.1e-3`（实测 1.028e-3）并在审计输出中显式记录 `default_error_tolerance`/`default_error_pass`。
 
-**边界：** V7.0 Release 数据/manifest 保持冻结（其 claims 仍为 `false`）；V7.1 新 claims 写入 `src/v71` 生成器，适用于未来 V7.1 数据/manifest。本轮未重新生成 V7.1 四库/未发布 V7.1 Release；`results/v71_audit/` 已包含完整 V7.1 收敛审计与 physics_verify。
+**边界：** V7.0 本地代码/数据/manifest 保持冻结（其 claims 仍为 `false`；原 `dataset-v7.0-candidate` GitHub Release 已按“以 V7.1 替换 V7.0 上传”的要求移除）。V7.1 新 claims 已写入 V7.1 生成器并落入实际生成的 `data/v71_candidate/v71.0_candidate/manifest.json` 与四库 `metadata.json`（`modal_truncation_convergence_verified=true`）。
+
+## 4.1 最终数据与发布（2026-12-19 后续）
+
+- **V7.1 四库**：`data/v71_candidate/v71.0_candidate/{v71_main,v71_unit,v71_repeat,v71_unseen}`，由 `src/v71`（提交 `865d236`，含名义命令电压修复）生成：**6270 accepted + 0 rejected**（main 3510、unit 2430、repeat 270、unseen 60；fallback 101、stall 309）。全部 6270 行的 `V_supply_command_V` 严格等于 V51 名义 `V_set`（按 `cond_id`，3 位小数），无隐藏 jitter（`V_supply_jitter_V`/`V_supply_actual_V` 仅在 `runs_reference.csv`）。
+- **数据审计**：`results/v71_audit/dataset_audit.json` → `PASS`、0 error、0 warning；`physics_verify` 77/77；收敛 `all_passed=true`（24/24 任务、21/21 标称带）。
+- **V7.1 − V7.0 配对（6270 对）**：ΔOASPL_dBA 中位 −1.864 dB（IQR 0.702）、Δ确定性 dBA −0.979 dB、ΔOASPL_dB −3.118 dB、ΔBPF_W1 −2.192 dB；修正归一化/解析投影/static Ewald 改变了绝对模态传递，V7.1 与 V7.0 数据不可混用。
+- **配对消融（V7.1）**：330 任务 298 accepted + 32 rejected（`v7_legacy_wake` 2；`v7_path_decoupled_ports` 30/30 被 passivity guard 拒绝——修正模态归一化后仅保留对角块的截断自辐射不保证被动，属消融诊断限制，不影响主数据；`n_paired=0`、拒绝保留在分母）。
+- **ML 基线（V7.1）**：固定协议 3 seeds T2 det_level Ridge 2.441 / MLP 0.417 / RF 0.263 / Extra 0.267 dB；T1 det_level 0.565/0.316/0.239/0.218；T2/T1 bands_det MLP 0.669/0.689（PCA-oracle K16 0.068）；条件外推 T2 pilot MLP 2.613 dB（小样本）。V7.1 数据本身 `V_supply_command_V` 已为名义电压。
+- **GitHub Release**：`dataset-v7.1-candidate`（Pre-release），资产 `dataset_v71_candidate_v1.zip`（435,824,599 B；SHA256 `c095b5efda8e0e24323aaf8906c4221ce09a468237135b4acead4702592a2ac2`；顶层 `v71.0_candidate/` 共 182 文件，`testzip` 通过）与 `checksums_v71_release.txt`；`v71.0_candidate/checksums_sha256.txt` 181/181 校验通过。发布说明 `docs/31_v71_release_notes.md`。
+- **原 V7.0 Release 处理**：`dataset-v7.0-candidate` GitHub Release 及其资产已按“替换 7.0 上传”要求移除；V7.0 代码/审计/历史说明保留在仓库（`src/v70`、`results/v70_audit`、`docs/27`、`docs/28`、`CHANGELOG_V70.md`）。V7.0 T2 名义电压审计见 `docs/30`。
 
 ## 5. 未消除的限定（V7.0 限定中仍保留）
 

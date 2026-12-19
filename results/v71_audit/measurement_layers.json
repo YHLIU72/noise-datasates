@@ -1,0 +1,40 @@
+{
+  "generated_utc": "2026-12-19T12:42:08.363623+00:00",
+  "case": "I13_B5/C2 unit U01 replicate 0 seed 2026",
+  "layers": {
+    "physical_expected": {
+      "OASPL_dB": 41.090967469778015,
+      "OASPL_dBA": 38.56276276317846,
+      "OASPL_deterministic_dB": 40.86920012342325,
+      "OASPL_deterministic_dBA": 38.16983523409267
+    },
+    "virtual_no_background": {
+      "OASPL_dB": 47.15762186248664,
+      "OASPL_dBA": 44.77307046814846,
+      "OASPL_deterministic_dB": 46.894576788907365,
+      "OASPL_deterministic_dBA": 44.28114474307603
+    },
+    "virtual_full_instrument": {
+      "OASPL_dB": 47.20697197968211,
+      "OASPL_dBA": 44.780031525386086,
+      "OASPL_deterministic_dB": 46.94182584573329,
+      "OASPL_deterministic_dBA": 44.283523551690934
+    },
+    "virtual_full_instrument_no_aero_control": {
+      "OASPL_dB": 47.210295017383004,
+      "OASPL_dBA": 44.78959998705519,
+      "OASPL_deterministic_dB": 46.94790976822312,
+      "OASPL_deterministic_dBA": 44.30524868548056
+    }
+  },
+  "det_band_shifts": {
+    "no_background_minus_expected_dB": 6.025376665484117,
+    "full_minus_no_background_dB": 0.04724905682592606
+  },
+  "notes": [
+    "Physical expected is smooth broadband PSD plus analytic tone energy before virtual Welch/background.",
+    "No-background virtual record keeps the V51 instrument incidence/calibration response but zeroes background and self-noise PSD.",
+    "Full instrument virtual record adds calibrated V51 background/self-noise and uses the same seed/record_key; random substreams are shared.",
+    "The measured/observed label means this virtual Welch record, NOT a hardware measurement."
+  ]
+}

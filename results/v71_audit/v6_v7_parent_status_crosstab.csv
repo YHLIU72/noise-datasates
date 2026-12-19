@@ -1,0 +1,7 @@
+v6_status,v7_status,n,role
+accepted,accepted,3368,main
+rejected,accepted,142,main
+accepted,accepted,2400,unit
+rejected,accepted,30,unit
+accepted,accepted,270,repeat
+accepted,accepted,60,unseen

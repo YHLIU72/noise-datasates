@@ -1,5 +1,7 @@
 # Dataset v7.0-candidate · V7.0 审查修正耦合降阶候选噪声数据（未外部验证）
 
+> **历史说明（2026-12-19 后续）：** 本 V7.0 GitHub Release 及其资产（`dataset_v70_candidate_v1.zip`、`checksums_v70_release.txt`）已被 V7.1（`dataset-v7.1-candidate`）按替换要求移除；本文保留为 V7.0 的历史发布说明与审计记录。V7.1 见 `docs/31_v71_release_notes.md`。V7.0 数据中的旧 `V_supply_command_V` 含隐藏 jitter（见 `docs/30_v70_t2_nominal_voltage_audit.md`），且模态截断收敛 `all_passed=false`。
+
 - Release tag：`dataset-v7.0-candidate`
 - 数据版本：`7.0-candidate`（release_id `v70.0_candidate`；schema `v70-candidate-1.0`）
 - 生成日期：2026-12-19

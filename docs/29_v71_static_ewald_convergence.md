@@ -199,7 +199,7 @@ V7.1 代码（`src/v71/dataset/study.py`、`release.py`）与 `manifest/metadata
 - 新增 claims：`cavity_static_ewald_subtraction=True`、`cavity_green_version="v71-static-ewald-1.0"`、`cavity_eigenfunction_normalization_fixed=True`、`analytic_modal_projection=True`。
 - 没有放宽任何腔体/风道/网格模态容差；唯一阈值文字调整是单独的两点偶极中心差分诊断 `<1e-3`→`<1.1e-3`（观测 1.028e-3），并在 `convergence.json` 显式记录。
 
-**重要边界：** V7.0 的发布数据/`manifest.json` 仍然保留其 `modal_truncation_convergence_verified=false`（冻结发布，不修改）；V7.1 的新 claims 适用于用 `src/v71` 生成的 V7.1 数据与 manifest。本轮完成了 V7.1 代码、收敛审计与 claims 更新；V7.1 四库数据/Release 资产尚未重新生成（需要时运行 `src.v71.dataset.study all` + `release`）。
+**重要边界：** V7.0 的本地冻结数据/`manifest.json` 仍保留其 `modal_truncation_convergence_verified=false`（不修改；原 GitHub Release 已被 V7.1 取代移除）；V7.1 的新 claims 已应用于实际生成的 `data/v71_candidate/v71.0_candidate/manifest.json` 与四库 `metadata.json`。**后续 2026-12-19：V7.1 四库已由 `src/v71`（提交 `865d236`，含名义命令电压修复）生成（6270 accepted + 0 rejected），并通过数据集审计/检测器/配对消融/ML/发布 manifest；GitHub Release `dataset-v7.1-candidate` 已发布，详见 `docs/31_v71_release_notes.md` 与 `CHANGELOG_V71.md` §4.1。**
 
 ---
 

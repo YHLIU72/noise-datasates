@@ -1,0 +1,33 @@
+rejected,variant,design_id,cond_id,reason
+True,v7_path_decoupled_ports,I13_B1,1,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.534e+00
+True,v7_path_decoupled_ports,I13_B1,2,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.539e+00
+True,v7_path_decoupled_ports,I13_B1,3,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.550e+00
+True,v7_path_decoupled_ports,I13_B1,4,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.555e+00
+True,v7_path_decoupled_ports,I13_B1,5,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.565e+00
+True,v7_path_decoupled_ports,I13_B1,6,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.565e+00
+True,v7_path_decoupled_ports,I13_B2,1,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.499e+00
+True,v7_path_decoupled_ports,I13_B2,2,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.504e+00
+True,v7_path_decoupled_ports,I13_B2,3,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.514e+00
+True,v7_path_decoupled_ports,I13_B2,4,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.520e+00
+True,v7_path_decoupled_ports,I13_B2,5,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.530e+00
+True,v7_path_decoupled_ports,I13_B2,6,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.530e+00
+True,v7_path_decoupled_ports,I13_B3,1,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.539e+00
+True,v7_path_decoupled_ports,I13_B3,2,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.544e+00
+True,v7_path_decoupled_ports,I13_B3,3,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.554e+00
+True,v7_path_decoupled_ports,I13_B3,4,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.560e+00
+True,v7_path_decoupled_ports,I13_B3,5,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.570e+00
+True,v7_path_decoupled_ports,I13_B3,6,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.569e+00
+True,v7_path_decoupled_ports,I05_B2,1,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.469e+00
+True,v7_path_decoupled_ports,I05_B2,2,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.473e+00
+True,v7_path_decoupled_ports,I05_B2,3,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.482e+00
+True,v7_path_decoupled_ports,I05_B2,4,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.487e+00
+True,v7_path_decoupled_ports,I05_B2,5,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.493e+00
+True,v7_path_decoupled_ports,I05_B2,6,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.498e+00
+True,v7_path_decoupled_ports,I06_B2,1,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.416e+00
+True,v7_path_decoupled_ports,I06_B2,2,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.422e+00
+True,v7_path_decoupled_ports,I06_B2,3,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.432e+00
+True,v7_path_decoupled_ports,I06_B2,4,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.437e+00
+True,v7_legacy_wake,I06_B2,5,exception:ValueError:wake deficit outside model range
+True,v7_path_decoupled_ports,I06_B2,5,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.439e+00
+True,v7_legacy_wake,I06_B2,6,exception:ValueError:wake deficit outside model range
+True,v7_path_decoupled_ports,I06_B2,6,exception:ValueError:nonpassive cavity/port internal dissipation at batch 101: -1.438e+00

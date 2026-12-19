@@ -1,0 +1,673 @@
+{
+  "task": "T1",
+  "target": "line",
+  "policy": "fixed",
+  "features": [
+    "b2_mm",
+    "D1_D2",
+    "beta2_deg",
+    "tongue_gap_ratio",
+    "evap_thk_mm",
+    "blend_door",
+    "blower_level",
+    "V_supply_command_V",
+    "FOOT",
+    "DEF",
+    "FRE",
+    "rpm_meas",
+    "Q_meas_m3h",
+    "dP_fan_total_meas_Pa",
+    "dP_fan_static_meas_Pa",
+    "I_meas_A",
+    "V_motor_meas_V",
+    "P_elec_W",
+    "T_amb_C"
+  ],
+  "command_voltage_policy": "nominal_by_cond_id",
+  "command_voltage_source": "src.v51.configs.platform.CONDITIONS[cond_id].V_set rounded to 3 decimals",
+  "models_included": [
+    "mlp",
+    "pca_mlp",
+    "pca_ridge",
+    "ridge"
+  ],
+  "seeds": [
+    2026
+  ],
+  "note": "synthetic candidate diagnostic only; bands/bands_det are observed IEC band levels; line is observed 20-2500 Hz 4 Hz levels; conditional peak/W1 metrics use observed rpm; no physics tuning",
+  "rows": [
+    {
+      "fold": "fixed",
+      "model": "ridge",
+      "seed": 2026,
+      "param": 0.1,
+      "pca_dim": null,
+      "val_mae_dB": 0.8182769859590793,
+      "n_train": 2340,
+      "n_val": 390,
+      "n_test": 780,
+      "test_metrics": {
+        "mae_dB": 0.9438808817231376,
+        "rmse_dB": 1.4194146083032364,
+        "design_macro_mae_dB": 0.9438808817231374,
+        "reconstructed_oaspl_mae_dB": 0.7743922844049856,
+        "off_tone_mae_dB": 0.9118119153291877,
+        "tone_window_mae_dB": 2.0681603814472576,
+        "wideband_nontone_mae_dB": 0.9128885426788996,
+        "order_aligned_mae_dB": {
+          "1": 2.2586735008979253,
+          "2": 1.6671430452293727,
+          "3": 1.418971814588888,
+          "4": 0.527322994614153,
+          "5": null,
+          "6": null
+        },
+        "w1_conditional_mae_dB": 3.703308250266506,
+        "w1_count": 767,
+        "peak_conditional_median_Hz": 48.0,
+        "peak_within_one_bin_fraction": 0.04904051172707889,
+        "peak_detected_count": 469
+      },
+      "fit_diagnostic": {
+        "convergence_warnings": 0,
+        "n_iter": null
+      },
+      "target_rank_diagnostics": {
+        "n_targets": 621,
+        "r_eff": 1.244916993816484,
+        "r_PR": 1.244916993816484,
+        "pca_cumvar": {
+          "8": 0.9880724846101813,
+          "16": 0.9922683519149059,
+          "32": 0.9945680561349609,
+          "64": 0.996435488863299,
+          "90": 0.9973426975699043,
+          "99": 0.9975833718958305
+        }
+      },
+      "pca_oracle_test": {
+        "8": {
+          "effective_k": 8,
+          "explained_variance_train": 0.9880724845884663,
+          "oracle_test_mae_dB": 0.5167294956243573
+        },
+        "16": {
+          "effective_k": 16,
+          "explained_variance_train": 0.992268351899358,
+          "oracle_test_mae_dB": 0.4164602540074057
+        },
+        "32": {
+          "effective_k": 32,
+          "explained_variance_train": 0.994565992302707,
+          "oracle_test_mae_dB": 0.3637259633895018
+        },
+        "64": {
+          "effective_k": 64,
+          "explained_variance_train": 0.9964162738305671,
+          "oracle_test_mae_dB": 0.3348573177019716
+        },
+        "128": {
+          "effective_k": 128,
+          "explained_variance_train": 0.9981778597137312,
+          "oracle_test_mae_dB": 0.28303512373534084
+        }
+      },
+      "selection_diagnostics": [
+        {
+          "val_mae_dB": 0.8182769859590793,
+          "param": 0.1,
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8300678539329209,
+          "param": 1.0,
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8549520976700136,
+          "param": 10.0,
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fold": "fixed",
+      "model": "mlp",
+      "seed": 2026,
+      "param": [
+        128,
+        128,
+        128
+      ],
+      "pca_dim": null,
+      "val_mae_dB": 0.6091464287969773,
+      "n_train": 2340,
+      "n_val": 390,
+      "n_test": 780,
+      "test_metrics": {
+        "mae_dB": 0.5631222670483921,
+        "rmse_dB": 1.012809923856479,
+        "design_macro_mae_dB": 0.563122267048392,
+        "reconstructed_oaspl_mae_dB": 0.456779329012693,
+        "off_tone_mae_dB": 0.5287435938923938,
+        "tone_window_mae_dB": 1.7896028788010898,
+        "wideband_nontone_mae_dB": 0.5291294092990422,
+        "order_aligned_mae_dB": {
+          "1": 1.9735028947011368,
+          "2": 1.3340580869055334,
+          "3": 1.0935408393097557,
+          "4": 0.6308746158520702,
+          "5": null,
+          "6": null
+        },
+        "w1_conditional_mae_dB": 3.3939298884260567,
+        "w1_count": 767,
+        "peak_conditional_median_Hz": 48.0,
+        "peak_within_one_bin_fraction": 0.08102345415778252,
+        "peak_detected_count": 469
+      },
+      "fit_diagnostic": {
+        "convergence_warnings": 0,
+        "n_iter": 46
+      },
+      "target_rank_diagnostics": {
+        "n_targets": 621,
+        "r_eff": 1.244916993816484,
+        "r_PR": 1.244916993816484,
+        "pca_cumvar": {
+          "8": 0.9880724846101813,
+          "16": 0.9922683519149059,
+          "32": 0.9945680561349609,
+          "64": 0.996435488863299,
+          "90": 0.9973426975699043,
+          "99": 0.9975833718958305
+        }
+      },
+      "pca_oracle_test": {
+        "8": {
+          "effective_k": 8,
+          "explained_variance_train": 0.9880724845884663,
+          "oracle_test_mae_dB": 0.5167294956243573
+        },
+        "16": {
+          "effective_k": 16,
+          "explained_variance_train": 0.992268351899358,
+          "oracle_test_mae_dB": 0.4164602540074057
+        },
+        "32": {
+          "effective_k": 32,
+          "explained_variance_train": 0.994565992302707,
+          "oracle_test_mae_dB": 0.3637259633895018
+        },
+        "64": {
+          "effective_k": 64,
+          "explained_variance_train": 0.9964162738305671,
+          "oracle_test_mae_dB": 0.3348573177019716
+        },
+        "128": {
+          "effective_k": 128,
+          "explained_variance_train": 0.9981778597137312,
+          "oracle_test_mae_dB": 0.28303512373534084
+        }
+      },
+      "selection_diagnostics": [
+        {
+          "val_mae_dB": 0.6759864917044808,
+          "param": [
+            64,
+            64
+          ],
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 51
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.6091464287969773,
+          "param": [
+            128,
+            128,
+            128
+          ],
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 49
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.6094576277541,
+          "param": [
+            256,
+            256
+          ],
+          "pca_dim": null,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fold": "fixed",
+      "model": "pca_ridge",
+      "seed": 2026,
+      "param": 0.1,
+      "pca_dim": 64,
+      "val_mae_dB": 0.8177003651752014,
+      "n_train": 2340,
+      "n_val": 390,
+      "n_test": 780,
+      "test_metrics": {
+        "mae_dB": 0.9443258740433955,
+        "rmse_dB": 1.4202743477770485,
+        "design_macro_mae_dB": 0.9443258740433955,
+        "reconstructed_oaspl_mae_dB": 0.7747347179889656,
+        "off_tone_mae_dB": 0.9121789434211798,
+        "tone_window_mae_dB": 2.0709778030799257,
+        "wideband_nontone_mae_dB": 0.9132567089125849,
+        "order_aligned_mae_dB": {
+          "1": 2.264792678960402,
+          "2": 1.6686601325483632,
+          "3": 1.4179682474853663,
+          "4": 0.5054791810233755,
+          "5": null,
+          "6": null
+        },
+        "w1_conditional_mae_dB": 3.7174414379205256,
+        "w1_count": 767,
+        "peak_conditional_median_Hz": 48.0,
+        "peak_within_one_bin_fraction": 0.04904051172707889,
+        "peak_detected_count": 469
+      },
+      "fit_diagnostic": {
+        "convergence_warnings": 0,
+        "n_iter": null,
+        "pca_dim": 64,
+        "pca_train_explained_variance": 0.9963164064934473,
+        "pca_oracle_test_mae_dB": 0.33735311239702903
+      },
+      "target_rank_diagnostics": {
+        "n_targets": 621,
+        "r_eff": 1.244916993816484,
+        "r_PR": 1.244916993816484,
+        "pca_cumvar": {
+          "8": 0.9880724846101813,
+          "16": 0.9922683519149059,
+          "32": 0.9945680561349609,
+          "64": 0.996435488863299,
+          "90": 0.9973426975699043,
+          "99": 0.9975833718958305
+        }
+      },
+      "pca_oracle_test": {
+        "8": {
+          "effective_k": 8,
+          "explained_variance_train": 0.9880724845884663,
+          "oracle_test_mae_dB": 0.5167294956243573
+        },
+        "16": {
+          "effective_k": 16,
+          "explained_variance_train": 0.992268351899358,
+          "oracle_test_mae_dB": 0.4164602540074057
+        },
+        "32": {
+          "effective_k": 32,
+          "explained_variance_train": 0.994565992302707,
+          "oracle_test_mae_dB": 0.3637259633895018
+        },
+        "64": {
+          "effective_k": 64,
+          "explained_variance_train": 0.9964162738305671,
+          "oracle_test_mae_dB": 0.3348573177019716
+        },
+        "128": {
+          "effective_k": 128,
+          "explained_variance_train": 0.9981778597137312,
+          "oracle_test_mae_dB": 0.28303512373534084
+        }
+      },
+      "selection_diagnostics": [
+        {
+          "val_mae_dB": 0.8180918149114847,
+          "param": 0.1,
+          "pca_dim": 16,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 16,
+              "pca_train_explained_variance": 0.9925731413253087,
+              "pca_oracle_test_mae_dB": 0.4393863533518695
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8183562927732657,
+          "param": 0.1,
+          "pca_dim": 32,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 32,
+              "pca_train_explained_variance": 0.9945072164847182,
+              "pca_oracle_test_mae_dB": 0.4007098286682423
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8177003651752014,
+          "param": 0.1,
+          "pca_dim": 64,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 64,
+              "pca_train_explained_variance": 0.996407407545417,
+              "pca_oracle_test_mae_dB": 0.36006641870312917
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8298361893571905,
+          "param": 1.0,
+          "pca_dim": 16,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 16,
+              "pca_train_explained_variance": 0.9925731413253087,
+              "pca_oracle_test_mae_dB": 0.4393863533518695
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8302102915380821,
+          "param": 1.0,
+          "pca_dim": 32,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 32,
+              "pca_train_explained_variance": 0.9945072164847182,
+              "pca_oracle_test_mae_dB": 0.4007098286682423
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8295823627960331,
+          "param": 1.0,
+          "pca_dim": 64,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 64,
+              "pca_train_explained_variance": 0.996407407545417,
+              "pca_oracle_test_mae_dB": 0.36006641870312917
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8543681563176042,
+          "param": 10.0,
+          "pca_dim": 16,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 16,
+              "pca_train_explained_variance": 0.9925731413253087,
+              "pca_oracle_test_mae_dB": 0.4393863533518695
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8550426254551367,
+          "param": 10.0,
+          "pca_dim": 32,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 32,
+              "pca_train_explained_variance": 0.9945072164847182,
+              "pca_oracle_test_mae_dB": 0.4007098286682423
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.8545313649919646,
+          "param": 10.0,
+          "pca_dim": 64,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": null,
+              "pca_dim": 64,
+              "pca_train_explained_variance": 0.996407407545417,
+              "pca_oracle_test_mae_dB": 0.36006641870312917
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fold": "fixed",
+      "model": "pca_mlp",
+      "seed": 2026,
+      "param": [
+        128,
+        128
+      ],
+      "pca_dim": 16,
+      "val_mae_dB": 0.7339093479953989,
+      "n_train": 2340,
+      "n_val": 390,
+      "n_test": 780,
+      "test_metrics": {
+        "mae_dB": 0.6794578481659116,
+        "rmse_dB": 1.1008330275316394,
+        "design_macro_mae_dB": 0.6794578481659115,
+        "reconstructed_oaspl_mae_dB": 0.5359468058700314,
+        "off_tone_mae_dB": 0.6448611901045195,
+        "tone_window_mae_dB": 1.8991064478269462,
+        "wideband_nontone_mae_dB": 0.645646045171033,
+        "order_aligned_mae_dB": {
+          "1": 2.068474968164746,
+          "2": 1.4373404049497889,
+          "3": 1.3931665829851534,
+          "4": 0.868836067374005,
+          "5": null,
+          "6": null
+        },
+        "w1_conditional_mae_dB": 3.462828838009589,
+        "w1_count": 767,
+        "peak_conditional_median_Hz": 52.0,
+        "peak_within_one_bin_fraction": 0.06396588486140725,
+        "peak_detected_count": 469
+      },
+      "fit_diagnostic": {
+        "convergence_warnings": 0,
+        "n_iter": 288,
+        "pca_dim": 16,
+        "pca_train_explained_variance": 0.9923791703940893,
+        "pca_oracle_test_mae_dB": 0.41695864323959714
+      },
+      "target_rank_diagnostics": {
+        "n_targets": 621,
+        "r_eff": 1.244916993816484,
+        "r_PR": 1.244916993816484,
+        "pca_cumvar": {
+          "8": 0.9880724846101813,
+          "16": 0.9922683519149059,
+          "32": 0.9945680561349609,
+          "64": 0.996435488863299,
+          "90": 0.9973426975699043,
+          "99": 0.9975833718958305
+        }
+      },
+      "pca_oracle_test": {
+        "8": {
+          "effective_k": 8,
+          "explained_variance_train": 0.9880724845884663,
+          "oracle_test_mae_dB": 0.5167294956243573
+        },
+        "16": {
+          "effective_k": 16,
+          "explained_variance_train": 0.992268351899358,
+          "oracle_test_mae_dB": 0.4164602540074057
+        },
+        "32": {
+          "effective_k": 32,
+          "explained_variance_train": 0.994565992302707,
+          "oracle_test_mae_dB": 0.3637259633895018
+        },
+        "64": {
+          "effective_k": 64,
+          "explained_variance_train": 0.9964162738305671,
+          "oracle_test_mae_dB": 0.3348573177019716
+        },
+        "128": {
+          "effective_k": 128,
+          "explained_variance_train": 0.9981778597137312,
+          "oracle_test_mae_dB": 0.28303512373534084
+        }
+      },
+      "selection_diagnostics": [
+        {
+          "val_mae_dB": 0.7411982311144371,
+          "param": [
+            64,
+            64
+          ],
+          "pca_dim": 16,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 472,
+              "pca_dim": 16,
+              "pca_train_explained_variance": 0.9925731413253087,
+              "pca_oracle_test_mae_dB": 0.4393863533518695
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.9040720105176299,
+          "param": [
+            64,
+            64
+          ],
+          "pca_dim": 32,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 615,
+              "pca_dim": 32,
+              "pca_train_explained_variance": 0.9945072164847182,
+              "pca_oracle_test_mae_dB": 0.4007098286682423
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.9982500457219297,
+          "param": [
+            64,
+            64
+          ],
+          "pca_dim": 64,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 674,
+              "pca_dim": 64,
+              "pca_train_explained_variance": 0.996407407545417,
+              "pca_oracle_test_mae_dB": 0.36006641870312917
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.7339093479953989,
+          "param": [
+            128,
+            128
+          ],
+          "pca_dim": 16,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 413,
+              "pca_dim": 16,
+              "pca_train_explained_variance": 0.9925731413253087,
+              "pca_oracle_test_mae_dB": 0.4393863533518695
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.9130426766623463,
+          "param": [
+            128,
+            128
+          ],
+          "pca_dim": 32,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 501,
+              "pca_dim": 32,
+              "pca_train_explained_variance": 0.9945072164847182,
+              "pca_oracle_test_mae_dB": 0.4007098286682423
+            }
+          ]
+        },
+        {
+          "val_mae_dB": 0.9584109613483209,
+          "param": [
+            128,
+            128
+          ],
+          "pca_dim": 64,
+          "fit_diagnostic": [
+            {
+              "convergence_warnings": 0,
+              "n_iter": 596,
+              "pca_dim": 64,
+              "pca_train_explained_variance": 0.996407407545417,
+              "pca_oracle_test_mae_dB": 0.36006641870312917
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

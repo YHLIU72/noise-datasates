@@ -1,0 +1,26 @@
+{
+  "physical_expected": {
+    "OASPL_dB": 41.090967469778015,
+    "OASPL_dBA": 38.56276276317846,
+    "OASPL_deterministic_dB": 40.86920012342325,
+    "OASPL_deterministic_dBA": 38.16983523409267
+  },
+  "virtual_no_background": {
+    "OASPL_dB": 47.15762186248664,
+    "OASPL_dBA": 44.77307046814846,
+    "OASPL_deterministic_dB": 46.894576788907365,
+    "OASPL_deterministic_dBA": 44.28114474307603
+  },
+  "virtual_full_instrument": {
+    "OASPL_dB": 47.20697197968211,
+    "OASPL_dBA": 44.780031525386086,
+    "OASPL_deterministic_dB": 46.94182584573329,
+    "OASPL_deterministic_dBA": 44.283523551690934
+  },
+  "virtual_full_instrument_no_aero_control": {
+    "OASPL_dB": 47.210295017383004,
+    "OASPL_dBA": 44.78959998705519,
+    "OASPL_deterministic_dB": 46.94790976822312,
+    "OASPL_deterministic_dBA": 44.30524868548056
+  }
+}

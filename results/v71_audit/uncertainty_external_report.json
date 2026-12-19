@@ -1,0 +1,194 @@
+{
+  "generated_utc": "2026-12-19T12:42:46.264065+00:00",
+  "uncertainty_layers": {
+    "repeat_within_cell_OASPL_dBA_sd": {
+      "n_cells": 54,
+      "median": 0.09063500050004733,
+      "p05": 0.025465417950034073,
+      "p95": 0.2879745748286407,
+      "max": 0.3131549776069319
+    },
+    "unit_conditional_OASPL_dBA_sd": {
+      "n_cells": 810,
+      "median": 0.2627371414992906,
+      "p05": 0.07176764062231106,
+      "p95": 0.6806009669740106,
+      "max": 1.6664642940469314
+    }
+  },
+  "assembly_overlaps": {
+    "main_unit": 27,
+    "main_repeat": 9,
+    "main_unseen": 0,
+    "unit_repeat": 3,
+    "unit_unseen": 0,
+    "repeat_unseen": 0
+  },
+  "measurement_layers": {
+    "generated_utc": "2026-12-19T12:42:08.363623+00:00",
+    "case": "I13_B5/C2 unit U01 replicate 0 seed 2026",
+    "layers": {
+      "physical_expected": {
+        "OASPL_dB": 41.090967469778015,
+        "OASPL_dBA": 38.56276276317846,
+        "OASPL_deterministic_dB": 40.86920012342325,
+        "OASPL_deterministic_dBA": 38.16983523409267
+      },
+      "virtual_no_background": {
+        "OASPL_dB": 47.15762186248664,
+        "OASPL_dBA": 44.77307046814846,
+        "OASPL_deterministic_dB": 46.894576788907365,
+        "OASPL_deterministic_dBA": 44.28114474307603
+      },
+      "virtual_full_instrument": {
+        "OASPL_dB": 47.20697197968211,
+        "OASPL_dBA": 44.780031525386086,
+        "OASPL_deterministic_dB": 46.94182584573329,
+        "OASPL_deterministic_dBA": 44.283523551690934
+      },
+      "virtual_full_instrument_no_aero_control": {
+        "OASPL_dB": 47.210295017383004,
+        "OASPL_dBA": 44.78959998705519,
+        "OASPL_deterministic_dB": 46.94790976822312,
+        "OASPL_deterministic_dBA": 44.30524868548056
+      }
+    },
+    "det_band_shifts": {
+      "no_background_minus_expected_dB": 6.025376665484117,
+      "full_minus_no_background_dB": 0.04724905682592606
+    },
+    "notes": [
+      "Physical expected is smooth broadband PSD plus analytic tone energy before virtual Welch/background.",
+      "No-background virtual record keeps the V51 instrument incidence/calibration response but zeroes background and self-noise PSD.",
+      "Full instrument virtual record adds calibrated V51 background/self-noise and uses the same seed/record_key; random substreams are shared.",
+      "The measured/observed label means this virtual Welch record, NOT a hardware measurement."
+    ]
+  },
+  "external_validation": {
+    "status": "not_externally_validated",
+    "own_experimental_anchor": false,
+    "cfd_fea_anchor": false,
+    "allowed_claim": "candidate synthetic reduced-order forward model; qualitative dimensionless trend comparison with open literature only",
+    "forbidden_claim": "validated absolute SPL, validated per-spectrum accuracy, or use as measured/CFD/FEA labels",
+    "literature_refs": [
+      "R1-R4: published fan/HVAC noise mechanisms and scaling (see review references; not pointwise aligned)",
+      "R3: Corcos (1964) wall-pressure spatial coherence (attached TBL; not full separation/rotation)",
+      "R5-R7: public fan/HVAC experimental/numerical studies for qualitative phi/psi/BPF trends only",
+      "R8-R9: non-equilibrium/APG wall-pressure models (motivate regime routing; not calibrated here)"
+    ],
+    "note": "No matched geometry/measurement reference is available. Operating envelopes are reported only for dimensionless trend comparison; no literature digitization or pointwise fit is claimed. Literature-informed priors are not independent validation."
+  },
+  "operating_envelope_for_external_trend_comparison_only": {
+    "main_phi": [
+      0.1176568683314413,
+      0.17490759438882647,
+      0.2532194784251967
+    ],
+    "main_psi": [
+      0.7316725351066871,
+      1.1005596819535008,
+      1.893830910246705
+    ],
+    "main_rpm_true": [
+      1066.6204338083674,
+      2339.9183092827825,
+      3715.681620004423
+    ],
+    "main_Q_true_m3h": [
+      146.050144829122,
+      430.4751439439626,
+      603.8737292190655
+    ],
+    "main_P_shaft_W": [
+      3.5774167542731035,
+      51.356466213243976,
+      137.06597781477072
+    ],
+    "main_n": 3510,
+    "unit_phi": [
+      0.11787553679125497,
+      0.17335308344699385,
+      0.24604328341211013
+    ],
+    "unit_psi": [
+      0.734636826491242,
+      1.1108737074332584,
+      1.8297672315363436
+    ],
+    "unit_rpm_true": [
+      1072.7304604737146,
+      2364.2674813847066,
+      3715.914872919942
+    ],
+    "unit_Q_true_m3h": [
+      144.88764595480598,
+      428.3601474643429,
+      604.5485518652921
+    ],
+    "unit_P_shaft_W": [
+      3.5664179056809124,
+      51.05920057838051,
+      137.24329055777812
+    ],
+    "unit_n": 2430,
+    "repeat_phi": [
+      0.14761957007492227,
+      0.188589135725177,
+      0.22215771688070948
+    ],
+    "repeat_psi": [
+      0.8089834368035889,
+      1.13577843507321,
+      1.543123025091992
+    ],
+    "repeat_rpm_true": [
+      1446.273224424531,
+      2611.290832469842,
+      3531.1055871945314
+    ],
+    "repeat_Q_true_m3h": [
+      252.50930175615147,
+      490.689957273535,
+      620.3401555050648
+    ],
+    "repeat_P_shaft_W": [
+      11.748790001885617,
+      84.9136568030612,
+      134.82349828824152
+    ],
+    "repeat_n": 270,
+    "unseen_phi": [
+      0.13491304558295417,
+      0.18506455528336244,
+      0.20853681388234316
+    ],
+    "unseen_psi": [
+      0.8913947629624924,
+      1.1178725199326354,
+      1.436864819597586
+    ],
+    "unseen_rpm_true": [
+      1068.3674851586238,
+      2364.328877417094,
+      3365.7039132044706
+    ],
+    "unseen_Q_true_m3h": [
+      156.4157813163757,
+      423.7368454430952,
+      611.4795729507476
+    ],
+    "unseen_P_shaft_W": [
+      3.820106341781685,
+      48.60141509569617,
+      136.7625589970017
+    ],
+    "unseen_n": 60
+  },
+  "independent_v6_audit": {
+    "path": "results\\independent_v60_raw_audit\\independent_audit.json",
+    "available": true,
+    "note": "Appendix C independent raw V6 audit on normalized hardlink view; see results/independent_v60_raw_audit",
+    "assembly_overlaps": null,
+    "A_weighted_energy_fractions": null
+  }
+}

@@ -75,4 +75,4 @@ PASS v71_room_eigenfunction_normalization_not_cubed: metric=0.0 tol=<1e-13
 PASS v71_analytic_modal_projections_vs_high_order_quadrature: metric=1.1972836791890566e-14 tol=<1e-10 relative
 PASS v71_ewald_static_alpha_independence_and_symmetry: metric=5.702446908792292e-06 tol=<5e-5 alpha20 vs alpha24; Spp symmetric
 PASS v71_ewald_green_correction_pure_reactance_and_reciprocity: metric=1.8288002897723983e-16 tol=<1e-12 relative
-77/77 checks passed; elapsed=57.32s; out=results\v71_audit\physics_verify.json
+77/77 checks passed; elapsed=65.72s; out=results\v71_audit\physics_verify.json

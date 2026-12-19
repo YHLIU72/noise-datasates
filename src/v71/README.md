@@ -3,11 +3,11 @@
 V7.1 is a **candidate** synthetic forward physical generator (`L_rom_candidate`,
 `physics_hybrid_synthetic`). It is **not** measured data, CFD, FEA or a recording,
 is **not externally validated**, and absolute source amplitudes/closure priors
-are **not calibrated**. V7.0, V6.0 and V5.1 source/data/releases remain frozen;
-V7.1 writes under `data/v71_candidate/`, `results/v71_audit/` when the four
-libraries are generated. This source tree currently contains the V7.1 code,
-claims, convergence audit and verification results; the V7.1 four-library data
-and Release assets have not been regenerated yet.
+are **not calibrated**. V7.0, V6.0 and V5.1 source/data remain frozen locally
+(the original V7.0 GitHub Release was removed and replaced by V7.1). V7.1
+writes under `data/v71_candidate/`, `results/v71_audit/`. The four libraries
+have been generated (6270 accepted + 0 rejected) and published as GitHub
+Release `dataset-v7.1-candidate`; see `docs/31_v71_release_notes.md`.
 
 ## What changed relative to frozen V7.0 (`06093e7` / `dataset-v7.0-candidate`)
 
@@ -54,7 +54,7 @@ python -m src.v71.audit.verify --out results\v71_audit\physics_verify.json
 python -m src.v71.audit.convergence --out-dir results\v71_audit --workers 10
 python -m pytest src\v71\tests -q
 
-# Generate V7.1 four libraries (not run in this step) and audit/release:
+# Generate V7.1 four libraries (already generated for the release; ~27 min with 60 workers) and audit/release:
 python -m src.v71.dataset.study all --workers 60
 python -m src.v71.audit.audit_dataset --root data\v71_candidate\v71.0_candidate --expect-full --out results\v71_audit\dataset_audit.json
 python -m src.v71.audit.detector_v60 --library-dir data\v71_candidate\v71.0_candidate\v71_main --out results\v71_audit\detector

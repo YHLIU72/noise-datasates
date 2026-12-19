@@ -1,0 +1,276 @@
+{
+  "release_id": "v71.0_candidate",
+  "audit_utc": "2026-12-19T12:41:40.683764+00:00",
+  "root": "F:\\lyh\\noise dataset\\data\\v71_candidate\\v71.0_candidate",
+  "expect_full": true,
+  "libraries_found": [
+    "v71_main",
+    "v71_unit",
+    "v71_repeat",
+    "v71_unseen"
+  ],
+  "libraries": {
+    "v71_main": {
+      "n_runs": 3510,
+      "n_rejects": 0,
+      "metrics": {
+        "parent_map_v6_status_counts": {
+          "accepted": 3368,
+          "rejected": 142
+        },
+        "energy_det_bb_status_counts": {
+          "PASS_BALANCE_AND_PASSIVE_BOUNDS": 3510
+        },
+        "energy_full_status_counts": {
+          "INCOMPLETE_UNKNOWN_HF_TONE_RADIATION": 3510
+        },
+        "goody_domain_fraction_median": 0.0,
+        "separated_fraction_median": 1.0,
+        "max_oaspl_reconstruction_error_dB": 5e-05,
+        "max_oaspl_a_error_dB": 5e-05,
+        "max_iec26_error_dB": 5e-05,
+        "max_source_class_sum_rel": 1.8e-07,
+        "energy_ok_fraction": 1.0,
+        "energy_ledger_max_rel_residual": 5.921475649418026e-16,
+        "energy_ledger_power_in_median_W": 2.1979521826089677e-05,
+        "collector_cv_median": 0.16432591786143586,
+        "collector_stall_cell_fraction": 0.05555555555555555,
+        "observed_minus_expected_det_dB_median": 0.019739030820839137,
+        "observed_minus_expected_det_dB_p05_p95": [
+          -0.2475240697329754,
+          0.5378866148145379
+        ],
+        "design_count": 117,
+        "cond_count": 30,
+        "unit_count": 1,
+        "replicate_count": 1,
+        "reject_count": 0,
+        "accepted_plus_rejected": 3510,
+        "target_tasks": 3510,
+        "oaspl_dba_median": 54.60715,
+        "oaspl_det_dba_median": 53.85265,
+        "fallback_fraction": 0.01396011396011396,
+        "spectral_range": [
+          20.0,
+          20000.0
+        ],
+        "deterministic_range": [
+          20.0,
+          2500.0
+        ],
+        "control_minus_observed_OASPL_dBA_median": -0.10663269509562312
+      },
+      "metadata": {
+        "role": "main",
+        "n_runs": 3510,
+        "n_designs": 117,
+        "n_rejections": 0,
+        "data_origin": "physics_hybrid_synthetic",
+        "model_version": "V7.1",
+        "fidelity": "L_rom_candidate",
+        "calibration_status": "uncalibrated_closure_priors",
+        "external_validation_status": "not_externally_validated"
+      }
+    },
+    "v71_unit": {
+      "n_runs": 2430,
+      "n_rejects": 0,
+      "metrics": {
+        "parent_map_v6_status_counts": {
+          "accepted": 2400,
+          "rejected": 30
+        },
+        "energy_det_bb_status_counts": {
+          "PASS_BALANCE_AND_PASSIVE_BOUNDS": 2430
+        },
+        "energy_full_status_counts": {
+          "INCOMPLETE_UNKNOWN_HF_TONE_RADIATION": 2430
+        },
+        "goody_domain_fraction_median": 0.0,
+        "separated_fraction_median": 1.0,
+        "max_oaspl_reconstruction_error_dB": 5e-05,
+        "max_oaspl_a_error_dB": 5e-05,
+        "max_iec26_error_dB": 5e-05,
+        "max_source_class_sum_rel": 1.5e-07,
+        "energy_ok_fraction": 1.0,
+        "energy_ledger_max_rel_residual": 5.24724774263612e-16,
+        "energy_ledger_power_in_median_W": 2.1608511988887362e-05,
+        "collector_cv_median": 0.15272657627592412,
+        "collector_stall_cell_fraction": 0.04238683127572016,
+        "observed_minus_expected_det_dB_median": -0.017854263117864776,
+        "observed_minus_expected_det_dB_p05_p95": [
+          -0.32300321935537885,
+          0.5816202049881342
+        ],
+        "design_count": 27,
+        "cond_count": 30,
+        "unit_count": 3,
+        "replicate_count": 1,
+        "reject_count": 0,
+        "accepted_plus_rejected": 2430,
+        "target_tasks": 2430,
+        "oaspl_dba_median": 54.49485,
+        "oaspl_det_dba_median": 53.721000000000004,
+        "fallback_fraction": 0.013991769547325103,
+        "spectral_range": [
+          20.0,
+          20000.0
+        ],
+        "deterministic_range": [
+          20.0,
+          2500.0
+        ],
+        "control_minus_observed_OASPL_dBA_median": -0.10718871187199142
+      },
+      "metadata": {
+        "role": "unit",
+        "n_runs": 2430,
+        "n_designs": 27,
+        "n_rejections": 0,
+        "data_origin": "physics_hybrid_synthetic",
+        "model_version": "V7.1",
+        "fidelity": "L_rom_candidate",
+        "calibration_status": "uncalibrated_closure_priors",
+        "external_validation_status": "not_externally_validated"
+      }
+    },
+    "v71_repeat": {
+      "n_runs": 270,
+      "n_rejects": 0,
+      "metrics": {
+        "parent_map_v6_status_counts": {
+          "accepted": 270
+        },
+        "energy_det_bb_status_counts": {
+          "PASS_BALANCE_AND_PASSIVE_BOUNDS": 270
+        },
+        "energy_full_status_counts": {
+          "INCOMPLETE_UNKNOWN_HF_TONE_RADIATION": 270
+        },
+        "goody_domain_fraction_median": 0.0,
+        "separated_fraction_median": 1.0,
+        "max_oaspl_reconstruction_error_dB": 5e-05,
+        "max_oaspl_a_error_dB": 5e-05,
+        "max_iec26_error_dB": 5e-05,
+        "max_source_class_sum_rel": 1.4e-07,
+        "energy_ok_fraction": 1.0,
+        "energy_ledger_max_rel_residual": 5.839176084333763e-16,
+        "energy_ledger_power_in_median_W": 4.1641571556226e-05,
+        "collector_cv_median": 0.11296819958944607,
+        "collector_stall_cell_fraction": 0.037037037037037035,
+        "observed_minus_expected_det_dB_median": 0.022417927208390746,
+        "observed_minus_expected_det_dB_p05_p95": [
+          -0.30285791656326094,
+          0.2552670135162051
+        ],
+        "repeat_within_cell_oaspl_sd_dB_median": 0.09063500050004733,
+        "repeat_within_cell_oaspl_sd_dB_range": [
+          0.01323431146678962,
+          0.3131549776069319
+        ],
+        "repeat_cells_with_5_accepted": 54,
+        "design_count": 9,
+        "cond_count": 6,
+        "unit_count": 1,
+        "replicate_count": 5,
+        "reject_count": 0,
+        "accepted_plus_rejected": 270,
+        "target_tasks": 270,
+        "oaspl_dba_median": 57.2649,
+        "oaspl_det_dba_median": 56.27935,
+        "fallback_fraction": 0.06296296296296296,
+        "spectral_range": [
+          20.0,
+          20000.0
+        ],
+        "deterministic_range": [
+          20.0,
+          2500.0
+        ],
+        "control_minus_observed_OASPL_dBA_median": -0.1839602163711831
+      },
+      "metadata": {
+        "role": "repeat",
+        "n_runs": 270,
+        "n_designs": 9,
+        "n_rejections": 0,
+        "data_origin": "physics_hybrid_synthetic",
+        "model_version": "V7.1",
+        "fidelity": "L_rom_candidate",
+        "calibration_status": "uncalibrated_closure_priors",
+        "external_validation_status": "not_externally_validated"
+      }
+    },
+    "v71_unseen": {
+      "n_runs": 60,
+      "n_rejects": 0,
+      "metrics": {
+        "parent_map_v6_status_counts": {
+          "accepted": 60
+        },
+        "energy_det_bb_status_counts": {
+          "PASS_BALANCE_AND_PASSIVE_BOUNDS": 60
+        },
+        "energy_full_status_counts": {
+          "INCOMPLETE_UNKNOWN_HF_TONE_RADIATION": 60
+        },
+        "goody_domain_fraction_median": 0.0,
+        "separated_fraction_median": 1.0,
+        "max_oaspl_reconstruction_error_dB": 5e-05,
+        "max_oaspl_a_error_dB": 5e-05,
+        "max_iec26_error_dB": 5e-05,
+        "max_source_class_sum_rel": 1e-07,
+        "energy_ok_fraction": 1.0,
+        "energy_ledger_max_rel_residual": 3.3393726454294914e-16,
+        "energy_ledger_power_in_median_W": 2.1538566178455955e-05,
+        "collector_cv_median": 0.103671768881088,
+        "collector_stall_cell_fraction": 0.016666666666666666,
+        "observed_minus_expected_det_dB_median": 0.18143566224183016,
+        "observed_minus_expected_det_dB_p05_p95": [
+          -0.11031024540758819,
+          0.4159557898650556
+        ],
+        "design_count": 2,
+        "cond_count": 30,
+        "unit_count": 1,
+        "replicate_count": 1,
+        "reject_count": 0,
+        "accepted_plus_rejected": 60,
+        "target_tasks": 60,
+        "oaspl_dba_median": 54.7639,
+        "oaspl_det_dba_median": 54.0084,
+        "fallback_fraction": 0.016666666666666666,
+        "spectral_range": [
+          20.0,
+          20000.0
+        ],
+        "deterministic_range": [
+          20.0,
+          2500.0
+        ],
+        "control_minus_observed_OASPL_dBA_median": -0.12710959380708076
+      },
+      "metadata": {
+        "role": "unseen",
+        "n_runs": 60,
+        "n_designs": 2,
+        "n_rejections": 0,
+        "data_origin": "physics_hybrid_synthetic",
+        "model_version": "V7.1",
+        "fidelity": "L_rom_candidate",
+        "calibration_status": "uncalibrated_closure_priors",
+        "external_validation_status": "not_externally_validated"
+      }
+    }
+  },
+  "n_errors": 0,
+  "n_warnings": 0,
+  "errors": [],
+  "warnings": [],
+  "status": "PASS",
+  "manifest_present": true,
+  "limitations": [
+    "Dataset audit validates schema, internal consistency and recorded physics screen flags.",
+    "It does not establish external experimental/CFD/FEA validity or absolute calibration."
+  ]
+}
